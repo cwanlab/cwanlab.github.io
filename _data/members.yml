@@ -21,6 +21,7 @@ groups:
     people:
       - name: Sofia Angel
         photo: /images/people/sofia-angel.jpg
+        url: https://www.linkedin.com/in/sofia-angel/
         role: Research Assistant (Clinical)
         role_short: Clinical
         since: 2027
@@ -40,10 +41,12 @@ groups:
         note: External PhD advisor
       - name: Ash Arian
         photo: /images/people/ash-arian.jpg
+        url: https://www.linkedin.com/in/ash-arian/
         role: MD Student
         since: 2026
       - name: Adam Kamel
         photo: /images/people/adam-kamel.jpg
+        url: https://www.linkedin.com/in/adamkameluchicago/
         role: Undergraduate Student
         since: 2026
 
