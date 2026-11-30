@@ -24,7 +24,7 @@ Almost everything lives in `_data/` — edit the YAML and push.
 | Lab photo on Home (first entry) | `_data/photos.yml`, images in `images/lab/` |
 | Publications (2026+ get `figure`, `figure_credit`, `tags`; figures in `images/papers/`) | `_data/publications.yml` |
 | Research directions (`short_title` and `home` for the Home axis; `title`, `blurb`, `items` for the Research page) | `_data/research.yml` |
-| Members & alumni | `_data/members.yml` (`photo:` is a square 480×480 head-and-shoulders crop in `images/people/`; optional `url:`) |
+| Members & alumni | `_data/members.yml` (`photo:` is the largest square of the photo as sent, half-body, 640×640, in `images/people/`; optional `url:`) |
 | Funding (shown on Research; sponsors line on Home) | `_data/funding.yml` |
 | Talks & teaching | `talks.md` |
 | Openings & contact | `openings.html` |
