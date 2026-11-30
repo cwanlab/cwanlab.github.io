@@ -96,10 +96,11 @@ main.wrap { min-height: calc(100vh - 210px); padding-bottom: 24px; }
 
 /* Research directions on a vertical axis. The axis sits in the gutter, so direction names
    start on the same edge as every other row's content, and the topics column starts where
-   the paper text starts (300px + 28px, the same grid as .paper). Each icon and name is
-   centred on its topic list; the line starts at the first icon and runs on past the last. */
+   the paper text starts (300px + 28px, the same grid as .paper). Each icon sits level
+   with the direction name and the first topic; the line starts at the first icon and runs
+   on past the last. */
 .axis { list-style: none; margin: 0; padding: 0; position: relative; }
-.axis-item { --accent: var(--blue); --next: var(--blue); --pb: 22px; --mid: calc((100% - var(--pb)) / 2); position: relative; display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 6px 28px; align-items: center; padding: 0 0 var(--pb); margin: 0 0 22px; border-bottom: 1px solid var(--line); }
+.axis-item { --accent: var(--blue); --next: var(--blue); --pb: 22px; --mid: 12px; position: relative; display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 6px 28px; align-items: start; padding: 0 0 var(--pb); margin: 0 0 22px; border-bottom: 1px solid var(--line); }
 .axis-item.t-graph { --accent: var(--maroon); --next: var(--violet); }
 .axis-item.t-spatial { --accent: var(--violet); --next: var(--blue); }
 .axis-item:last-child { --pb: 0px; margin-bottom: 0; border-bottom: 0; }
@@ -108,12 +109,9 @@ main.wrap { min-height: calc(100vh - 210px); padding-bottom: 24px; }
 .axis-item::after { top: var(--mid); bottom: -23px; background: linear-gradient(var(--accent), var(--next)); }
 .axis-item:first-child::before { display: none; }
 /* the line continues past the last icon: more directions can be added later */
-.axis-item:last-child::after { bottom: -16px; }
+.axis-item:last-child::after { bottom: 0; }
 .axis-icon { position: absolute; z-index: 1; left: -43px; top: var(--mid); transform: translateY(-50%); width: 38px; height: 38px; display: grid; place-items: center; border-radius: 50%; background: color-mix(in srgb, var(--accent) 9%, var(--bg)); border: 1.5px solid var(--accent); color: var(--accent); }
 .axis-icon svg { width: 22px; height: 22px; }
-/* Research page: icons stay level with the direction name and the line runs to the end. */
-.axis.full .axis-item { align-items: start; --mid: 12px; }
-.axis.full .axis-item:last-child::after { bottom: 12px; }
 .axis-title { font-size: 17px; font-weight: 600; line-height: 1.4; margin: 0; color: var(--accent); }
 .axis-title a { color: var(--accent); }
 .axis-blurb { color: var(--soft); font-size: 15px; margin: 6px 0 0; }
@@ -157,7 +155,7 @@ main.wrap { min-height: calc(100vh - 210px); padding-bottom: 24px; }
 
 /* ---------- Inner pages ---------- */
 .page-title { font-size: 22px; font-weight: 700; letter-spacing: -.01em; margin: 44px 0 14px; }
-.page-lede { color: var(--soft); max-width: 44em; margin-bottom: 8px; }
+.page-lede { color: var(--soft); margin-bottom: 8px; }
 .page-title + .row, .page-lede + .row { margin-top: 22px; }
 .page-title + .row { margin-top: 14px; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -234,7 +232,7 @@ main.wrap { min-height: calc(100vh - 210px); padding-bottom: 24px; }
   .row { grid-template-columns: 1fr; gap: 16px; padding: 32px 0; }
   .row-label { display: flex; align-items: baseline; justify-content: space-between; }
   .axis { padding-left: 50px; }
-  .axis-item { grid-template-columns: minmax(0, 1fr); align-items: start; --mid: 12px; }
+  .axis-item { grid-template-columns: minmax(0, 1fr); }
   .axis-item::before, .axis-item::after { left: -32px; }
   .axis-icon { left: -50px; }
   }
