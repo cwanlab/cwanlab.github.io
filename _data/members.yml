@@ -27,7 +27,7 @@ groups:
         since: 2027
       - name: Yusheng Tan
         photo: /images/people/yusheng-tan.jpg
-        url: https://yusheng-tan.github.io/
+        url: https://www.linkedin.com/in/yusheng-tan-7840892b7/
         role: Research Assistant (Computational)
         role_short: Computational
         since: 2026
@@ -35,7 +35,6 @@ groups:
     people:
       - name: Ninghui Hao
         photo: /images/people/ninghui-hao.jpg
-        url: https://haoninghui.github.io/
         role: PhD Student
         since: 2026
         note: External PhD advisor
