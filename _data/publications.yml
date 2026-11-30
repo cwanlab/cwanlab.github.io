@@ -43,15 +43,6 @@
 - theme: spatial
   group: spatial
   year: 2026
-  title: "AI for Precision Medicine: Histopathology-centered Computational Analysis of Spatial Omics: Integration, Mapping, and Foundation Models"
-  authors: "N. Hao, B. Yan, D. Li, X. Wu, C. Zhao, G. Wan"
-  venue: "KDD (Lecture-Style Tutorial)"
-  tags: [spatial omics, tutorial]
-  links:
-    Paper: "https://doi.org/10.1145/3770855.3816454"
-- theme: spatial
-  group: spatial
-  year: 2026
   title: "Histopathology-centered computational evolution of spatial omics: integration, mapping, and foundation models"
   authors: "Ninghui Hao*, Xinxing Yang*, Boshen Yan, Dong Li, Junzhou Huang, Xintao Wu, Emily S. Ruiz, Arlene Ruiz de Luzuriaga, Chen Zhao, Guihong Wan"
   equal: true

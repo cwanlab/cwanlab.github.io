@@ -5,8 +5,10 @@ permalink: /publications/
 <p class="page-lede">Papers since Dr. Wan joined the University of Chicago in 2026. The full list is on <a href="{{ site.pi.scholar }}">Google Scholar</a>.</p>
 {% assign recent = site.data.publications | where_exp: "p", "p.year >= 2026" | group_by: "year" | sort: "name" | reverse %}
 {% for yr in recent %}
-<h2 class="year">{{ yr.name }}</h2>
-{% for p in yr.items %}{% include pub-row.html p=p %}{% endfor %}
+<section class="row">
+  <div class="row-label"><h2>{{ yr.name }}</h2></div>
+  <div>{% for p in yr.items %}{% include pub-row.html p=p %}{% endfor %}</div>
+</section>
 {% endfor %}
 
 {% assign earlier = site.data.publications | where_exp: "p", "p.year < 2026" | group_by: "year" | sort: "name" | reverse %}
