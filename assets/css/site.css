@@ -109,6 +109,9 @@ main.wrap { min-height: calc(100vh - 210px); padding-bottom: 24px; }
 .axis-item:first-child::before, .axis-item:last-child::after { display: none; }
 .axis-icon { position: absolute; z-index: 1; left: -43px; top: var(--mid); transform: translateY(-50%); width: 38px; height: 38px; display: grid; place-items: center; border-radius: 50%; background: color-mix(in srgb, var(--accent) 9%, var(--bg)); border: 1.5px solid var(--accent); color: var(--accent); }
 .axis-icon svg { width: 22px; height: 22px; }
+/* Research page: icons stay level with the direction name and the line runs to the end. */
+.axis.full .axis-item { align-items: start; --mid: 12px; }
+.axis.full .axis-item:last-child::after { display: block; bottom: 12px; }
 .axis-title { font-size: 17px; font-weight: 600; line-height: 1.4; margin: 0; color: var(--accent); }
 .axis-title a { color: var(--accent); }
 .axis-blurb { color: var(--soft); font-size: 15px; margin: 6px 0 0; }
