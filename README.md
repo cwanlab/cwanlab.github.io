@@ -11,8 +11,9 @@ rather than one: [Hao AI Lab](https://haoailab.com/) (quiet pages, one-line news
 beside each paper) and [CMU L3 Lab](https://cmu-l3.github.io/) (a small label on the left,
 content on the right).
 
-Type scale: lab name 44px on the home page and 23px in the header, page titles 22px, row labels
-17px, body 16px. The home page header shows only the logo, so the name appears once.
+Type scale: lab name 44px on the home page and 23px in the header, row labels 17px, body 16px.
+Nothing is said twice: the home page header shows only the logo (the name is in the hero), and
+inner pages have no visible title because the menu highlights the current page.
 
 ## Editing content
 

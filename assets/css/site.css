@@ -4,8 +4,8 @@
    JHU LDR (jhuldr.github.io): research directions on an axis (vertical here), a figure
    beside each paper;
    CMU L3 Lab (cmu-l3.github.io): a small label on the left, content on the right.
-   Type scale: lab name 44 (home) and 23 (header) / page title 22 / row label 17 / body 16.
-   Page titles never outsize the lab name. */
+   Type scale: lab name 44 (home) and 23 (header) / row label 17 / body 16.
+   Inner pages have no visible title: the menu highlights the current page. */
 :root {
   --bg: #ffffff;
   --panel: #f6f7f9;
@@ -151,6 +151,7 @@ main.wrap { min-height: calc(100vh - 210px); padding-bottom: 24px; }
 .page-title + .row { margin-top: 14px; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .sr-only + .row { border-top: 0; padding-top: 44px; }
+.sr-only + .page-lede, .sr-only + p { margin-top: 44px; }
 .row p:last-child { margin-bottom: 0; }
 .row h3:first-child { margin-top: 0; }
 .row h3 { font-size: 16px; }
