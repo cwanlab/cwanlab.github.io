@@ -1,5 +1,5 @@
 # Add `photo: /images/people/<file>.jpg` to show a photo instead of initials.
-# Optional: `url`, `note`, `role_short` (shown instead of `role` when the group label
+# Optional: `url` (personal homepage first, otherwise LinkedIn; leave out if neither), `note`, `role_short` (shown instead of `role` when the group label
 # already says most of it); a group can set `hide_role: true`.
 
 groups:
@@ -26,6 +26,7 @@ groups:
         since: 2027
       - name: Yusheng Tan
         photo: /images/people/yusheng-tan.jpg
+        url: https://yusheng-tan.github.io/
         role: Research Assistant (Computational)
         role_short: Computational
         since: 2026
@@ -33,6 +34,7 @@ groups:
     people:
       - name: Ninghui Hao
         photo: /images/people/ninghui-hao.jpg
+        url: https://haoninghui.github.io/
         role: PhD Student
         since: 2026
         note: External PhD advisor
