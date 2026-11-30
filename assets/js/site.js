@@ -1,3 +1,22 @@
+// Stale-page guard: browsers keep each page for ten minutes. If the site has been rebuilt
+// since this copy was saved, reload once so the visitor sees the current version.
+(() => {
+  const meta = document.querySelector('meta[name="build"]');
+  if (!meta || location.hostname === 'localhost') return;
+  fetch(meta.dataset.url + '?' + Date.now(), { cache: 'no-store' })
+    .then((r) => (r.ok ? r.text() : ''))
+    .then((latest) => {
+      latest = latest.trim();
+      if (!/^\d+$/.test(latest) || latest === meta.content) return;
+      try {
+        if (sessionStorage.getItem('reloaded-for') === latest) return;
+        sessionStorage.setItem('reloaded-for', latest);
+      } catch (e) { return; }
+      location.reload();
+    })
+    .catch(() => {});
+})();
+
 // Light / dark theme toggle (the choice is remembered per browser).
 document.querySelector('.theme-toggle')?.addEventListener('click', () => {
   const dark = document.documentElement.dataset.theme !== 'dark';

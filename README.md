@@ -45,6 +45,11 @@ gem install jekyll jekyll-seo-tag jekyll-sitemap jekyll-redirect-from webrick
 JEKYLL_NO_BUNDLER_REQUIRE=true jekyll serve
 ```
 
+## Seeing changes right away
+
+Browsers keep each page for ten minutes. Every page carries its build time and, on load,
+compares it with `build.txt`; if the site has been rebuilt since, the page reloads itself once.
+
 ## Where it is served
 
 `url` and `baseurl` are not set in `_config.yml`; GitHub Pages fills them in from the repository.
