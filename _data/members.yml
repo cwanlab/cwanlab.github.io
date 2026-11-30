@@ -1,8 +1,10 @@
 # Add `photo: /images/people/<file>.jpg` to show a photo instead of initials.
-# Optional: `links` (map of label -> URL), `note`.
+# Optional: `url`, `note`, `role_short` (shown instead of `role` when the group label
+# already says most of it); a group can set `hide_role: true`.
 
 groups:
   - title: Postdoctoral Scholars
+    hide_role: true        # the group label already says it
     people:
       - name: Running Zhao
         photo: /images/people/running-zhao.jpg
@@ -20,10 +22,12 @@ groups:
       - name: Sofia Angel
         photo: /images/people/sofia-angel.jpg
         role: Research Assistant (Clinical)
+        role_short: Clinical
         since: 2027
       - name: Yusheng Tan
         photo: /images/people/yusheng-tan.jpg
         role: Research Assistant (Computational)
+        role_short: Computational
         since: 2026
   - title: Students
     people:
