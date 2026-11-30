@@ -32,6 +32,7 @@ groups:
         role: MD Student
         since: 2026
       - name: Adam Kamel
+        photo: /images/people/adam-kamel.jpg
         role: Undergraduate Student
         since: 2026
 

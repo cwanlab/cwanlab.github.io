@@ -208,7 +208,7 @@ h2.year { font-size: 20px; color: var(--muted); font-weight: 600; margin-bottom:
 .team-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 32px 24px; }
 .member { text-align: center; }
 .member p { margin: 0; line-height: 1.45; }
-.avatar { width: 132px; height: 132px; margin: 0 auto 12px; object-fit: cover; border-radius: 50%; }
+.avatar { width: 150px; height: auto; aspect-ratio: 2 / 3; margin: 0 auto 12px; object-fit: cover; border-radius: 12px; }
 .member-name { font-weight: 600; font-size: 16px; }
 .member-role { font-size: 14px; color: var(--soft); }
 .member-since { font-size: 13.5px; color: var(--muted); margin-top: 2px !important; }
@@ -276,7 +276,7 @@ h2.year { font-size: 20px; color: var(--muted); font-weight: 600; margin-bottom:
   .news-list li { grid-template-columns: 1fr; gap: 2px; }
   .pi-card { grid-template-columns: 1fr; gap: 18px; padding: 20px; }
   .team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px; }
-  .avatar { width: 112px; height: 112px; }
+  .avatar { width: 128px; }
   .alumni { grid-template-columns: 1fr; }
   .talk { grid-template-columns: 84px minmax(0, 1fr); }
   .cv-grid { grid-template-columns: 1fr; }
