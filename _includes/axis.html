@@ -1,9 +1,10 @@
-{% comment %} Research directions on a vertical axis: direction on the left, its topics in a
-second column, so every line of text starts on one of two edges. `full` adds the long
+{% comment %} Research directions on a vertical axis: an icon badge on the axis, the direction
+on the left and its topics as bullet points in a second column. `full` adds the long
 title, a one-line description and the full topic list. {% endcomment %}
 <ol class="axis{% if include.full %} full{% endif %}">
   {% for t in site.data.research.themes %}
   <li class="axis-item t-{{ t.id }}" id="{{ t.id }}">
+    <span class="axis-icon">{% case t.id %}{% when "graph" %}{% include icons/theme-graph.svg %}{% when "spatial" %}{% include icons/theme-spatial.svg %}{% else %}{% include icons/theme-clinical.svg %}{% endcase %}</span>
     <div class="axis-head">
       {% if include.full %}
       <h3 class="axis-title">{{ t.title }}</h3>
