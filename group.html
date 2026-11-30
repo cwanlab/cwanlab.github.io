@@ -26,7 +26,7 @@ redirect_from:
       {% else %}<span class="avatar initials" aria-hidden="true">{{ parts.first | slice: 0 }}{{ parts.last | slice: 0 }}</span>{% endif %}
       <p class="member-name">{% if m.url %}<a href="{{ m.url }}">{{ m.name }}</a>{% else %}{{ m.name }}{% endif %}</p>
       {% unless g.hide_role %}<p class="member-role">{{ m.role_short | default: m.role }}</p>{% endunless %}
-      <p class="member-since">Since {{ m.since }}{% if m.note %} · {{ m.note }}{% endif %}</p>
+      <p class="member-since">Since {{ m.since }}{% if m.note %}<br>{{ m.note }}{% endif %}</p>
     </div>
     {% endfor %}
   </div>
