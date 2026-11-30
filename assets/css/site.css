@@ -97,7 +97,7 @@ main.wrap { min-height: calc(100vh - 210px); padding-bottom: 24px; }
 /* Research directions on a vertical axis. The axis sits in the gutter, so direction names
    start on the same edge as every other row's content, and the topics column starts where
    the paper text starts (300px + 28px, the same grid as .paper). Each icon and name is
-   centred on its topic list, and the line runs only between icons (O-O-O). */
+   centred on its topic list; the line starts at the first icon and runs on past the last. */
 .axis { list-style: none; margin: 0; padding: 0; position: relative; }
 .axis-item { --accent: var(--blue); --next: var(--blue); --pb: 22px; --mid: calc((100% - var(--pb)) / 2); position: relative; display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 6px 28px; align-items: center; padding: 0 0 var(--pb); margin: 0 0 22px; border-bottom: 1px solid var(--line); }
 .axis-item.t-graph { --accent: var(--maroon); --next: var(--violet); }
@@ -106,12 +106,14 @@ main.wrap { min-height: calc(100vh - 210px); padding-bottom: 24px; }
 .axis-item::before, .axis-item::after { content: ""; position: absolute; left: -25px; width: 2px; }
 .axis-item::before { top: 0; height: var(--mid); background: var(--accent); }
 .axis-item::after { top: var(--mid); bottom: -23px; background: linear-gradient(var(--accent), var(--next)); }
-.axis-item:first-child::before, .axis-item:last-child::after { display: none; }
+.axis-item:first-child::before { display: none; }
+/* the line continues past the last icon: more directions can be added later */
+.axis-item:last-child::after { bottom: -16px; }
 .axis-icon { position: absolute; z-index: 1; left: -43px; top: var(--mid); transform: translateY(-50%); width: 38px; height: 38px; display: grid; place-items: center; border-radius: 50%; background: color-mix(in srgb, var(--accent) 9%, var(--bg)); border: 1.5px solid var(--accent); color: var(--accent); }
 .axis-icon svg { width: 22px; height: 22px; }
 /* Research page: icons stay level with the direction name and the line runs to the end. */
 .axis.full .axis-item { align-items: start; --mid: 12px; }
-.axis.full .axis-item:last-child::after { display: block; bottom: 12px; }
+.axis.full .axis-item:last-child::after { bottom: 12px; }
 .axis-title { font-size: 17px; font-weight: 600; line-height: 1.4; margin: 0; color: var(--accent); }
 .axis-title a { color: var(--accent); }
 .axis-blurb { color: var(--soft); font-size: 15px; margin: 6px 0 0; }
