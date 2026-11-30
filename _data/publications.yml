@@ -89,16 +89,6 @@
     Paper: "https://doi.org/10.1001/jamanetworkopen.2026.14323"
 - theme: clinical
   group: aim
-  year: 2026
-  title: "Impact of clinicopathological features on prognosis of thin melanomas: a retrospective cohort analysis"
-  authors: "E. Beagles, S. Khattab, O. Burke, N. Nguyen, C. Chang, K. Roster, A. Rajeh, H. Rashdan, C. Moseley, B. Yan, A. Stagner, M. DeSimone, G. Wan, Y. Semenov"
-  venue: "British Journal of Dermatology"
-  tags: [melanoma, prognosis]
-  links:
-    Paper: "https://doi.org/10.1093/bjd/ljag034"
-
-- theme: clinical
-  group: aim
   year: 2024
   authors: "G. Wan, W. Chen, S. Khattab, K. Roster, N. Nguyen, B. Yan, A. Rajeh, J. Seo, H. Rashdan, L. Zubiri, M. J. Hadfield, S. Demehri, K-H Yu, W. Lotter, A. Gusev, N. R. LeBoeuf, K. L. Reynolds, S. G. Kwatra, Y. R. Semenov"
   title: "Multi-organ immune-related adverse events from immune checkpoint inhibitors and their downstream implications: a retrospective multicohort study"
