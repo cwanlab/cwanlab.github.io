@@ -1,6 +1,6 @@
 {% assign t = include.t %}
 {% assign papers = site.data.publications | where: "theme", t.id %}
-{% if include.full %}{% assign lim = 20 %}{% assign img = t.figure %}{% assign name = t.title %}{% else %}{% assign lim = 3 %}{% assign img = t.image %}{% assign name = t.short_title %}{% endif %}
+{% if include.full %}{% assign lim = 20 %}{% assign img = t.figure %}{% assign name = t.title %}{% else %}{% assign lim = 3 %}{% assign img = t.figure %}{% assign name = t.short_title %}{% endif %}
 <article class="theme-panel t-{{ t.id }}{% if include.full %} full{% endif %}" id="{{ t.id }}">
   <div class="theme-fig"><img src="{{ img | relative_url }}" alt="" loading="lazy"></div>
   <div class="theme-body">

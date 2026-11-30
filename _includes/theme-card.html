@@ -1,0 +1,15 @@
+{% assign t = include.t %}
+{% assign papers = site.data.publications | where: "theme", t.id %}
+<article class="theme-card t-{{ t.id }}">
+  <a class="theme-card-fig" href="{{ '/research/#' | append: t.id | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ t.figure | relative_url }}" alt="" loading="lazy"></a>
+  <div class="theme-card-body">
+    <p class="theme-num">0{{ include.n }}</p>
+    <h3 class="theme-title"><a href="{{ '/research/#' | append: t.id | relative_url }}">{{ t.short_title }}</a></h3>
+    <p class="theme-blurb">{{ t.blurb }}</p>
+    <ul class="theme-papers">
+      {% for p in papers limit: 2 %}{% assign link = p.links.Paper | default: p.links.first[1] %}
+      <li><a href="{{ link }}">{{ p.title }}</a><span>{{ p.venue }} {{ p.year }}</span></li>
+      {% endfor %}
+    </ul>
+  </div>
+</article>

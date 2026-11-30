@@ -16,23 +16,24 @@ redirect_from:
   </div>
 </section>
 
-<section class="team">
-  <h2>Members</h2>
+{% for g in site.data.members.groups %}
+<section class="team-row">
+  <h2>{{ g.title }}</h2>
   <div class="team-grid">
-    {% assign i = 0 %}
-    {% for g in site.data.members.groups %}{% for m in g.people %}{% assign parts = m.name | split: " " %}{% assign i = i | plus: 1 %}
+    {% for m in g.people %}{% assign parts = m.name | split: " " %}
     <div class="member">
-      {% if m.photo %}<img class="avatar" src="{{ m.photo | relative_url }}" alt="{{ m.name }}" loading="lazy" width="400" height="400">
-      {% else %}<span class="avatar initials c{{ i | modulo: 4 }}" aria-hidden="true">{{ parts.first | slice: 0 }}{{ parts.last | slice: 0 }}</span>{% endif %}
-      <p class="member-name">{{ m.name }}</p>
+      {% if m.photo %}<img class="avatar" src="{{ m.photo | relative_url }}" alt="{{ m.name }}" loading="lazy" width="800" height="1200">
+      {% else %}<span class="avatar initials" aria-hidden="true">{{ parts.first | slice: 0 }}{{ parts.last | slice: 0 }}</span>{% endif %}
+      <p class="member-name">{% if m.url %}<a href="{{ m.url }}">{{ m.name }}</a>{% else %}{{ m.name }}{% endif %}</p>
       <p class="member-role">{{ m.role }}</p>
       <p class="member-since">Since {{ m.since }}{% if m.note %} · {{ m.note }}{% endif %}</p>
     </div>
-    {% endfor %}{% endfor %}
+    {% endfor %}
   </div>
 </section>
+{% endfor %}
 
-<section class="team">
+<section class="team-row">
   <h2>Alumni</h2>
   <ul class="alumni">
     {% for a in site.data.members.alumni %}

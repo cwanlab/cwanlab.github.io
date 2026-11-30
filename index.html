@@ -24,8 +24,8 @@ redirect_from:
 
 <section>
   <div class="sec-head"><h2>Research</h2><a href="{{ '/research/' | relative_url }}">Research and funding →</a></div>
-  <div class="themes">
-    {% for t in site.data.research.themes %}{% include theme-panel.html t=t n=forloop.index %}{% endfor %}
+  <div class="theme-cards">
+    {% for t in site.data.research.themes %}{% include theme-card.html t=t n=forloop.index %}{% endfor %}
   </div>
   <p class="all-pubs"><a href="{{ '/publications/' | relative_url }}">All publications, with figures →</a></p>
 </section>
@@ -48,7 +48,11 @@ redirect_from:
   </div>
 </section>
 
-<section class="sponsors">
+<section class="news-split sponsors">
+  <div class="news-side"><h2>Sponsors</h2></div>
   {% assign sponsors = site.data.funding | map: "sponsor" | uniq %}
-  <p><span class="kicker">Supported by</span> {{ sponsors | join: " · " }}</p>
+  <div>
+    <ul class="sponsor-list">{% for sp in sponsors %}<li>{{ sp }}</li>{% endfor %}</ul>
+    <p class="more-link"><a href="{{ '/research/#funding' | relative_url }}">Funding details →</a></p>
+  </div>
 </section>

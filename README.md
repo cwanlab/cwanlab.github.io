@@ -5,10 +5,12 @@ Redesign of [cwanlab.github.io](https://cwanlab.github.io). Plain Jekyll, built 
 ## Design
 
 Clean white pages in Inter, soft rounded cards and pill tags, with the maroon/blue of the
-dot-grid "cw" logo (after the [UW IDL](https://idl.uw.edu/) mark) as accents. Ideas borrowed from
-[Stanford CRFM](https://crfm.stanford.edu/) (airy white space, soft grey text, small uppercase labels),
-[Hao AI Lab](https://haoailab.com/) (quiet one-line news) and [JHU LDR](https://jhuldr.github.io/)
-(each paper shown beside a figure from the paper).
+dot-grid "cw" logo (after the [UW IDL](https://idl.uw.edu/) mark) as accents.
+
+Main references: [Hao AI Lab](https://haoailab.com/) (quiet single column, one-line news, sponsors)
+and [JHU LDR](https://jhuldr.github.io/) (lab photo up front, research directions, a figure beside
+each paper). A third, [CMU L3 Lab](https://cmu-l3.github.io/), gave the "small label on the left,
+content on the right" rows used for News, Sponsors and the People groups.
 
 Figure credits for paper images are kept in `_data/publications.yml` (`figure_credit`) and shown
 as the image's hover text.
@@ -23,7 +25,7 @@ Almost everything lives in `_data/` — edit the YAML and push.
 | Lab photos (banner on Home and People; `wide` is a 16:7 crop, `src` the 4:3 photo used on phones) | `_data/photos.yml`, images in `images/lab/` |
 | Publications (2026+ get `figure`, `figure_credit`, `tags`; figures in `images/papers/`) | `_data/publications.yml` |
 | Research themes (`image` = close-up for Home, `figure` = full figure for the Research page; papers join a theme via `theme:` in publications.yml) | `_data/research.yml` |
-| Members & alumni | `_data/members.yml` (add `photo:` to replace initials) |
+| Members & alumni | `_data/members.yml` (`photo:` is a 2:3 portrait, 800×1200, in `images/people/`; optional `url:`) |
 | Funding (shown on Research; sponsors line on Home) | `_data/funding.yml` |
 | Talks & teaching | `talks.md` |
 | Openings & contact | `openings.html` |

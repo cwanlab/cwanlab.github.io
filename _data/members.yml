@@ -5,6 +5,8 @@ groups:
   - title: Postdoctoral Scholars
     people:
       - name: Running Zhao
+        photo: /images/people/running-zhao.jpg
+        url: https://zhaorunning.github.io/
         role: Postdoctoral Scholar
         since: 2026
         degree: PhD
@@ -20,15 +22,18 @@ groups:
         role: Research Assistant (Clinical)
         since: 2027
       - name: Yusheng Tan
+        photo: /images/people/yusheng-tan.jpg
         role: Research Assistant (Computational)
         since: 2026
   - title: Students
     people:
       - name: Ninghui Hao
+        photo: /images/people/ninghui-hao.jpg
         role: PhD Student
         since: 2026
         note: External PhD advisor
       - name: Ash Arian
+        photo: /images/people/ash-arian.jpg
         role: MD Student
         since: 2026
       - name: Adam Kamel
