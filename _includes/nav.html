@@ -2,7 +2,7 @@
   <div class="wrap bar">
     <a class="brand" href="{{ '/' | relative_url }}" aria-label="{{ site.title }} home">
       <span class="mark-logo">{% include logo-cw.svg %}</span>
-      <span class="brand-name">{{ site.title }}</span>
+      {% unless page.url == "/" %}<span class="brand-name">{{ site.title }}</span>{% endunless %}
     </a>
     <nav class="nav" aria-label="Main">
       <ul>

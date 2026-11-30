@@ -4,8 +4,6 @@ permalink: /people/
 redirect_from:
   - /group/
 ---
-{% include carousel.html %}
-
 <section class="pi-card">
   <img class="pi-photo" src="{{ site.pi.photo | relative_url }}" alt="{{ site.pi.name }}" width="400" height="400">
   <div>
@@ -17,12 +15,12 @@ redirect_from:
 </section>
 
 {% for g in site.data.members.groups %}
-<section class="team-row">
-  <h2>{{ g.title }}</h2>
+<section class="row">
+  <div class="row-label"><h2>{{ g.title }}</h2></div>
   <div class="team-grid">
     {% for m in g.people %}{% assign parts = m.name | split: " " %}
     <div class="member">
-      {% if m.photo %}<img class="avatar" src="{{ m.photo | relative_url }}" alt="{{ m.name }}" loading="lazy" width="800" height="1200">
+      {% if m.photo %}<img class="avatar" src="{{ m.photo | relative_url }}" alt="{{ m.name }}" loading="lazy" width="480" height="480">
       {% else %}<span class="avatar initials" aria-hidden="true">{{ parts.first | slice: 0 }}{{ parts.last | slice: 0 }}</span>{% endif %}
       <p class="member-name">{% if m.url %}<a href="{{ m.url }}">{{ m.name }}</a>{% else %}{{ m.name }}{% endif %}</p>
       <p class="member-role">{{ m.role }}</p>
@@ -33,8 +31,8 @@ redirect_from:
 </section>
 {% endfor %}
 
-<section class="team-row">
-  <h2>Alumni</h2>
+<section class="row">
+  <div class="row-label"><h2>Alumni</h2></div>
   <ul class="alumni">
     {% for a in site.data.members.alumni %}
     <li><span class="alum-name">{{ a.name }}</span><span class="alum-what">{{ a.was }} ({{ a.year }})</span><span class="alum-next">Now: {{ a.next }}</span></li>

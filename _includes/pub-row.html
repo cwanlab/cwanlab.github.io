@@ -1,10 +1,7 @@
 {% assign p = include.p %}
 {% assign link = p.links.Paper | default: p.links.first[1] %}
-<article class="paper">
-  <div class="paper-fig">
-    {% if p.figure %}<a href="{{ link }}" tabindex="-1" aria-hidden="true"><img src="{{ p.figure | relative_url }}" alt="" loading="lazy"{% if p.figure_credit %} title="{{ p.figure_credit | strip_html | escape }}"{% endif %}></a>
-    {% else %}<div class="paper-fig-empty" aria-hidden="true">{{ p.venue }}</div>{% endif %}
-  </div>
+<article class="paper{% unless p.figure %} no-fig{% endunless %}">
+  {% if p.figure %}<a class="paper-fig" href="{{ link }}" tabindex="-1" aria-hidden="true"><img src="{{ p.figure | relative_url }}" alt="" loading="lazy"{% if p.figure_credit %} title="{{ p.figure_credit | strip_html | escape }}"{% endif %}></a>{% endif %}
   <div class="paper-body">
     <h3 class="paper-title">{% if link %}<a href="{{ link }}">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}</h3>
     {% if p.tags %}<p class="paper-tags">{% for t in p.tags %}<span>{{ t }}</span>{% endfor %}</p>{% endif %}

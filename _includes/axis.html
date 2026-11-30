@@ -1,0 +1,15 @@
+{% comment %} Research directions on a vertical axis. `full` adds the long title, blurb and full item list. {% endcomment %}
+<ol class="axis{% if include.full %} full{% endif %}">
+  {% for t in site.data.research.themes %}
+  <li class="axis-item t-{{ t.id }}" id="{{ t.id }}">
+    {% if include.full %}
+    <h2 class="axis-title">{{ t.title }}</h2>
+    <p class="axis-blurb">{{ t.blurb }}</p>
+    <ul class="axis-list">{% for i in t.items %}<li>{{ i }}</li>{% endfor %}</ul>
+    {% else %}
+    <h3 class="axis-title"><a href="{{ '/research/#' | append: t.id | relative_url }}">{{ t.short_title }}</a></h3>
+    <ul class="axis-list">{% for i in t.home %}<li>{{ i }}</li>{% endfor %}</ul>
+    {% endif %}
+  </li>
+  {% endfor %}
+</ol>

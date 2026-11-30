@@ -4,19 +4,16 @@ permalink: /research/
 redirect_from:
   - /funding/
 ---
-<p class="page-lede">{{ site.tagline }}. Each direction below shows a figure from one of our papers and the papers behind it.</p>
+<p class="page-lede">{{ site.tagline }}.</p>
 
-<div class="themes full">
-  {% for t in site.data.research.themes %}{% include theme-panel.html t=t n=forloop.index full=true %}{% endfor %}
-</div>
+{% include axis.html full=true %}
 
-<section id="funding">
-  <h2>Funding</h2>
+<section class="row" id="funding">
+  <div class="row-label"><h2>Funding</h2></div>
   <div class="funds">
     {% for f in site.data.funding %}
     <div class="fund">
-      <p class="fund-sponsor">{{ f.sponsor }}{% if f.active %} <span class="badge">Active</span>{% endif %}</p>
-      <p class="fund-award">{{ f.award }}</p>
+      <p class="fund-award"><strong>{{ f.sponsor }}</strong> · {{ f.award }}{% if f.active %} <span class="badge">Active</span>{% endif %}</p>
       <p class="fund-project">{{ f.project }}</p>
       <p class="muted">{{ f.role }} · {{ f.period }}</p>
     </div>

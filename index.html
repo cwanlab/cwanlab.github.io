@@ -7,34 +7,35 @@ redirect_from:
   - /news/
 ---
 <section class="hero">
-  <p class="kicker">{{ site.affiliation }}</p>
-  <h1 class="hero-title">AI for spatial biology<br>and precision medicine.</h1>
-  <a class="hiring" href="{{ '/openings/' | relative_url }}"><span class="pulse" aria-hidden="true"></span>We are recruiting postdocs and research assistants <span aria-hidden="true">→</span></a>
+  <div class="hero-text">
+    <h1 class="hero-name">{{ site.title }}</h1>
+    <p class="hero-tag">AI for spatial biology and precision medicine</p>
+    <p class="hero-aff">{{ site.affiliation }}</p>
+    <p class="hero-intro">At CWan Lab (pronounced “Wan Lab”), we advance the foundations of artificial intelligence and machine learning to address key challenges in health, with a focus on spatially resolved biomedical data. Our work bridges algorithmic innovation and real-world application, developing biologically interpretable and clinically impactful models that uncover disease mechanisms and drive personalized medicine.</p>
+    <a class="hiring" href="{{ '/openings/' | relative_url }}"><span class="pulse" aria-hidden="true"></span>We are recruiting postdocs and research assistants <span aria-hidden="true">→</span></a>
+  </div>
+  {% assign ph = site.data.photos.first %}
+  <figure class="hero-photo">
+    <img src="{{ ph.src | relative_url }}" alt="{{ ph.alt }}" width="1400" height="1049">
+    <figcaption>{{ ph.caption }}</figcaption>
+  </figure>
 </section>
 
-{% include carousel.html %}
+<section class="row">
+  <div class="row-label"><h2>Research</h2><a href="{{ '/research/' | relative_url }}">More →</a></div>
+  <div>{% include axis.html %}</div>
+</section>
 
-<section class="about">
-  <p class="about-lead">At CWan Lab (pronounced “Wan Lab”), we advance the foundations of artificial intelligence and machine learning to address key challenges in health, with a focus on spatially resolved biomedical data.</p>
-  <div class="about-more">
-    <p>Our work bridges algorithmic innovation and real-world application, developing biologically interpretable and clinically impactful models that uncover disease mechanisms and drive personalized medicine.</p>
-    <p class="muted">Papers and tutorials at AAAI, IJCAI, KDD, MICCAI, ICDM, ML4H, <em>The Lancet Oncology</em>, <em>JAMA Network Open</em> and <em>Briefings in Bioinformatics</em>.</p>
+<section class="row">
+  <div class="row-label"><h2>Publications</h2><a href="{{ '/publications/' | relative_url }}">All →</a></div>
+  <div>
+    {% assign recent = site.data.publications | where_exp: "p", "p.year >= 2026" | where_exp: "p", "p.figure" %}
+    {% for p in recent limit: 4 %}{% include pub-row.html p=p %}{% endfor %}
   </div>
 </section>
 
-<section>
-  <div class="sec-head"><h2>Research</h2><a href="{{ '/research/' | relative_url }}">Research and funding →</a></div>
-  <div class="theme-cards">
-    {% for t in site.data.research.themes %}{% include theme-card.html t=t n=forloop.index %}{% endfor %}
-  </div>
-  <p class="all-pubs"><a href="{{ '/publications/' | relative_url }}">All publications, with figures →</a></p>
-</section>
-
-<section class="news-split" id="news">
-  <div class="news-side">
-    <h2>News</h2>
-    <p class="muted">Papers, talks, funding and people.</p>
-  </div>
+<section class="row" id="news">
+  <div class="row-label"><h2>News</h2></div>
   <div>
     <ul class="news-list">
       {% for n in site.data.news limit: 6 %}{% include news-item.html n=n %}{% endfor %}
@@ -48,11 +49,8 @@ redirect_from:
   </div>
 </section>
 
-<section class="news-split sponsors">
-  <div class="news-side"><h2>Sponsors</h2></div>
+<section class="row">
+  <div class="row-label"><h2>Sponsors</h2><a href="{{ '/research/#funding' | relative_url }}">Funding →</a></div>
   {% assign sponsors = site.data.funding | map: "sponsor" | uniq %}
-  <div>
-    <ul class="sponsor-list">{% for sp in sponsors %}<li>{{ sp }}</li>{% endfor %}</ul>
-    <p class="more-link"><a href="{{ '/research/#funding' | relative_url }}">Funding details →</a></p>
-  </div>
+  <ul class="sponsor-list">{% for sp in sponsors %}<li>{{ sp }}</li>{% endfor %}</ul>
 </section>
