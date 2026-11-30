@@ -5,13 +5,15 @@ redirect_from:
   - /resume/
 ---
 
-<section class="pi-card">
-  <img class="pi-photo" src="{{ site.pi.photo | relative_url }}" alt="{{ site.pi.name }}" width="400" height="400">
-  <div>
-    <p class="kicker">Principal Investigator</p>
-    <h2>{{ site.pi.name }}</h2>
-    <p>{{ site.pi.title }}, Institute for Population and Precision Health, {{ site.pi.employer }}. {{ site.pi.note }}.</p>
-    <p class="pi-links"><a href="mailto:{{ site.pi.email }}">Email</a><a href="{{ site.pi.scholar }}">Google Scholar</a><a href="https://github.com/{{ site.pi.github }}">GitHub</a></p>
+<section class="row">
+  <div class="row-label"><h2>Principal Investigator</h2></div>
+  <div class="pi-card">
+    <img class="pi-photo" src="{{ site.pi.photo | relative_url }}" alt="{{ site.pi.name }}" width="400" height="400">
+    <div>
+      <h3>{{ site.pi.name }}</h3>
+      <p>{{ site.pi.title }}, Institute for Population and Precision Health, {{ site.pi.employer }}. {{ site.pi.note }}.</p>
+      <p class="pi-links"><a href="mailto:{{ site.pi.email }}">Email</a><a href="{{ site.pi.scholar }}">Google Scholar</a><a href="https://github.com/{{ site.pi.github }}">GitHub</a></p>
+    </div>
   </div>
 </section>
 
