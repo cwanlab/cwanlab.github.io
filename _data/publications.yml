@@ -10,6 +10,7 @@
   authors: "Yusheng Tan*, Running Zhao*, Sofia Angel, Ninghui Hao, Ash Arian, Nikita N. Dulin, Jay Lin, Ou Zhu, Faiza Shaik, Xinxing Yang, Bonnie W. Leung, Katie Roster, Arlene Ruiz de Luzuriaga, Kenneth Lee, Alejandra Lastra, Habibul Ahsan, Guihong C. Wan"
   equal: true
   venue: "Machine Learning for Health (ML4H)"
+  selected: true
   tags: [language models, wearables, multi-agent systems]
   figure: /images/papers/sleep-guidance.jpg
   figure_credit: 'Fig. 1 from Tan et al., ML4H 2026, arXiv:2609.22463, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.'
@@ -22,6 +23,8 @@
   title: "Refining the definition of acral melanoma: Histologic and anatomic considerations"
   authors: "E. Beagles, S. Khattab, O. Burke, A. Mahajan, D. Ciampa, S. Xu, C. Thang, C. Moseley, C. Lu, S. Goryachev, C. Zheng, L. Huhmann, N. Fillmore, G. Wan, J. Hwang, C. Chang, N. Nguyen, R. Hartman, M. Asgari, M. DeSimone, M. Hurlbert, Y. Semenov"
   venue: "Journal of the American Academy of Dermatology"
+  figure: /images/papers/acral-melanoma.jpg
+  figure_credit: 'Fig. 2 from the medRxiv preprint of this paper, doi:10.1101/2025.06.24.25330235. © the authors.'
   tags: [melanoma, dermatopathology]
   links:
     Paper: "https://doi.org/10.1016/j.jaad.2026.08.096"
@@ -31,6 +34,9 @@
   title: "RECON infers regions of interest from H&E images and reconstructs whole-slide molecular profiles at single-cell resolution"
   authors: "Xinxing Yang, Ninghui Hao, Running Zhao, Sofia Angel, Yusheng Tan, Christine G. Lian, L. Zhou, D. Olson, Kun-Hsing Yu, Arlene Ruiz de Luzuriaga, Guihong Wan"
   venue: "bioRxiv preprint"
+  selected: true
+  figure: /images/papers/recon.jpg
+  figure_credit: 'Fig. 1a from Yang et al., bioRxiv 2026, doi:10.64898/2026.08.25.747122, <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>.'
   tags: [spatial omics, histopathology, single-cell]
   links:
     Paper: "https://doi.org/10.64898/2026.08.25.747122"
@@ -50,6 +56,7 @@
   authors: "Ninghui Hao*, Xinxing Yang*, Boshen Yan, Dong Li, Junzhou Huang, Xintao Wu, Emily S. Ruiz, Arlene Ruiz de Luzuriaga, Chen Zhao, Guihong Wan"
   equal: true
   venue: "Briefings in Bioinformatics"
+  selected: true
   tags: [spatial omics, histopathology, foundation models]
   figure: /images/papers/spatial-omics.jpg
   figure_credit: 'Graphical abstract from Hao et al., Briefings in Bioinformatics 2026, doi:10.1093/bib/bbag387, <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>. Created with BioRender.com.'
@@ -74,6 +81,7 @@
   title: "Systemic Glucocorticoid Immunosuppression and Survival Among Immune Checkpoint Inhibitor Recipients"
   authors: "Guihong Wan, Nga Nguyen, Charles Lu, Sara Khattab, Boshen Yan, Munachimso Amadife, Bonnie W. Leung, Wenxin Chen, Ahmad Rajeh, Kimberly Tang, Christopher Thang, Genevieve Boland, Kerry L. Reynolds, Kun-Hsing Yu, Alexander Gusev, Nicole R. LeBoeuf, Shawn G. Kwatra, Yevgeniy R. Semenov"
   venue: "JAMA Network Open"
+  selected: true
   tags: [immunotherapy, survival analysis, real-world data]
   figure: /images/papers/glucocorticoids.jpg
   figure_credit: 'Fig. 1 from Wan et al., JAMA Network Open 2026;9(5):e2614323, doi:10.1001/jamanetworkopen.2026.14323, <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>.'

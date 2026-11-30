@@ -29,7 +29,7 @@ redirect_from:
 <section class="row">
   <div class="row-label"><h2>Publications</h2><a href="{{ '/publications/' | relative_url }}">All →</a></div>
   <div>
-    {% assign recent = site.data.publications | where_exp: "p", "p.year >= 2026" | where_exp: "p", "p.figure" %}
+    {% assign recent = site.data.publications | where: "selected", true %}
     {% for p in recent limit: 4 %}{% include pub-row.html p=p %}{% endfor %}
   </div>
 </section>
