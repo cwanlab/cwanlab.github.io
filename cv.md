@@ -1,5 +1,5 @@
 ---
-title: Dr. Wan
+title: About the PI
 permalink: /cv/
 redirect_from:
   - /resume/

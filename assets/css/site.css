@@ -94,27 +94,22 @@ main.wrap { min-height: calc(100vh - 210px); padding-bottom: 24px; }
 .row-label h2 { font-size: 17px; font-weight: 700; margin: 0 0 4px; }
 .row-label a { font-size: 14px; font-weight: 500; }
 
-/* Research directions on a vertical axis */
-.axis { list-style: none; margin: 0; padding: 0 0 0 30px; position: relative; }
-.axis::before { content: ""; position: absolute; left: 5px; top: 8px; bottom: 8px; width: 3px; border-radius: 2px; background: linear-gradient(var(--maroon), var(--violet) 50%, var(--blue)); }
-.axis-item { position: relative; padding-bottom: 26px; --accent: var(--blue); }
+/* Research directions on a vertical axis. The axis sits in the gutter, so direction names
+   start on the same edge as every other row's content, and the topics column starts where
+   the paper text starts (300px + 28px, the same grid as .paper). */
+.axis { list-style: none; margin: 0; padding: 0; position: relative; }
+.axis::before { content: ""; position: absolute; left: -25px; top: 7px; bottom: 7px; width: 3px; border-radius: 2px; background: linear-gradient(var(--maroon), var(--violet) 50%, var(--blue)); }
+.axis-item { position: relative; display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 6px 28px; padding: 0 0 22px; margin: 0 0 22px; border-bottom: 1px solid var(--line); --accent: var(--blue); }
 .axis-item.t-graph { --accent: var(--maroon); }
 .axis-item.t-spatial { --accent: var(--violet); }
-.axis-item:last-child { padding-bottom: 0; }
-.axis-item::before { content: ""; position: absolute; left: -30px; top: 5px; width: 13px; height: 13px; border-radius: 50%; background: var(--bg); border: 3px solid var(--accent); }
-.axis-title { font-size: 17px; font-weight: 600; margin: 0 0 6px; }
+.axis-item:last-child { padding-bottom: 0; margin-bottom: 0; border-bottom: 0; }
+.axis-item::before { content: ""; position: absolute; left: -30px; top: 6px; width: 13px; height: 13px; border-radius: 50%; background: var(--bg); border: 3px solid var(--accent); }
+.axis-title { font-size: 17px; font-weight: 600; line-height: 1.4; margin: 0; color: var(--accent); }
 .axis-title a { color: var(--accent); }
-.axis-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 0; color: var(--soft); font-size: 15px; }
-.axis-list li:not(:last-child)::after { content: "·"; margin: 0 10px; color: var(--muted); }
-.axis.full { padding-bottom: 0; }
-.axis.full .axis-item { padding-bottom: 30px; }
-.axis.full .axis-item:last-child { padding-bottom: 0; }
-.axis.full .axis-item::before { top: 6px; }
-.axis.full .axis-title { font-size: 19px; font-weight: 700; color: var(--accent); margin: 0 0 6px; }
-.axis-blurb { color: var(--soft); margin: 0 0 8px; }
-.axis.full .axis-list { display: block; padding-left: 18px; list-style: disc; }
-.axis.full .axis-list li { margin-bottom: 3px; }
-.axis.full .axis-list li::after { content: none; }
+.axis-blurb { color: var(--soft); font-size: 15px; margin: 6px 0 0; }
+.axis-list { list-style: none; margin: 0; padding: 0; color: var(--soft); font-size: 15px; }
+.axis-list li { line-height: 1.5; padding: 1px 0 7px; }
+.axis-list li:last-child { padding-bottom: 0; }
 
 /* Papers: a figure from the paper on the left */
 .paper { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 28px; align-items: center; padding: 20px 0; border-top: 1px solid var(--line); }
@@ -224,13 +219,16 @@ main.wrap { min-height: calc(100vh - 210px); padding-bottom: 24px; }
   .hero { grid-template-columns: 1fr; gap: 32px; padding: 36px 0 44px; }
   .row { grid-template-columns: 1fr; gap: 16px; padding: 32px 0; }
   .row-label { display: flex; align-items: baseline; justify-content: space-between; }
+  .axis { padding-left: 28px; }
+  .axis::before { left: 5px; }
+  .axis-item::before { left: -28px; }
+  .axis-item { grid-template-columns: minmax(0, 1fr); }
   }
 @media (max-width: 640px) {
   :root { --gap: 18px; }
   .brand-name { font-size: 21px; }
   .page-title { font-size: 20px; margin-top: 32px; }
-  .axis:not(.full) .axis-list { display: block; }
-  .axis:not(.full) .axis-list li::after { content: none; }
+
   .nav ul { gap: 2px 16px; }
   .hero-name { font-size: 36px; }
   .hero-tag { font-size: 19px; }

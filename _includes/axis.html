@@ -1,15 +1,18 @@
-{% comment %} Research directions on a vertical axis. `full` adds the long title, blurb and full item list. {% endcomment %}
+{% comment %} Research directions on a vertical axis: direction on the left, its topics in a
+second column, so every line of text starts on one of two edges. `full` adds the long
+title, a one-line description and the full topic list. {% endcomment %}
 <ol class="axis{% if include.full %} full{% endif %}">
   {% for t in site.data.research.themes %}
   <li class="axis-item t-{{ t.id }}" id="{{ t.id }}">
-    {% if include.full %}
-    <h2 class="axis-title">{{ t.title }}</h2>
-    <p class="axis-blurb">{{ t.blurb }}</p>
-    <ul class="axis-list">{% for i in t.items %}<li>{{ i }}</li>{% endfor %}</ul>
-    {% else %}
-    <h3 class="axis-title"><a href="{{ '/research/#' | append: t.id | relative_url }}">{{ t.short_title }}</a></h3>
-    <ul class="axis-list">{% for i in t.home %}<li>{{ i }}</li>{% endfor %}</ul>
-    {% endif %}
+    <div class="axis-head">
+      {% if include.full %}
+      <h3 class="axis-title">{{ t.title }}</h3>
+      <p class="axis-blurb">{{ t.blurb }}</p>
+      {% else %}
+      <h3 class="axis-title"><a href="{{ '/research/#' | append: t.id | relative_url }}">{{ t.short_title }}</a></h3>
+      {% endif %}
+    </div>
+    <ul class="axis-list">{% if include.full %}{% for i in t.items %}<li>{{ i }}</li>{% endfor %}{% else %}{% for i in t.home %}<li>{{ i }}</li>{% endfor %}{% endif %}</ul>
   </li>
   {% endfor %}
 </ol>
