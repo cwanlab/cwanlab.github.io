@@ -26,7 +26,7 @@ Almost everything lives in `_data/` — edit the YAML and push.
 | Research directions (`short_title` and `home` for the Home axis; `title`, `blurb`, `items` for the Research page) | `_data/research.yml` |
 | Members & alumni | `_data/members.yml` (`photo:` is the largest square of the photo as sent, half-body, 640×640, in `images/people/`; optional `url:`) |
 | Funding (shown on Research; sponsors line on Home) | `_data/funding.yml` |
-| Talks & teaching | `talks.md` |
+| Talks & Teaching page | `talks.md` |
 | Openings & contact | `openings.html` |
 | PI bio / CV | `cv.md` |
 | Site name, PI info, navigation | `_config.yml` |

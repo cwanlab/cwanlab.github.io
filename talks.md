@@ -1,5 +1,5 @@
 ---
-title: Talks
+title: "Talks & Teaching"
 permalink: /talks/
 redirect_from:
   - /teaching/
