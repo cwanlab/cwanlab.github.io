@@ -77,17 +77,15 @@ main.wrap { min-height: calc(100vh - 210px); padding-bottom: 24px; }
 .theme-toggle svg { width: 16px; height: 16px; }
 
 /* ---------- Home ---------- */
-.hero { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); gap: 56px; align-items: center; padding: 56px 0 60px; }
-.hero-aff { font-size: 14.5px; color: var(--muted); margin: 0 0 18px; }
+/* The intro starts on the same vertical line as the bullet column of the Research row below */
+.hero { display: grid; grid-template-columns: minmax(0, 494fr) minmax(0, 418fr); gap: 64px; align-items: center; padding: 64px 0 68px; }
+.hero-aff { font-size: 14.5px; color: var(--muted); margin: 0 0 22px; }
 .hero-name { font-size: 44px; font-weight: 700; letter-spacing: -.025em; line-height: 1.1; }
 .hero-tag { font-size: 21px; font-weight: 500; line-height: 1.4; color: var(--text); margin: 10px 0 6px; }
-.hero-intro { color: var(--soft); margin-bottom: 22px; }
+.hero-intro { color: var(--soft); margin: 0; }
 .hiring { display: inline-flex; align-items: center; gap: 10px; padding: 7px 16px 7px 12px; border: 1px solid var(--line); border-radius: 999px; color: var(--text); font-size: 14.5px; font-weight: 500; }
 .hiring:hover { text-decoration: none; border-color: var(--muted); }
 .pulse { width: 8px; height: 8px; border-radius: 50%; background: #2fa36b; box-shadow: 0 0 0 4px rgba(47, 163, 107, .16); flex: none; }
-.hero-photo { margin: 0; }
-.hero-photo img { width: 100%; height: auto; border-radius: 12px; }
-.hero-photo figcaption { margin-top: 10px; font-size: 13.5px; color: var(--muted); text-align: center; }
 
 /* Rows: a small label on the left, content on the right */
 .row { display: grid; grid-template-columns: var(--label) minmax(0, 1fr); gap: 40px; padding: 40px 0; border-top: 1px solid var(--line); }

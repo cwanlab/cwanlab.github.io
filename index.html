@@ -7,18 +7,13 @@ redirect_from:
   - /news/
 ---
 <section class="hero">
-  <div class="hero-text">
+  <div class="hero-head">
     <h1 class="hero-name">{{ site.title }}</h1>
     <p class="hero-tag">AI for spatial biology and precision medicine</p>
     <p class="hero-aff">{{ site.affiliation }}</p>
-    <p class="hero-intro">At CWan Lab (pronounced “Wan Lab”), we advance the foundations of artificial intelligence and machine learning to address key challenges in health, with a focus on spatially resolved biomedical data. Our work bridges algorithmic innovation and real-world application, developing biologically interpretable and clinically impactful models that uncover disease mechanisms and drive personalized medicine.</p>
     <a class="hiring" href="{{ '/openings/' | relative_url }}"><span class="pulse" aria-hidden="true"></span>We are recruiting postdocs and research assistants <span aria-hidden="true">→</span></a>
   </div>
-  {% assign ph = site.data.photos.first %}
-  <figure class="hero-photo">
-    <img src="{{ ph.src | relative_url }}" alt="{{ ph.alt }}" width="1400" height="1049">
-    <figcaption>{{ ph.caption }}</figcaption>
-  </figure>
+  <p class="hero-intro">At CWan Lab (pronounced “Wan Lab”), we advance the foundations of artificial intelligence and machine learning to address key challenges in health, with a focus on spatially resolved biomedical data. Our work bridges algorithmic innovation and real-world application, developing biologically interpretable and clinically impactful models that uncover disease mechanisms and drive personalized medicine.</p>
 </section>
 
 <section class="row">
