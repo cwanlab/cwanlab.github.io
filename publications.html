@@ -2,7 +2,7 @@
 title: Publications
 permalink: /publications/
 ---
-<p class="page-lede">Papers since Dr. Wan joined the University of Chicago in 2026. The full list is on <a href="{{ site.pi.scholar }}">Google Scholar</a>.</p>
+<p class="page-lede">The full list is on <a href="{{ site.pi.scholar }}">Google Scholar</a>.</p>
 {% assign recent = site.data.publications | where_exp: "p", "p.year >= 2026" | group_by: "year" | sort: "name" | reverse %}
 {% for yr in recent %}
 <section class="row">

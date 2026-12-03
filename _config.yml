@@ -34,12 +34,12 @@ nav:
     url: /research/
   - title: Publications
     url: /publications/
-  - title: Group
-    url: /group/
   - title: Talks
     url: /talks/
   - title: Teaching
     url: /teaching/
+  - title: Group
+    url: /group/
   - title: Openings
     url: /openings/
 

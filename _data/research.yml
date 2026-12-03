@@ -1,14 +1,15 @@
 themes:
   - id: graph
-    short: Graph learning
-    short_title: Machine Learning
-    home: [Graph Neural Networks, Representation Learning, Large Language & Vision Models]
-    title: Graph and Deep Learning for Biomedical Data
-    blurb: Learning representations that respect the structure of biology and medicine.
+    short: Foundation models
+    short_title: Foundation Models & Agents
+    home: [Large Language & Vision Models, AI Agents, Graph & Representation Learning]
+    title: Foundation Models, AI Agents and Graph Learning
+    blurb: Language and vision models, and agents built on them, that reason over biomedical data and knowledge.
     items:
+      - Large Language and Vision Models for Biomedical Applications
+      - LLM Agents and Multi-Agent Systems for Biomedical and Clinical Reasoning
       - Graph Neural Networks and Biomedical Knowledge Graphs
       - Self-Supervised and Contrastive Representation Learning
-      - Large Language and Vision Models (LLMs and LVMs) for Biomedical Applications
   - id: spatial
     short: Spatial biology
     short_title: Spatial Biology

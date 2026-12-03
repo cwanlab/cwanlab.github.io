@@ -4,7 +4,7 @@
 # Papers from 2026 on (since Dr. Wan joined UChicago) are shown with a figure on the
 # Publications page; give them `figure`, `figure_credit` and `tags`.
 
-- theme: clinical
+- theme: graph
   group: clinical
   year: 2026
   title: "Toward personalized sleep guidance from wearable data using language models"
@@ -18,22 +18,11 @@
   links:
     Paper: "https://arxiv.org/abs/2609.22463"
     Code: "https://github.com/Tuner12/Personalized-Sleep-Guidance"
-- theme: clinical
-  group: aim
-  year: 2026
-  title: "Refining the definition of acral melanoma: histologic and anatomic considerations"
-  authors: "E. Beagles, S. Khattab, O. Burke, A. Mahajan, D. Ciampa, S. Xu, C. Thang, C. Moseley, C. Lu, S. Goryachev, C. Zheng, L. Huhmann, N. Fillmore, G. Wan, J. Hwang, C. Chang, N. Nguyen, R. Hartman, M. Asgari, M. DeSimone, M. Hurlbert, Y. Semenov"
-  venue: "Journal of the American Academy of Dermatology"
-  figure: /images/papers/acral-melanoma.jpg
-  figure_credit: 'Fig. 2 from the medRxiv preprint of this paper, doi:10.1101/2025.06.24.25330235. © the authors.'
-  tags: [melanoma, dermatopathology]
-  links:
-    Paper: "https://doi.org/10.1016/j.jaad.2026.08.096"
 - theme: spatial
   group: spatial
   year: 2026
   title: "RECON infers regions of interest from H&E images and reconstructs whole-slide molecular profiles at single-cell resolution"
-  authors: "Xinxing Yang, Ninghui Hao, Running Zhao, Sofia Angel, Yusheng Tan, Christine G. Lian, L. Zhou, D. Olson, Kun-Hsing Yu, Arlene Ruiz de Luzuriaga, Guihong Wan"
+  authors: "Xinxing Yang, Ninghui Hao, Running Zhao, Sofia Angel, Yusheng Tan, Christine G. Lian, Li Zhou, Daniel Olson, Kun-Hsing Yu, Arlene Ruiz de Luzuriaga, Guihong Wan"
   venue: "bioRxiv preprint"
   selected: true
   figure: /images/papers/recon.jpg

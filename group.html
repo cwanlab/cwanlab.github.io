@@ -37,7 +37,7 @@ redirect_from:
   <div class="row-label"><h2>Alumni</h2></div>
   <ul class="alumni">
     {% for a in site.data.members.alumni %}
-    <li><span class="alum-name">{{ a.name }}</span><span class="alum-what">{{ a.was }} ({{ a.year }})</span><span class="alum-next">Now: {{ a.next }}</span></li>
+    <li><span class="alum-name">{% if a.url %}<a href="{{ a.url }}">{{ a.name }}</a>{% else %}{{ a.name }}{% endif %}</span><span class="alum-what">{{ a.was }} ({{ a.year }})</span><span class="alum-next">Subsequently: {{ a.next }}</span></li>
     {% endfor %}
   </ul>
 </section>
