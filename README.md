@@ -8,7 +8,7 @@ Plain white pages in Inter; the teal and navy of the lab mark are the main accen
 from several lab sites rather than one: [Hao AI Lab](https://haoailab.com/) (quiet pages,
 sponsors), [JHU LDR](https://jhuldr.github.io/) (research directions with icons; a figure beside
 each paper), [CMU L3 Lab](https://cmu-l3.github.io/) (a small label on the left, content on the
-right; a carousel that advances by itself and can be paused) and
+right; a carousel that advances by itself and stops while pointed at) and
 Yuzhe Yang's lab at UCLA (one large slide per paper with arrows and
 dots; one-line news with the paper title as the link).
 

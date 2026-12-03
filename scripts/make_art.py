@@ -51,6 +51,60 @@ def trace(alpha):
     d = " ".join(re.search(r'<path d="([^"]+)"', svg, re.S).group(1).split())
     return f"scale({K / UP:g}) {g}", d
 
+def edge(alpha):
+    """Outer contour of a part at 8x, in source px."""
+    big = (cv2.resize(alpha.astype(np.float32), None, fx=UP, fy=UP, interpolation=cv2.INTER_CUBIC) > .5)
+    cs, _ = cv2.findContours(big.astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
+    return max(cs, key=len).reshape(-1, 2).astype(float) / UP
+
+def shape_c(alpha):
+    """The C as geometry: outer and inner ellipse arcs fitted to its edge, cut by two straight
+    ends, so the curve is perfectly smooth. Returns a path in viewBox units."""
+    c = edge(alpha)
+    def circle(p):
+        x = np.linalg.lstsq(np.c_[2 * p, np.ones(len(p))], (p ** 2).sum(1), rcond=None)[0]
+        return x[:2], np.sqrt(x[2] + x[:2] @ x[:2])
+    ctr, _ = circle(c); r = np.hypot(*(c - ctr).T)
+    for _ in range(3):                                        # outer and inner edge, refined
+        (co, Ro), (ci, Ri) = circle(c[r > np.percentile(r, 95) - 4]), circle(c[r < np.percentile(r, 5) + 4])
+        ctr = (co + ci) / 2; r = np.hypot(*(c - ctr).T)
+    on_o = np.abs(np.hypot(*(c - co).T) - Ro) < 2.5
+    on_i = np.abs(np.hypot(*(c - ci).T) - Ri) < 2.5
+    eo, ei = cv2.fitEllipse(c[on_o].astype(np.float32)), cv2.fitEllipse(c[on_i].astype(np.float32))
+    ri, ro = Ri, Ro
+    def inside(e, p):                                         # <0 inside, >0 outside
+        (cx, cy), (w, h), a = e; t = np.radians(a)
+        dx, dy = p[0] - cx, p[1] - cy
+        u, v = dx * np.cos(t) + dy * np.sin(t), -dx * np.sin(t) + dy * np.cos(t)
+        return (u / (w / 2)) ** 2 + (v / (h / 2)) ** 2 - 1
+    mid = (r > ri + 5) & (r < ro - 5)
+    ends = []
+    for side in (c[:, 1] < ctr[1], c[:, 1] >= ctr[1]):          # top cut, bottom cut
+        pts = c[mid & side & (c[:, 0] > ctr[0])].astype(np.float32)
+        vx, vy, x0, y0 = cv2.fitLine(pts, cv2.DIST_L2, 0, .01, .01).ravel()
+        p0, v = np.array([x0, y0]), np.array([vx, vy])
+        def cut(e):
+            ss = np.linspace(-150, 150, 3001); vals = [inside(e, p0 + s_ * v) for s_ in ss]
+            roots = [ss[k] for k in range(len(ss) - 1) if vals[k] * vals[k + 1] <= 0]
+            s_ = min(roots, key=abs)
+            lo, hi = s_, s_ + .1
+            for _ in range(40):
+                m_ = (lo + hi) / 2
+                if inside(e, p0 + lo * v) * inside(e, p0 + m_ * v) <= 0: hi = m_
+                else: lo = m_
+            return p0 + lo * v
+        ends.append((cut(eo), cut(ei)))
+    (to, ti), (bo, bi) = ends
+    g = lambda p: f"{p[0] * K:.2f} {p[1] * K:.2f}"
+    arc = lambda e, large, sweep, p: f"A{e[1][0] / 2 * K:.2f} {e[1][1] / 2 * K:.2f} {e[2]:.2f} {large} {sweep} {g(p)}"
+    return f"M{g(to)}{arc(eo, 1, 0, bo)}L{g(bi)}{arc(ei, 1, 1, ti)}Z"
+
+def shape_w(alpha):
+    """The W as a polygon: its strokes are straight, so straight edges and crisp corners."""
+    c = edge(alpha)
+    pts = cv2.approxPolyDP((c * UP).astype(np.int32).reshape(-1, 1, 2), 1.1 * UP, True).reshape(-1, 2) / UP
+    return "M" + "L".join(f"{x * K:.2f} {y * K:.2f}" for x, y in pts) + "Z"
+
 def word(width, top):
     """ "CWan Lab" from the Arial Bold glyph outlines, as wide as the mark. Returns (d, height)."""
     font = TTFont("/System/Library/Fonts/Supplemental/Arial Bold.ttf")
@@ -115,14 +169,17 @@ inline, flat, count = [], [], 0
 for key, i, colour in parts:
     mask = lab == i
     near = cv2.dilate(mask.astype(np.uint8), np.ones((7, 7), np.uint8)) > 0
-    tf, path = trace(np.where(near, im[..., 3] / 255, 0))
+    alpha = np.where(near, im[..., 3] / 255, 0)
+    if key == "c": tf, path = "", shape_c(alpha)
+    elif key == "w": tf, path = "", shape_w(alpha)
+    else: tf, path = trace(alpha)
     ds, es = cells(mask, ord(key)); count += len(ds)
     cs = "".join(f'<g class="d k{k}" data-h="{f(x)} {f(y)}" transform="translate({f(x)} {f(y)})">'
                  f'<circle class="cm" r="{r * K:.2f}"/><circle class="cn" r="{r * K * .44:.2f}"/></g>' for x, y, r, k in ds)
     e = ",".join(f"{i} {j}" for i, j in es)
-    inline.append(f'<g class="part p-{key}"><path class="solid" transform="{tf}" d="{path}"/>'
+    inline.append(f'<g class="part p-{key}"><path class="solid"{f' transform="{tf}"' if tf else ''} d="{path}"/>'
                   f'<g class="dots"><path class="edges" data-e="{e}"/>{cs}</g></g>')
-    flat.append(f'<path fill="{colour}" transform="{tf}" d="{path}"/>')
+    flat.append(f'<path fill="{colour}"{f' transform="{tf}"' if tf else ''} d="{path}"/>')
 
 wpath, wh = word(W * WIDE, H * (1 + GAP))
 ox = -W * (WIDE - 1) / 2

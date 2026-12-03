@@ -33,9 +33,8 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 document.querySelectorAll('.showcase').forEach((root) => {
   const track = root.querySelector('.slides'), slides = [...track.children];
   const tabs = [...root.querySelectorAll('.dir')], dots = [...root.querySelectorAll('.dot')];
-  const play = root.querySelector('.play');
   if (slides.length < 2) return;
-  let i = 0, paused = calm, hold = false, seen = true, timer = 0;
+  let i = 0; const paused = calm; let hold = false, seen = true, timer = 0;
   root.classList.add('js');
 
   const mark = (k) => {
@@ -71,9 +70,6 @@ document.querySelectorAll('.showcase').forEach((root) => {
     if (e.key === 'ArrowRight') { e.preventDefault(); by(i + 1); }
     if (e.key === 'ArrowLeft') { e.preventDefault(); by(i - 1); }
   });
-  const setPaused = (on) => { paused = on; play.textContent = on ? 'Play' : 'Pause'; };
-  play.addEventListener('click', () => { setPaused(!paused); restart(); });
-  setPaused(paused);
   root.addEventListener('pointerenter', () => { hold = true; });
   root.addEventListener('pointerleave', () => { hold = false; });
   root.addEventListener('focusin', () => { hold = true; });
