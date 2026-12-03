@@ -41,11 +41,14 @@ UP = 8                        # trace the mark at 8x, from its soft (anti-aliase
 def trace(alpha):
     """Smooth outline of one part: potrace on the upsampled soft alpha. Returns (transform, d)."""
     soft = cv2.GaussianBlur(alpha.astype(np.float32), (0, 0), .8)     # irons out pixel steps
-    big = cv2.resize(soft, None, fx=UP, fy=UP, interpolation=cv2.INTER_CUBIC) > .5
+    return trace_bitmap(cv2.resize(soft, None, fx=UP, fy=UP, interpolation=cv2.INTER_CUBIC) > .5)
+
+def trace_bitmap(big, alphamax="1"):
+    """potrace on a boolean image drawn at UP times the source size."""
     with tempfile.TemporaryDirectory() as tmp:
         pbm = os.path.join(tmp, "part.pbm")
         Image.fromarray(np.where(big, 0, 255).astype(np.uint8)).convert("1").save(pbm)
-        svg = subprocess.run(["potrace", "-b", "svg", "-r", "72", "-u", "10", "--flat", "-a", "1", "-O", "1",
+        svg = subprocess.run(["potrace", "-b", "svg", "-r", "72", "-u", "10", "--flat", "-a", alphamax, "-O", "1",
                               "-o", "-", pbm], capture_output=True, text=True, check=True).stdout
     g = re.search(r'<g transform="([^"]+)"', svg).group(1)
     d = " ".join(re.search(r'<path d="([^"]+)"', svg, re.S).group(1).split())
@@ -98,6 +101,38 @@ def shape_c(alpha):
     g = lambda p: f"{p[0] * K:.2f} {p[1] * K:.2f}"
     arc = lambda e, large, sweep, p: f"A{e[1][0] / 2 * K:.2f} {e[1][1] / 2 * K:.2f} {e[2]:.2f} {large} {sweep} {g(p)}"
     return f"M{g(to)}{arc(eo, 1, 0, bo)}L{g(bi)}{arc(ei, 1, 1, ti)}Z"
+
+def shape_m(alpha, mask):
+    """The molecule: its three nodes are made exact circles (fitted to the edge), every
+    other stretch of the edge is smoothed along its length, then the result is traced."""
+    big = cv2.resize(cv2.GaussianBlur(alpha.astype(np.float32), (0, 0), .8), None, fx=UP, fy=UP,
+                     interpolation=cv2.INTER_CUBIC) > .5
+    cs, hier = cv2.findContours(big.astype(np.uint8), cv2.RETR_CCOMP, cv2.CHAIN_APPROX_NONE)
+    dt = cv2.distanceTransform(mask.astype(np.uint8), cv2.DIST_L2, 5)
+    ys, xs = np.nonzero((dt == cv2.dilate(dt, np.ones((25, 25)))) & (dt > 12))
+    nodes = sorted(zip(dt[ys, xs], xs, ys), reverse=True)[:3]  # the three round ends
+    out = max(range(len(cs)), key=lambda k: len(cs[k]))
+    circles = []
+    for r0, x0, y0 in nodes:
+        q = cs[out].reshape(-1, 2) / UP
+        on = np.abs(np.hypot(q[:, 0] - x0, q[:, 1] - y0) - r0) < 3
+        x = np.linalg.lstsq(np.c_[2 * q[on], np.ones(on.sum())], (q[on] ** 2).sum(1), rcond=None)[0]
+        circles.append((x[:2], np.sqrt(x[2] + x[:2] @ x[:2])))
+    canvas = np.zeros(big.shape, np.uint8)
+    for k in sorted(range(len(cs)), key=lambda k: hier[0][k][3] >= 0):   # outer edge first, hole after
+        q = cs[k].reshape(-1, 2).astype(float) / UP
+        if k == out:                                          # snap the node arcs onto their circles
+            for ctr, R in circles:
+                d = q - ctr; r = np.hypot(*d.T)
+                wgt = np.clip((5 - np.abs(r - R)) / 4, 0, 1) ** 2 * (3 - 2 * np.clip((5 - np.abs(r - R)) / 4, 0, 1))
+                q += (d / r[:, None] * R + ctr - q) * wgt[:, None]   # fully on the circle, fading out by 5 px
+        seg = np.r_[0, np.cumsum(np.hypot(*np.diff(np.r_[q, q[:1]], axis=0).T))]
+        t = np.arange(0, seg[-1], .25)                        # even spacing along the edge
+        qq = np.c_[np.interp(t, seg, np.r_[q[:, 0], q[0, 0]]), np.interp(t, seg, np.r_[q[:, 1], q[0, 1]])]
+        SIG = 2.5 / .25; w = int(SIG * 3); kern = np.exp(-.5 * (np.arange(-w, w + 1) / SIG) ** 2); kern /= kern.sum()
+        sm = np.stack([np.convolve(np.r_[v[-w:], v, v[:w]], kern, "valid") for v in qq.T], 1)
+        cv2.fillPoly(canvas, [np.round(sm * UP * 4).astype(np.int32)], 0 if hier[0][k][3] >= 0 else 255, cv2.LINE_8, 2)
+    return trace_bitmap(canvas > 127, "1.2")
 
 def shape_w(alpha):
     """The W as a polygon: its strokes are straight, so straight edges and crisp corners."""
@@ -172,7 +207,7 @@ for key, i, colour in parts:
     alpha = np.where(near, im[..., 3] / 255, 0)
     if key == "c": tf, path = "", shape_c(alpha)
     elif key == "w": tf, path = "", shape_w(alpha)
-    else: tf, path = trace(alpha)
+    else: tf, path = shape_m(alpha, mask)
     ds, es = cells(mask, ord(key)); count += len(ds)
     cs = "".join(f'<g class="d k{k}" data-h="{f(x)} {f(y)}" transform="translate({f(x)} {f(y)})">'
                  f'<circle class="cm" r="{r * K:.2f}"/><circle class="cn" r="{r * K * .44:.2f}"/></g>' for x, y, r, k in ds)
