@@ -241,15 +241,15 @@ main.wrap { min-height: calc(100vh - 210px); padding-bottom: 24px; }
 .pi-card { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 22px; align-items: center; }
 .pi-photo { width: 170px; height: 170px; object-fit: cover; border-radius: 10px; }
 .pi-card h3 { margin: 0 0 6px; font-size: 18px; font-weight: 700; }
-.pi-card h3 a { color: var(--text); }
 .pi-card p { color: var(--soft); margin-bottom: 10px; }
 .pi-links { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0 !important; font-size: 14.5px; font-weight: 500; }
 .team-grid { display: grid; grid-template-columns: repeat(auto-fill, 170px); gap: 28px 22px; }
 .member p { margin: 0; line-height: 1.45; }
 .avatar { width: 170px; height: 170px; object-fit: cover; border-radius: 10px; margin-bottom: 10px; background: var(--panel); }
 .member-name { font-weight: 600; font-size: 15.5px; }
-.member-name a { color: var(--text); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
-.member-name a:hover { color: var(--link); }
+/* names that link somewhere (PI, members, alumni) share a light underline */
+.pi-card h3 a, .member-name a, .alum-name a { color: var(--text); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--text) 28%, transparent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.pi-card h3 a:hover, .member-name a:hover, .alum-name a:hover { color: var(--link); }
 .member-role { font-size: 14px; color: var(--soft); }
 .member-since { font-size: 13px; color: var(--muted); margin-top: 2px !important; }
 .initials { display: grid; place-items: center; font-size: 34px; font-weight: 300; color: var(--muted); }
