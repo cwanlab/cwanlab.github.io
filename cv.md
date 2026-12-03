@@ -58,6 +58,6 @@ redirect_from:
   <li>Program Committee, AAAI (2021 – )</li>
   <li>Program Committee, ACM SIGKDD (2021 – )</li>
   <li>Conference Program Co-chair, 16th International Conference on Brain Informatics (BI 2023)</li>
-  <li>Ad hoc reviewer: JAMA Dermatology, npj Digital Medicine, npj Precision Oncology</li>
+  <li>Ad hoc reviewer: Nature, JAMA Dermatology, npj Digital Medicine, npj Precision Oncology</li>
 </ul>
 </section>
