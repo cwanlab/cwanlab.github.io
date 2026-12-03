@@ -71,11 +71,10 @@ main.wrap { min-height: calc(100vh - 210px); padding-bottom: 24px; }
 .logo-cw { display: block; width: 100%; height: auto; overflow: visible; }
 .logo-cw .p-c, .logo-cw .p-m { fill: var(--teal); }
 .logo-cw .p-w, .logo-cw .word { fill: var(--navy); }
-/* each part is solid at rest and eases into its dots while the cursor is near (site.js) */
-.logo-cw .solid, .logo-cw .dots { transition: opacity .45s cubic-bezier(.4, 0, .2, 1); }
-.logo-cw .dots { opacity: 0; }
-.logo-cw .live .solid { opacity: .1; }
-.logo-cw .live .dots { opacity: 1; }
+/* each part is solid at rest and shows its dots as far as they have moved (site.js sets --mix) */
+.logo-cw .part { --mix: 0; }
+.logo-cw .solid { opacity: calc(1 - .9 * var(--mix)); }
+.logo-cw .dots { opacity: var(--mix); }
 .nav { display: flex; align-items: center; gap: 18px; }
 .nav ul { display: flex; flex-wrap: wrap; gap: 4px 22px; list-style: none; margin: 0; padding: 0; }
 .nav li a { color: var(--soft); font-size: 15px; font-weight: 500; white-space: nowrap; padding: 4px 0; border-bottom: 2px solid transparent; }

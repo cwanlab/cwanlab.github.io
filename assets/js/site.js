@@ -84,49 +84,69 @@ document.querySelectorAll('.showcase').forEach((root) => {
 });
 
 // Logo: the lab mark in three parts (C, molecule, W). Each part is a solid outline at rest.
-// When the cursor comes near a part, that part fades into its dots, which drift a few pixels
-// away from the cursor and settle back when it leaves. Every dot eases towards a target
-// offset (no springs, so nothing overshoots or jitters); the push fades smoothly to zero at
-// RADIUS. A part turns solid again once its dots are home.
+// Its dots behave like the idl.uw.edu mark, a tiny d3-force simulation: the cursor is a fixed
+// node with charge -100 (acting between 10 and 40 screen px) and every dot is tied to its home
+// spot by a zero-length link of strength 0.3. Constants and integration follow d3-force
+// defaults. A part wakes when the cursor comes within NEAR of one of its dots, and it shows
+// its dots in proportion to how far they have moved (--mix), so solid and dots blend with no
+// jump. It rests again once its dots are home and the cursor has moved off.
 document.querySelectorAll('.logo-cw').forEach((svg) => {
   if (calm) return;
-  const RADIUS = 22, PUSH = 5, EASE = 0.12;   // screen px, px, share of the way per frame
+  const CHARGE = -100, DMIN = 10, DMAX = 40, LINK = 0.3;   // px, as on idl.uw.edu
+  const ALPHA_MIN = 0.001, ALPHA_DECAY = 1 - ALPHA_MIN ** (1 / 300), KEEP = 0.6;
+  const NEAR = 9;                      // px: how close the cursor must come to wake a part
+  const FULL = 2;                      // px moved at which a part shows only its dots
   const parts = [...svg.querySelectorAll('.part')].map((el) => {
-    const cells = [...el.querySelectorAll('circle.d')].map((c) => (
-      { el: c, hx: +c.getAttribute('cx'), hy: +c.getAttribute('cy'), ox: 0, oy: 0 }));
-    return { el, cells, live: false };
+    const cells = [...el.querySelectorAll('circle.d')].map((c) => {
+      const hx = +c.getAttribute('cx'), hy = +c.getAttribute('cy');
+      return { el: c, hx, hy, x: hx, y: hy, vx: 0, vy: 0 };
+    });
+    return { el, cells, on: false, mix: -1 };
   });
-  let px = 1, cx = 1e4, cy = 1e4, running = false;   // px: screen px per viewBox unit
-  const setLive = (p, on) => { if (p.live !== on) { p.live = on; p.el.classList.toggle('live', on); } };
+  let px = 1;                          // screen px per viewBox unit
+  let cx = 1e4, cy = 1e4, alpha = 0, running = false;
+
+  // is the cursor within NEAR of any dot of this part (its home spot)?
+  const reach = (p) => p.cells.some((c) => Math.hypot(c.hx - cx, c.hy - cy) * px <= NEAR);
+  const setMix = (p, v) => { v = Math.round(v * 100) / 100; if (v !== p.mix) { p.mix = v; p.el.style.setProperty('--mix', v); } };
 
   const tick = () => {
-    const r = RADIUS / px, push = PUSH / px;
+    alpha += -alpha * ALPHA_DECAY;
+    const s = CHARGE / (px * px), dmin2 = (DMIN / px) ** 2, dmax2 = (DMAX / px) ** 2;
     let moving = false;
     parts.forEach((p) => {
-      let near = false, away = 0;
+      if (!p.on) return;
+      let away = 0;
       p.cells.forEach((c) => {
-        const dx = c.hx - cx, dy = c.hy - cy, d = Math.hypot(dx, dy);
-        let tx = 0, ty = 0;
-        if (d < r) {
-          near = true;
-          const k = push * (1 - (d / r) ** 2) ** 2 / (d + 0.6 / px);   // smooth bump, 0 at the edge
-          tx = dx * k; ty = dy * k;
+        // charge: only the cursor repels
+        let x = cx - c.x, y = cy - c.y, l = x * x + y * y;
+        if (l < dmax2) {
+          if (l < dmin2) l = Math.sqrt(dmin2 * l) || 1e-6;
+          const w = s * alpha / l;
+          c.vx += x * w; c.vy += y * w;
         }
-        if (Math.hypot(tx - c.ox, ty - c.oy) * px > 0.03) moving = true;   // still settling
-        c.ox += (tx - c.ox) * EASE; c.oy += (ty - c.oy) * EASE;
-        const m = Math.hypot(c.ox, c.oy) * px;
-        if (m > away) away = m;
-        if (m > 0.03) c.el.setAttribute('transform', `translate(${c.ox.toFixed(2)} ${c.oy.toFixed(2)})`);
-        else { c.ox = c.oy = 0; c.el.removeAttribute('transform'); }
+        // link: spring back to the home spot (fixed node, bias 0.5)
+        x = c.hx - c.x - c.vx; y = c.hy - c.y - c.vy;
+        if (x || y) { c.vx += x * alpha * LINK * 0.5; c.vy += y * alpha * LINK * 0.5; }
+        c.x += (c.vx *= KEEP); c.y += (c.vy *= KEEP);
+        const dx = c.x - c.hx, dy = c.y - c.hy, d = Math.hypot(dx, dy) * px;
+        if (d > away) away = d;
+        if (d > 0.02) c.el.setAttribute('transform', `translate(${dx.toFixed(3)} ${dy.toFixed(3)})`); else c.el.removeAttribute('transform');
       });
-      setLive(p, near || away > 0.25);
+      setMix(p, Math.min(1, away / FULL));
+      // back home and the cursor has moved off: this part rests again
+      if (away < 0.03 && !reach(p)) {
+        p.cells.forEach((c) => { c.x = c.hx; c.y = c.hy; c.vx = c.vy = 0; c.el.removeAttribute('transform'); });
+        setMix(p, 0); p.on = false;
+      } else moving = true;
     });
-    if (moving) requestAnimationFrame(tick); else running = false;
+    if (moving && alpha >= ALPHA_MIN) requestAnimationFrame(tick); else running = false;
   };
 
   const point = (x, y) => {
-    cx = x; cy = y;
-    if (!running) { running = true; requestAnimationFrame(tick); }
+    cx = x; cy = y; alpha = 1;
+    parts.forEach((p) => { if (!p.on && reach(p)) p.on = true; });
+    if (!running && parts.some((p) => p.on)) { running = true; requestAnimationFrame(tick); }
   };
   const local = (e) => {
     const m = svg.getScreenCTM();
@@ -134,8 +154,9 @@ document.querySelectorAll('.logo-cw').forEach((svg) => {
     return new DOMPoint(e.clientX, e.clientY).matrixTransform(m.inverse());
   };
 
+  // pointerleave, not pointerout: moving from one dot to the next must not count as leaving
   const host = svg.closest('a') || svg;
   host.addEventListener('pointermove', (e) => { const p = local(e); point(p.x, p.y); });
   host.addEventListener('pointerdown', (e) => { const p = local(e); point(p.x, p.y); });
-  host.addEventListener('pointerout', () => point(1e4, 1e4));
+  host.addEventListener('pointerleave', () => point(1e4, 1e4));
 });
