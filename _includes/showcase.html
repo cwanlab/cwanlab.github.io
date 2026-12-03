@@ -1,47 +1,27 @@
 {% comment %}
-  Home: research directions and recent papers in one component. The three directions are
-  the tabs; the slides are the papers that have a figure (2026 on), grouped by direction.
-  Moving through the slides moves the highlighted direction, and picking a direction jumps
-  to its first paper. Behaviour is in assets/js/site.js; without JavaScript the slides
-  simply scroll sideways.
+  Home: recent papers that have a figure, as a strip of cards that drifts slowly to the left
+  (like the project strip on CMU L3 Lab's site). The cards are written twice so the strip
+  loops without a seam; the second copy is hidden from screen readers. It stops while
+  pointed at or focused, and does not move at all for visitors who prefer reduced motion
+  (they can scroll it sideways instead). Speed is set in assets/js/site.js.
 {% endcomment %}
-<section class="showcase" aria-roledescription="carousel" aria-label="Research directions and recent papers">
+{% capture cards %}{% for t in site.data.research.themes %}{% assign papers = site.data.publications | where: "theme", t.id %}{% for p in papers %}{% if p.figure %}{% assign link = p.links.Paper | default: p.links.first[1] %}
+    <a class="card t-{{ t.id }}" href="{{ link }}">
+      <span class="card-fig"><img src="{{ p.figure | relative_url }}" alt=""{% if p.figure_credit %} title="{{ p.figure_credit | strip_html | escape }}"{% endif %}></span>
+      <span class="card-kicker">{{ p.venue }}, {{ p.year }}</span>
+      <span class="card-title">{{ p.title }}</span>
+    </a>{% endif %}{% endfor %}{% endfor %}{% endcapture %}
+<section class="showcase" aria-label="Recent papers">
   <div class="showcase-head">
     <h2>Research</h2>
     <p class="showcase-links"><a href="{{ '/research/' | relative_url }}">Directions →</a><a href="{{ '/publications/' | relative_url }}">All publications →</a></p>
   </div>
-
-  <div class="dirs">
-    {% for t in site.data.research.themes %}
-    <button class="dir t-{{ t.id }}" type="button" data-theme="{{ t.id }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">
-      <span class="dir-icon">{% case t.id %}{% when "graph" %}{% include icons/theme-graph.svg %}{% when "spatial" %}{% include icons/theme-spatial.svg %}{% else %}{% include icons/theme-clinical.svg %}{% endcase %}</span>
-      <span class="dir-text"><span class="dir-name">{{ t.short_title }}</span><span class="dir-topics">{{ t.home | join: " · " }}</span></span>
-    </button>
-    {% endfor %}
-  </div>
-
-  <div class="slides" tabindex="0">
-    {% assign n = 0 %}
-    {% for t in site.data.research.themes %}{% assign papers = site.data.publications | where: "theme", t.id %}
-    {% for p in papers %}{% if p.figure %}{% assign n = n | plus: 1 %}{% assign link = p.links.Paper | default: p.links.first[1] %}
-    <article class="slide t-{{ t.id }}" data-theme="{{ t.id }}" aria-roledescription="slide">
-      <a class="slide-fig" href="{{ link }}" tabindex="-1" aria-hidden="true"><img src="{{ p.figure | relative_url }}" alt=""{% if n > 1 %} loading="lazy"{% endif %}{% if p.figure_credit %} title="{{ p.figure_credit | strip_html | escape }}"{% endif %}></a>
-      <div class="slide-body">
-        <p class="slide-kicker">{{ p.venue }}, {{ p.year }}</p>
-        <h3 class="slide-title"><a href="{{ link }}">{{ p.title }}</a></h3>
-        <p class="slide-authors">{{ p.authors | replace: "Guihong C. Wan", "<strong>Guihong C. Wan</strong>" | replace: "Guihong Wan", "<strong>Guihong Wan</strong>" | replace: "G. Wan", "<strong>G. Wan</strong>" }}</p>
-        {% if p.tags %}<p class="paper-tags">{% for g in p.tags %}<span>{{ g }}</span>{% endfor %}</p>{% endif %}
-        <p class="slide-links">{% for l in p.links %}<a href="{{ l[1] }}"{% if forloop.first %} class="primary"{% endif %}>{{ l[0] }}{% if forloop.first %} <span aria-hidden="true">→</span>{% endif %}</a>{% endfor %}</p>
+  <div class="strip">
+    <div class="strip-track">
+      <div class="strip-set">{{ cards }}
       </div>
-    </article>
-    {% endif %}{% endfor %}{% endfor %}
-  </div>
-
-  <div class="showcase-ctrl">
-    <span class="ctrl-nav">
-      <button class="arrow prev" type="button" aria-label="Previous paper"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      <span class="dots">{% for i in (1..n) %}<button class="dot" type="button" aria-label="Paper {{ i }} of {{ n }}"{% if i == 1 %} aria-current="true"{% endif %}></button>{% endfor %}</span>
-      <button class="arrow next" type="button" aria-label="Next paper"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-    </span>
+      <div class="strip-set" aria-hidden="true">{{ cards | replace: '<a class="card', '<a tabindex="-1" class="card' }}
+      </div>
+    </div>
   </div>
 </section>

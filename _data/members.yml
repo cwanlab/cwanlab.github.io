@@ -51,6 +51,7 @@ groups:
 
 alumni:
   - name: Sihao Feng
+    url: https://www.linkedin.com/in/sihao-feng-ba9127265/
     year: 2025
     was: Master of Science in Statistics student, University of Chicago
     next: PhD student (Biostatistics), Yale University
@@ -59,6 +60,7 @@ alumni:
     was: Master of Biomedical Informatics student, Harvard Medical School
     next: PhD student (Computer Science), University of Texas at Dallas
   - name: Boshen Yan
+    url: https://www.linkedin.com/in/boshen-yan-5b4a5486/
     year: 2023
     was: Master of Biomedical Informatics student, Harvard Medical School
     next: PhD student (Computational Biology), Carnegie Mellon University
@@ -68,6 +70,7 @@ alumni:
     was: Master of Biomedical Informatics student, Harvard Medical School
     next: PhD student (Computer Science), Cornell University
   - name: Shijia Zhang
+    url: https://www.linkedin.com/in/shijia-zhang-/
     year: 2021
     was: Master of Biomedical Informatics student, Harvard Medical School
     next: PhD student (Biomedical Informatics and Data Science), Johns Hopkins University

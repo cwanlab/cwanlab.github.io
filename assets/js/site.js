@@ -25,58 +25,16 @@ document.querySelector('.theme-toggle')?.addEventListener('click', () => {
   try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) {}
 });
 
-// Home: research directions and recent papers in one carousel (_includes/showcase.html).
-// The slides are a scroll-snap strip, so swiping and trackpads work natively; this adds the
-// arrows, dots, direction tabs and a slow auto-advance that stops while the visitor is
-// pointing at, focused in, or scrolled away from it.
+// Home: the strip of recent papers drifts left at a steady SPEED (px per second). The CSS
+// animation moves the track by half its width (one copy of the cards); here its duration is
+// set from that width so the speed is the same on every screen. Hover and focus pause it
+// (CSS); reduced motion turns it off (CSS) and leaves a strip that scrolls by hand.
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-document.querySelectorAll('.showcase').forEach((root) => {
-  const track = root.querySelector('.slides'), slides = [...track.children];
-  const tabs = [...root.querySelectorAll('.dir')], dots = [...root.querySelectorAll('.dot')];
-  if (slides.length < 2) return;
-  let i = 0; const paused = calm; let hold = false, seen = true, timer = 0;
-  root.classList.add('js');
-
-  const mark = (k) => {
-    i = k;
-    const theme = slides[k].dataset.theme;
-    dots.forEach((d, j) => { if (j === k) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
-    tabs.forEach((t) => t.setAttribute('aria-pressed', String(t.dataset.theme === theme)));
-  };
-  const go = (k) => {
-    k = (k + slides.length) % slides.length;
-    track.scrollTo({ left: k * track.clientWidth, behavior: calm ? 'auto' : 'smooth' });
-    mark(k);
-  };
-  const restart = () => {
-    clearInterval(timer);
-    timer = setInterval(() => { if (!paused && !hold && seen && !document.hidden) go(i + 1); }, 6500);
-  };
-  const by = (k) => { go(k); restart(); };
-
-  let settle = 0;
-  track.addEventListener('scroll', () => {
-    clearTimeout(settle);
-    settle = setTimeout(() => {
-      const k = Math.round(track.scrollLeft / track.clientWidth);
-      if (k !== i && slides[k]) mark(k);
-    }, 90);
-  }, { passive: true });
-  root.querySelector('.prev').addEventListener('click', () => by(i - 1));
-  root.querySelector('.next').addEventListener('click', () => by(i + 1));
-  dots.forEach((d, k) => d.addEventListener('click', () => by(k)));
-  tabs.forEach((t) => t.addEventListener('click', () => by(slides.findIndex((s) => s.dataset.theme === t.dataset.theme))));
-  track.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowRight') { e.preventDefault(); by(i + 1); }
-    if (e.key === 'ArrowLeft') { e.preventDefault(); by(i - 1); }
-  });
-  root.addEventListener('pointerenter', () => { hold = true; });
-  root.addEventListener('pointerleave', () => { hold = false; });
-  root.addEventListener('focusin', () => { hold = true; });
-  root.addEventListener('focusout', () => { hold = false; });
-  if ('IntersectionObserver' in window) new IntersectionObserver((es) => { seen = es[0].isIntersecting; }, { threshold: 0.4 }).observe(root);
-  addEventListener('resize', () => track.scrollTo({ left: i * track.clientWidth }));
-  mark(0); restart();
+document.querySelectorAll('.strip-track').forEach((track) => {
+  const SPEED = 34;
+  const set = () => track.style.setProperty('--loop', `${track.scrollWidth / 2 / SPEED}s`);
+  set(); addEventListener('resize', set);
+  addEventListener('load', set);
 });
 
 // Logo: the lab mark in three parts (C, molecule, W). Each part is a solid outline at rest.

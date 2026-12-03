@@ -3,7 +3,7 @@
    Hao AI Lab (haoailab.com): quiet pages, sponsors;
    JHU LDR (jhuldr.github.io): research directions with icons, a figure beside each paper;
    CMU L3 Lab (cmu-l3.github.io): a small label on the left, content on the right;
-   Yuzhe Yang's lab (UCLA): one large slide per paper, one-line news.
+   Yuzhe Yang's lab (UCLA): one-line news; CMU L3 again: a drifting strip of paper cards.
    Type scale: lab name 44 (home) and 23 (header) / row label 17 / body 16.
    Inner pages have no visible title: the menu highlights the current page. */
 :root {
@@ -93,9 +93,11 @@ main.wrap { min-height: calc(100vh - 210px); padding-bottom: 24px; }
 .theme-toggle svg { width: 16px; height: 16px; }
 
 /* ---------- Home ---------- */
-/* The intro starts on the same vertical line as the text of the paper slides below
-   (494 + 64 here = 36 + 482 + 40 in .slide) */
-.hero { display: grid; grid-template-columns: minmax(0, 494fr) minmax(0, 418fr); gap: 64px; align-items: center; padding: 64px 0 68px; }
+/* The two columns share a top and a bottom edge: the name lines up with the first line of
+   the intro, the recruiting pill with its last line. */
+.hero { display: grid; grid-template-columns: minmax(0, 494fr) minmax(0, 418fr); gap: 64px; align-items: stretch; padding: 64px 0 68px; }
+.hero-head { display: flex; flex-direction: column; align-items: flex-start; }
+.hero-head .hiring { margin-top: auto; }
 .hero-aff { font-size: 14.5px; color: var(--muted); margin: 0 0 22px; }
 .hero-name { font-size: 44px; font-weight: 700; letter-spacing: -.025em; line-height: 1.1; }
 .hero-tag { font-size: 21px; font-weight: 500; line-height: 1.4; color: var(--text); margin: 10px 0 6px; }
@@ -135,9 +137,8 @@ main.wrap { min-height: calc(100vh - 210px); padding-bottom: 24px; }
 .axis-list li::before { content: ""; position: absolute; left: 1px; top: .68em; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
 .axis-list li:last-child { padding-bottom: 0; }
 
-/* Home: research directions and recent papers as one component. The directions are the
-   tabs (JHU LDR's axis, laid flat); the papers are slides (one large slide with arrows and
-   dots, after Yuzhe Yang's lab; auto-advance with a Pause control, after CMU L3). */
+/* Home: recent papers as a strip of cards that drifts slowly left, after CMU L3 Lab.
+   The card's kicker takes the colour of its research direction. */
 .t-graph { --accent: var(--teal); }
 .t-spatial { --accent: var(--violet); }
 .t-clinical { --accent: var(--blue); }
@@ -145,50 +146,28 @@ main.wrap { min-height: calc(100vh - 210px); padding-bottom: 24px; }
 .showcase-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
 .showcase-head h2 { font-size: 17px; font-weight: 700; margin: 0; }
 .showcase-links { margin: 0; display: flex; gap: 22px; font-size: 14px; font-weight: 500; }
-.dirs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: 1px solid var(--line); }
-.dir { display: flex; align-items: flex-start; gap: 12px; padding: 14px 20px 16px 0; margin: 0 0 -1px; border: 0; border-bottom: 2px solid transparent; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
-.dir + .dir { padding-left: 20px; border-left: 1px solid var(--line); }
-.dir-icon { flex: none; width: 38px; height: 38px; display: grid; place-items: center; border-radius: 50%; border: 1.5px solid var(--line); color: var(--muted); transition: color .2s, border-color .2s, background-color .2s; }
-.dir-icon svg { width: 22px; height: 22px; }
-.dir-text { display: block; min-width: 0; }
-.dir-name { display: block; font-size: 16px; font-weight: 600; line-height: 1.35; color: var(--text); transition: color .2s; }
-.dir-topics { display: block; margin-top: 3px; font-size: 13.5px; line-height: 1.5; color: var(--muted); }
-.dir:hover .dir-name, .dir[aria-pressed="true"] .dir-name { color: var(--accent); }
-.dir[aria-pressed="true"] { border-bottom-color: var(--accent); }
-.dir[aria-pressed="true"] .dir-icon { border-color: var(--accent); color: var(--accent); background: color-mix(in srgb, var(--accent) 9%, var(--bg)); }
-.dir:focus-visible, .slides:focus-visible, .arrow:focus-visible, .dot:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+/* Home: strip of paper cards that drifts left; the second copy makes the loop seamless */
+.strip { margin-top: 8px; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); }
+.strip-track { display: flex; width: max-content; animation: drift var(--loop, 60s) linear infinite; }
+.strip:hover .strip-track, .strip:focus-within .strip-track { animation-play-state: paused; }
+.strip-set { display: flex; gap: 20px; padding: 6px 20px 10px 0; }
+@keyframes drift { to { transform: translateX(-50%); } }
+.card { flex: none; width: 300px; display: flex; flex-direction: column; color: var(--text); }
+.card:hover { text-decoration: none; }
+.card-fig { display: grid; place-items: center; height: 180px; padding: 10px; border: 1px solid var(--line); border-radius: 10px; background: #fff; transition: border-color .2s, box-shadow .2s; }
+.card-fig img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
+.card:hover .card-fig { border-color: var(--muted); box-shadow: 0 10px 24px -16px rgba(16, 24, 40, .3); }
+.card-kicker { margin-top: 12px; font-size: 13.5px; font-weight: 500; color: var(--accent, var(--muted)); }
+.card-title { margin-top: 4px; font-size: 15.5px; font-weight: 600; line-height: 1.4; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
+.card:hover .card-title { color: var(--link); }
+.card:focus-visible { outline: 2px solid var(--link); outline-offset: 4px; border-radius: 10px; }
+@media (prefers-reduced-motion: reduce) {
+  .strip { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+  .strip-track { animation: none; }
+  .strip-set[aria-hidden] { display: none; }
+}
 
-.slides { display: flex; margin-top: 22px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; border: 1px solid var(--line); border-radius: 14px; background: var(--bg); box-shadow: 0 1px 2px rgba(16, 24, 40, .04), 0 12px 28px -18px rgba(16, 24, 40, .18); }
-.slides::-webkit-scrollbar { display: none; }
-.slide { flex: 0 0 100%; scroll-snap-align: start; display: grid; grid-template-columns: minmax(0, 482fr) minmax(0, 382fr); gap: 40px; align-items: center; padding: 30px 36px; }
-.slide-fig { display: grid; place-items: center; height: 260px; padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
-.slide-fig img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
-.slide-body p { margin: 0; }
-.slide-kicker { font-size: 14px; font-weight: 500; color: var(--accent); }
-.slide-title { font-size: 21px; font-weight: 600; line-height: 1.32; letter-spacing: -.01em; margin: 8px 0 10px; }
-.slide-title a { color: var(--text); }
-.slide-title a:hover { color: var(--link); text-decoration: none; }
-.slide-authors { font-size: 14.5px; line-height: 1.55; color: var(--soft); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
-.slide-authors strong { color: var(--text); }
-.slide-body .paper-tags { margin: 12px 0 0 !important; }
-.slide-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin-top: 18px !important; font-size: 14.5px; font-weight: 500; }
-.slide-links .primary { padding: 6px 14px; border: 1px solid var(--line); border-radius: 8px; }
-.slide-links .primary:hover { text-decoration: none; border-color: var(--link); }
-
-.showcase-ctrl { display: none; position: relative; align-items: center; justify-content: center; margin-top: 16px; min-height: 34px; }
-.showcase.js .showcase-ctrl { display: flex; }
-.ctrl-nav { display: flex; align-items: center; gap: 12px; }
-.arrow { width: 34px; height: 34px; display: grid; place-items: center; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: var(--bg); color: var(--soft); cursor: pointer; }
-.arrow:hover { color: var(--text); border-color: var(--muted); }
-.arrow svg { width: 16px; height: 16px; }
-.dots { display: flex; align-items: center; }
-.dot { width: 20px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; position: relative; }
-.dot::before { content: ""; position: absolute; left: 6px; top: 8px; width: 8px; height: 8px; border-radius: 50%; background: var(--line); transition: background-color .2s, transform .2s; }
-.dot:hover::before { background: var(--muted); }
-.dot[aria-current="true"]::before { background: var(--link); transform: scale(1.2); }
-
-/* Papers: a figure from the paper on the left */
-.paper { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 28px; align-items: center; padding: 20px 0; border-top: 1px solid var(--line); }
+.paper { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 28px; align-items: start; padding: 22px 0; border-top: 1px solid var(--line); }
 .paper:first-of-type { border-top: 0; padding-top: 0; }
 .paper:last-of-type { padding-bottom: 0; }
 .paper.no-fig { grid-template-columns: minmax(0, 1fr); }
@@ -225,7 +204,7 @@ main.wrap { min-height: calc(100vh - 210px); padding-bottom: 24px; }
 /* ---------- Inner pages ---------- */
 .page-title { font-size: 22px; font-weight: 700; letter-spacing: -.01em; margin: 44px 0 14px; }
 .page-lede { color: var(--soft); margin-bottom: 8px; }
-.page-title + .row, .page-lede + .row { margin-top: 22px; }
+.page-title + .row, .page-lede + .row, .page-lede + .pub-year { margin-top: 22px; }
 .page-title + .row { margin-top: 14px; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .sr-only + .row { border-top: 0; padding-top: 44px; }
@@ -239,9 +218,13 @@ main.wrap { min-height: calc(100vh - 210px); padding-bottom: 24px; }
 .plain-list li:first-child { padding-top: 0; }
 .plain-list li:last-child { border-bottom: 0; padding-bottom: 0; }
 .plain-list strong { color: var(--text); }
-.earlier { margin-top: 0; padding-top: 20px; border-top: 1px solid var(--line); }
-.earlier summary { cursor: pointer; font-weight: 500; color: var(--link); }
-.earlier h3 { margin-top: 18px; color: var(--muted); }
+/* Publications: recent papers and the earlier list share one left edge and one year style */
+.pub-year { padding: 8px 0 26px; }
+.year-head { font-size: 17px; font-weight: 600; color: var(--muted); margin: 0 0 14px; }
+.earlier { margin-top: 0; padding-top: 22px; border-top: 1px solid var(--line); }
+.earlier summary { cursor: pointer; font-weight: 500; color: var(--link); border-radius: 6px; }
+.earlier summary:focus:not(:focus-visible) { outline: none; }
+.earlier .year-head { margin: 22px 0 10px; }
 .earlier ul { padding-left: 20px; margin: 0; }
 .earlier li { font-size: 15px; margin-bottom: 8px; color: var(--soft); }
 .fund { padding: 12px 0; border-bottom: 1px solid var(--line); }
@@ -300,11 +283,6 @@ main.wrap { min-height: calc(100vh - 210px); padding-bottom: 24px; }
   .hero { grid-template-columns: 1fr; gap: 32px; padding: 36px 0 44px; }
   .row { grid-template-columns: 1fr; gap: 16px; padding: 32px 0; }
   .row-label { display: flex; align-items: baseline; justify-content: space-between; }
-  .dirs { grid-template-columns: 1fr; border-bottom: 0; }
-  .dir, .dir + .dir { padding: 10px 0 10px 12px; margin: 0; border: 0; border-left: 2px solid var(--line); align-items: center; }
-  .dir[aria-pressed="true"] { border-left-color: var(--accent); }
-  .slide { grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 20px; align-items: start; }
-  .slide-fig { height: 210px; }
   .axis { padding-left: 50px; }
   .axis-item { grid-template-columns: minmax(0, 1fr); }
   .axis-item::before, .axis-item::after { left: -32px; }
@@ -324,9 +302,6 @@ main.wrap { min-height: calc(100vh - 210px); padding-bottom: 24px; }
   .news-list time { text-align: left; font-size: 13.5px; }
   .showcase-head { flex-wrap: wrap; }
   .showcase-links { gap: 16px; }
-  .slide-title { font-size: 18.5px; }
-  .slide-fig { height: 180px; }
-  .dir-icon { width: 34px; height: 34px; }
   .pi-card { grid-template-columns: 1fr; gap: 16px; }
   .team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 16px; }
   .avatar { width: 100%; height: auto; aspect-ratio: 1; }
