@@ -21,7 +21,7 @@ redirect_from:
 <div class="row-label"><h2>Academic appointments</h2></div>
 <ul class="plain-list">
   <li><strong>Assistant Professor</strong>, Institute for Population and Precision Health, University of Chicago, 2026 – present</li>
-  <li><strong>Instructor</strong>, Department of Dermatology, Massachusetts General Hospital and Harvard Medical School, 2024 – 2025</li>
+  <li><strong>Instructor</strong>, Massachusetts General Hospital, Harvard Medical School, 2024 – 2025</li>
 </ul>
 </section>
 
