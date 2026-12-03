@@ -1,12 +1,13 @@
 # group: aim | graph | clinical  (see _data/research.yml)
 # "G. Wan" / "Guihong Wan" is highlighted automatically. Use * for equal contribution.
+# Titles are written in sentence case, lower case after a colon.
 # Papers from 2026 on (since Dr. Wan joined UChicago) are shown with a figure on the
 # Publications page; give them `figure`, `figure_credit` and `tags`.
 
 - theme: clinical
   group: clinical
   year: 2026
-  title: "Toward Personalized Sleep Guidance from Wearable Data Using Language Models"
+  title: "Toward personalized sleep guidance from wearable data using language models"
   authors: "Yusheng Tan*, Running Zhao*, Sofia Angel, Ninghui Hao, Ash Arian, Nikita N. Dulin, Jay Lin, Ou Zhu, Faiza Shaik, Xinxing Yang, Bonnie W. Leung, Katie Roster, Arlene Ruiz de Luzuriaga, Kenneth Lee, Alejandra Lastra, Habibul Ahsan, Guihong C. Wan"
   equal: true
   venue: "Machine Learning for Health (ML4H)"
@@ -20,7 +21,7 @@
 - theme: clinical
   group: aim
   year: 2026
-  title: "Refining the definition of acral melanoma: Histologic and anatomic considerations"
+  title: "Refining the definition of acral melanoma: histologic and anatomic considerations"
   authors: "E. Beagles, S. Khattab, O. Burke, A. Mahajan, D. Ciampa, S. Xu, C. Thang, C. Moseley, C. Lu, S. Goryachev, C. Zheng, L. Huhmann, N. Fillmore, G. Wan, J. Hwang, C. Chang, N. Nguyen, R. Hartman, M. Asgari, M. DeSimone, M. Hurlbert, Y. Semenov"
   venue: "Journal of the American Academy of Dermatology"
   figure: /images/papers/acral-melanoma.jpg
@@ -69,7 +70,7 @@
 - theme: clinical
   group: clinical
   year: 2026
-  title: "Systemic Glucocorticoid Immunosuppression and Survival Among Immune Checkpoint Inhibitor Recipients"
+  title: "Systemic glucocorticoid immunosuppression and survival among immune checkpoint inhibitor recipients"
   authors: "Guihong Wan, Nga Nguyen, Charles Lu, Sara Khattab, Boshen Yan, Munachimso Amadife, Bonnie W. Leung, Wenxin Chen, Ahmad Rajeh, Kimberly Tang, Christopher Thang, Genevieve Boland, Kerry L. Reynolds, Kun-Hsing Yu, Alexander Gusev, Nicole R. LeBoeuf, Shawn G. Kwatra, Yevgeniy R. Semenov"
   venue: "JAMA Network Open"
   selected: true
@@ -120,7 +121,7 @@
   year: 2023
   equal: true
   authors: "B. Leung*, G. Wan*, et al."
-  title: "Increased risk of cutaneous immune-related adverse events in patients treated with talimogene laherparepvec and immune checkpoint inhibitors: A multi-hospital cohort study"
+  title: "Increased risk of cutaneous immune-related adverse events in patients treated with talimogene laherparepvec and immune checkpoint inhibitors: a multi-hospital cohort study"
   venue: "JAAD"
   links:
     Paper: "https://www.sciencedirect.com/science/article/pii/S0190962223002682"
@@ -244,7 +245,7 @@
 - group: clinical
   year: 2024
   authors: "H. Rashdan, S. Zhang, G. Wan, N. Nguyen, K. Roster, A. Rajeh, K. Tang, W. Chen, C. Moseley, S. Chen, N. LeBoeuf, Y. R. Semenov"
-  title: "Timing of cutaneous immune-related adverse events impacts survival in patients with cancer treated with immune-checkpoint inhibitors: A multi-institutional cohort study"
+  title: "Timing of cutaneous immune-related adverse events impacts survival in patients with cancer treated with immune-checkpoint inhibitors: a multi-institutional cohort study"
   venue: "Journal of the American Academy of Dermatology"
   links:
     Paper: "https://doi.org/10.1016/j.jaad.2024.01.038"

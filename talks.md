@@ -1,8 +1,6 @@
 ---
-title: "Talks & Teaching"
+title: Talks
 permalink: /talks/
-redirect_from:
-  - /teaching/
 ---
 
 <section class="row">
@@ -30,6 +28,7 @@ redirect_from:
 <div class="row-label"><h2>Invited talks</h2></div>
 <div>
 <div class="talks">
+  <div class="talk"><span class="talk-venue">2026</span><span>Molecularly Informed Histopathology for Precision Oncology · Keynote, ARRL-Health Workshop at IEEE BIBM 2026, December 4 <a href="https://sites.google.com/view/arrl-healthbibm26/">[link]</a></span></div>
   <div class="talk"><span class="talk-venue">2026</span><span>Histopathology-Centered Computational Analysis of Spatial Omics · Northwestern University</span></div>
   <div class="talk"><span class="talk-venue">2025</span><span>Biologically Explainable AI for Precision Oncology (remote) · Seminar in Oncology, Universitair Ziekenhuis Brussel</span></div>
   <div class="talk"><span class="talk-venue">2025</span><span>Biologically Explainable Artificial Intelligence for Precision Medicine · Seminar, University of Pennsylvania <a href="https://events.med.upenn.edu/dbei/event/783950-dbei-special-seminar-division-of-informatics">[link]</a></span></div>
@@ -40,19 +39,6 @@ redirect_from:
   <div class="talk"><span class="talk-venue">2021</span><span>Early-Stage Melanoma Recurrence Image Analysis · Cutaneous Oncology Lecture Series, Massachusetts General Hospital</span></div>
   <div class="talk"><span class="talk-venue">2021</span><span>Modern Approaches to Classical Selection Problems · Data Science and Engineering Lab, Michigan State University</span></div>
   <div class="talk"><span class="talk-venue">2021</span><span>Edge Sparsification for Graphs via Meta Learning · Yu Lab, Department of Biomedical Informatics, Harvard Medical School</span></div>
-</div>
-</div>
-</section>
-
-<section class="row">
-<div class="row-label"><h2>Teaching</h2></div>
-<div>
-<h3>AI in Biomedicine 1 <span class="muted">(planned, Winter 2026)</span></h3>
-
-<div class="talks">
-  <div class="talk"><span class="talk-venue">Module 1</span><span>Introduction to Deep Learning</span></div>
-  <div class="talk"><span class="talk-venue">Module 2</span><span>Deep Learning for Biomedical Image Analysis</span></div>
-  <div class="talk"><span class="talk-venue">Module 3</span><span>Generative AI for Biomedical Data</span></div>
 </div>
 </div>
 </section>

@@ -4,12 +4,21 @@ Redesign of [cwanlab.github.io](https://cwanlab.github.io). Plain Jekyll, built 
 
 ## Design
 
-Plain white pages in Inter; the maroon/blue of the dot-grid "cw" logo (after the
-[UW IDL](https://idl.uw.edu/) mark) are the only accents. Ideas come from several lab sites
-rather than one: [Hao AI Lab](https://haoailab.com/) (quiet pages, one-line news, sponsors),
-[JHU LDR](https://jhuldr.github.io/) (research directions on an axis, vertical here; a figure
-beside each paper) and [CMU L3 Lab](https://cmu-l3.github.io/) (a small label on the left,
-content on the right).
+Plain white pages in Inter; the teal and navy of the lab mark are the main accents. Ideas come
+from several lab sites rather than one: [Hao AI Lab](https://haoailab.com/) (quiet pages,
+sponsors), [JHU LDR](https://jhuldr.github.io/) (research directions with icons; a figure beside
+each paper), [CMU L3 Lab](https://cmu-l3.github.io/) (a small label on the left, content on the
+right; a carousel that advances by itself and can be paused) and
+Yuzhe Yang's lab at UCLA (one large slide per paper with arrows and
+dots; one-line news with the paper title as the link).
+
+The header logo is the lab's own mark (`images/cwan-mark.png`, cropped from the logo slide).
+`scripts/make_art.py` splits it into its three parts (C, molecule, W) and writes each part twice:
+as a solid outline and as a grid of dots. A part is solid at rest and turns into its dots while
+the cursor is near it; the dots move like the [UW IDL](https://idl.uw.edu/) mark.
+
+On the home page, research directions and papers are one component: the three directions are
+tabs, the papers that have a figure are slides, and each follows the other.
 
 Type scale: lab name 44px on the home page and 23px in the header, row labels 17px, body 16px.
 Nothing is said twice: the home page header shows only the logo (the name is in the hero), and
@@ -21,20 +30,21 @@ Almost everything lives in `_data/` — edit the YAML and push.
 
 | What | File |
 |---|---|
-| News (home shows the latest 6; "Show all news" opens the rest) | `_data/news.yml` |
-| Publications (2026+ get `figure`, `figure_credit`, `tags`; figures in `images/papers/`; `selected: true` puts a paper on Home) | `_data/publications.yml` |
-| Research directions (`short_title` and `home` for the Home axis; `title`, `blurb`, `items` for the Research page) | `_data/research.yml` |
+| News (home shows the latest 6; "Show all news" opens the rest; the paper title is the link) | `_data/news.yml` |
+| Publications (titles in sentence case; 2026+ get `figure`, `figure_credit`, `tags`; figures in `images/papers/`; every paper with a `figure` is a slide on Home, under its `theme`) | `_data/publications.yml` |
+| Research directions (`short_title` and `home` for the Home tabs; `title`, `blurb`, `items` for the Research page) | `_data/research.yml` |
 | Members & alumni | `_data/members.yml` (`photo:` is the largest square of the photo as sent, half-body, 640×640, in `images/people/`; optional `url:`) |
 | Funding (shown on Research; sponsors line on Home) | `_data/funding.yml` |
-| Talks & Teaching page | `talks.md` |
+| Talks page | `talks.md` |
+| Teaching page | `teaching.md` |
 | Openings & contact | `openings.html` |
-| PI bio / CV | `cv.md` |
+| PI bio / CV (opened from the PI's name on the Group page) | `cv.md` |
 | Site name, PI info, navigation | `_config.yml` |
 
 To regenerate the logo:
 
 ```bash
-python3 scripts/make_art.py images
+python3 scripts/make_art.py     # needs numpy, Pillow, opencv-python
 ```
 
 ## Preview locally

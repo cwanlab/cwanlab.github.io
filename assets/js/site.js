@@ -25,48 +25,125 @@ document.querySelector('.theme-toggle')?.addEventListener('click', () => {
   try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) {}
 });
 
-// Logo: a port of the idl.uw.edu mark, which is a tiny d3-force simulation.
-// The cursor is a fixed node with charge -100 (acting between 10 and 40 screen px);
-// every cell is tied to its home spot by a zero-length link of strength 0.3.
-// Cells are pushed live while the pointer moves and spring home when it leaves.
+// Home: research directions and recent papers in one carousel (_includes/showcase.html).
+// The slides are a scroll-snap strip, so swiping and trackpads work natively; this adds the
+// arrows, dots, direction tabs and a slow auto-advance that stops while the visitor is
+// pointing at, focused in, or scrolled away from it.
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.querySelectorAll('.showcase').forEach((root) => {
+  const track = root.querySelector('.slides'), slides = [...track.children];
+  const tabs = [...root.querySelectorAll('.dir')], dots = [...root.querySelectorAll('.dot')];
+  const play = root.querySelector('.play');
+  if (slides.length < 2) return;
+  let i = 0, paused = calm, hold = false, seen = true, timer = 0;
+  root.classList.add('js');
+
+  const mark = (k) => {
+    i = k;
+    const theme = slides[k].dataset.theme;
+    dots.forEach((d, j) => { if (j === k) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
+    tabs.forEach((t) => t.setAttribute('aria-pressed', String(t.dataset.theme === theme)));
+  };
+  const go = (k) => {
+    k = (k + slides.length) % slides.length;
+    track.scrollTo({ left: k * track.clientWidth, behavior: calm ? 'auto' : 'smooth' });
+    mark(k);
+  };
+  const restart = () => {
+    clearInterval(timer);
+    timer = setInterval(() => { if (!paused && !hold && seen && !document.hidden) go(i + 1); }, 6500);
+  };
+  const by = (k) => { go(k); restart(); };
+
+  let settle = 0;
+  track.addEventListener('scroll', () => {
+    clearTimeout(settle);
+    settle = setTimeout(() => {
+      const k = Math.round(track.scrollLeft / track.clientWidth);
+      if (k !== i && slides[k]) mark(k);
+    }, 90);
+  }, { passive: true });
+  root.querySelector('.prev').addEventListener('click', () => by(i - 1));
+  root.querySelector('.next').addEventListener('click', () => by(i + 1));
+  dots.forEach((d, k) => d.addEventListener('click', () => by(k)));
+  tabs.forEach((t) => t.addEventListener('click', () => by(slides.findIndex((s) => s.dataset.theme === t.dataset.theme))));
+  track.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); by(i + 1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); by(i - 1); }
+  });
+  const setPaused = (on) => { paused = on; play.textContent = on ? 'Play' : 'Pause'; };
+  play.addEventListener('click', () => { setPaused(!paused); restart(); });
+  setPaused(paused);
+  root.addEventListener('pointerenter', () => { hold = true; });
+  root.addEventListener('pointerleave', () => { hold = false; });
+  root.addEventListener('focusin', () => { hold = true; });
+  root.addEventListener('focusout', () => { hold = false; });
+  if ('IntersectionObserver' in window) new IntersectionObserver((es) => { seen = es[0].isIntersecting; }, { threshold: 0.4 }).observe(root);
+  addEventListener('resize', () => track.scrollTo({ left: i * track.clientWidth }));
+  mark(0); restart();
+});
+
+// Logo: the lab mark in three parts (C, molecule, W). Each part is a solid outline at rest.
+// When the cursor comes near a part, that part alone turns into its dots, which behave like
+// the idl.uw.edu mark, a tiny d3-force simulation: the cursor is a fixed node with charge
+// -100 (acting between 10 and 40 screen px) and every dot is tied to its home spot by a
+// zero-length link of strength 0.3. A part turns solid again once its dots are back home.
 // Constants and integration follow d3-force defaults so the feel matches.
-const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 document.querySelectorAll('.logo-cw').forEach((svg) => {
-  if (still) return;
+  if (calm) return;
   const CHARGE = -100, DMIN = 10, DMAX = 40, LINK = 0.3;   // px, as on idl.uw.edu
   const ALPHA_MIN = 0.001, ALPHA_DECAY = 1 - ALPHA_MIN ** (1 / 300), KEEP = 0.6;
-  const cells = [...svg.querySelectorAll('circle.d')].map((el) => {
-    const hx = +el.getAttribute('cx'), hy = +el.getAttribute('cy');
-    return { el, hx, hy, x: hx, y: hy, vx: 0, vy: 0 };
+  const NEAR = 9;                      // px: how close the cursor must come to wake a part
+  const parts = [...svg.querySelectorAll('.part')].map((el) => {
+    const cells = [...el.querySelectorAll('circle.d')].map((c) => {
+      const hx = +c.getAttribute('cx'), hy = +c.getAttribute('cy');
+      return { el: c, hx, hy, x: hx, y: hy, vx: 0, vy: 0 };
+    });
+    return { el, cells, live: false };
   });
   let px = 1;                          // screen px per viewBox unit
   let cx = 1e4, cy = 1e4, alpha = 0, running = false;
 
+  // how far the cursor is from the nearest dot of a part (its home spot), in viewBox units
+  const gap = (p) => Math.sqrt(p.cells.reduce((m, c) => Math.min(m, (c.hx - cx) ** 2 + (c.hy - cy) ** 2), Infinity));
+  const setLive = (p, on) => { if (p.live !== on) { p.live = on; p.el.classList.toggle('live', on); } };
+
   const tick = () => {
     alpha += -alpha * ALPHA_DECAY;
     const s = CHARGE / (px * px), dmin2 = (DMIN / px) ** 2, dmax2 = (DMAX / px) ** 2;
-    cells.forEach((c) => {
-      // charge: only the cursor repels
-      let x = cx - c.x, y = cy - c.y, l = x * x + y * y;
-      if (l < dmax2) {
-        if (l < dmin2) l = Math.sqrt(dmin2 * l) || 1e-6;
-        const w = s * alpha / l;
-        c.vx += x * w; c.vy += y * w;
-      }
-      // link: spring back to the home spot (fixed node, bias 0.5)
-      x = c.hx - c.x - c.vx; y = c.hy - c.y - c.vy;
-      if (x || y) { c.vx += x * alpha * LINK * 0.5; c.vy += y * alpha * LINK * 0.5; }
-      c.x += (c.vx *= KEEP); c.y += (c.vy *= KEEP);
-      // snap to whole screen pixels, like the original
-      const dx = Math.round((c.x - c.hx) * px) / px, dy = Math.round((c.y - c.hy) * px) / px;
-      c.el.setAttribute('transform', dx || dy ? `translate(${dx} ${dy})` : '');
+    let moving = false;
+    parts.forEach((p) => {
+      if (!p.live) return;
+      let away = 0;
+      p.cells.forEach((c) => {
+        // charge: only the cursor repels
+        let x = cx - c.x, y = cy - c.y, l = x * x + y * y;
+        if (l < dmax2) {
+          if (l < dmin2) l = Math.sqrt(dmin2 * l) || 1e-6;
+          const w = s * alpha / l;
+          c.vx += x * w; c.vy += y * w;
+        }
+        // link: spring back to the home spot (fixed node, bias 0.5)
+        x = c.hx - c.x - c.vx; y = c.hy - c.y - c.vy;
+        if (x || y) { c.vx += x * alpha * LINK * 0.5; c.vy += y * alpha * LINK * 0.5; }
+        c.x += (c.vx *= KEEP); c.y += (c.vy *= KEEP);
+        const dx = c.x - c.hx, dy = c.y - c.hy, d = Math.hypot(dx, dy) * px;
+        if (d > away) away = d;
+        if (d > 0.05) c.el.setAttribute('transform', `translate(${dx.toFixed(2)} ${dy.toFixed(2)})`); else c.el.removeAttribute('transform');
+      });
+      // back home and the cursor has left: this part is solid again
+      if (away < 0.3 && gap(p) * px > NEAR) {
+        p.cells.forEach((c) => { c.x = c.hx; c.y = c.hy; c.vx = c.vy = 0; c.el.removeAttribute('transform'); });
+        setLive(p, false);
+      } else moving = true;
     });
-    if (alpha >= ALPHA_MIN) requestAnimationFrame(tick); else running = false;
+    if (moving && alpha >= ALPHA_MIN) requestAnimationFrame(tick); else running = false;
   };
 
   const point = (x, y) => {
     cx = x; cy = y; alpha = 1;
-    if (!running) { running = true; requestAnimationFrame(tick); }
+    parts.forEach((p) => { if (gap(p) * px <= NEAR) setLive(p, true); });
+    if (!running && parts.some((p) => p.live)) { running = true; requestAnimationFrame(tick); }
   };
   const local = (e) => {
     const m = svg.getScreenCTM();

@@ -1,6 +1,7 @@
 ---
 title: About the PI
 permalink: /cv/
+nav: /group/        # reached from the PI's name on the Group page
 redirect_from:
   - /resume/
 ---

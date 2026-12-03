@@ -1,9 +1,9 @@
-/* CWan Lab. Plain white pages in Inter; the maroon/blue of the dot-grid "cw" logo are the
-   only accents. Ideas come from several lab sites rather than one:
-   Hao AI Lab (haoailab.com): quiet pages, one-line news, sponsors;
-   JHU LDR (jhuldr.github.io): research directions on an axis (vertical here), a figure
-   beside each paper;
-   CMU L3 Lab (cmu-l3.github.io): a small label on the left, content on the right.
+/* CWan Lab. Plain white pages in Inter; the teal and navy of the lab mark are the main
+   accents. Ideas come from several lab sites rather than one:
+   Hao AI Lab (haoailab.com): quiet pages, sponsors;
+   JHU LDR (jhuldr.github.io): research directions with icons, a figure beside each paper;
+   CMU L3 Lab (cmu-l3.github.io): a small label on the left, content on the right;
+   Yuzhe Yang's lab (UCLA): one large slide per paper, one-line news.
    Type scale: lab name 44 (home) and 23 (header) / row label 17 / body 16.
    Inner pages have no visible title: the menu highlights the current page. */
 :root {
@@ -13,8 +13,9 @@
   --soft: #4b535b;
   --muted: #7c838a;
   --line: #e6e8eb;
-  --maroon: #8c2a36;           /* the "c" of the logo */
-  --blue: #3f6d9e;             /* the "w" of the logo */
+  --teal: #107687;             /* the "C" and the molecule of the logo */
+  --navy: #05395c;             /* the "W" of the logo */
+  --blue: #3f6d9e;
   --violet: #6f5a94;
   --link: #2f67a6;
   --tag-bg: #eef3f9;
@@ -30,7 +31,8 @@
   --soft: #b8bcc1;
   --muted: #8c9298;
   --line: #2e3237;
-  --maroon: #e0909a;
+  --teal: #5cbccb;
+  --navy: #a9c8ea;
   --blue: #9cbbe0;
   --violet: #b9a6dc;
   --link: #8ab4f0;
@@ -63,21 +65,29 @@ main.wrap { min-height: calc(100vh - 210px); padding-bottom: 24px; }
 .brand { display: flex; align-items: center; gap: 14px; color: var(--text); }
 .brand:hover { text-decoration: none; }
 /* invisible padding: the logo reacts as the cursor approaches, as on idl.uw.edu */
-.mark-logo { display: block; width: 58px; padding: 16px; margin: -16px; box-sizing: content-box; touch-action: none; }
-.mark-logo.small { width: 40px; }
+.mark-logo { display: block; width: 62px; padding: 16px; margin: -16px; box-sizing: content-box; touch-action: none; }
+.mark-logo.small { width: 44px; }
 .logo-cw { display: block; width: 100%; height: auto; overflow: visible; }
+.logo-cw .p-c, .logo-cw .p-m { fill: var(--teal); }
+.logo-cw .p-w { fill: var(--navy); }
+/* each part is solid at rest and becomes its dots while the cursor is near (site.js) */
+.logo-cw .solid, .logo-cw .dots { transition: opacity .16s ease; }
+.logo-cw .dots { opacity: 0; }
+.logo-cw .live .solid { opacity: .12; }
+.logo-cw .live .dots { opacity: 1; }
 .brand-name { font-size: 23px; font-weight: 700; letter-spacing: -.01em; white-space: nowrap; }
 .nav { display: flex; align-items: center; gap: 18px; }
 .nav ul { display: flex; flex-wrap: wrap; gap: 4px 22px; list-style: none; margin: 0; padding: 0; }
 .nav li a { color: var(--soft); font-size: 15px; font-weight: 500; white-space: nowrap; padding: 4px 0; border-bottom: 2px solid transparent; }
 .nav li a:hover { color: var(--text); text-decoration: none; }
-.nav a[aria-current="page"] { color: var(--text); border-bottom-color: var(--maroon); }
+.nav a[aria-current="page"] { color: var(--text); border-bottom-color: var(--teal); }
 .theme-toggle { width: 32px; height: 32px; display: inline-grid; place-items: center; border-radius: 50%; background: none; border: 1px solid var(--line); color: var(--soft); cursor: pointer; }
 .theme-toggle:hover { color: var(--text); border-color: var(--muted); }
 .theme-toggle svg { width: 16px; height: 16px; }
 
 /* ---------- Home ---------- */
-/* The intro starts on the same vertical line as the bullet column of the Research row below */
+/* The intro starts on the same vertical line as the text of the paper slides below
+   (494 + 64 here = 36 + 482 + 40 in .slide) */
 .hero { display: grid; grid-template-columns: minmax(0, 494fr) minmax(0, 418fr); gap: 64px; align-items: center; padding: 64px 0 68px; }
 .hero-aff { font-size: 14.5px; color: var(--muted); margin: 0 0 22px; }
 .hero-name { font-size: 44px; font-weight: 700; letter-spacing: -.025em; line-height: 1.1; }
@@ -99,7 +109,7 @@ main.wrap { min-height: calc(100vh - 210px); padding-bottom: 24px; }
    on past the last. */
 .axis { list-style: none; margin: 0; padding: 0; position: relative; }
 .axis-item { --accent: var(--blue); --next: var(--blue); --pb: 22px; --mid: 12px; position: relative; display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 6px 28px; align-items: start; padding: 0 0 var(--pb); margin: 0 0 22px; border-bottom: 1px solid var(--line); }
-.axis-item.t-graph { --accent: var(--maroon); --next: var(--violet); }
+.axis-item.t-graph { --accent: var(--teal); --next: var(--violet); }
 .axis-item.t-spatial { --accent: var(--violet); --next: var(--blue); }
 .axis-item:last-child { --pb: 0px; margin-bottom: 0; border-bottom: 0; }
 .axis-item::before, .axis-item::after { content: ""; position: absolute; left: -25px; width: 2px; }
@@ -118,6 +128,60 @@ main.wrap { min-height: calc(100vh - 210px); padding-bottom: 24px; }
 .axis-list li::before { content: ""; position: absolute; left: 1px; top: .68em; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
 .axis-list li:last-child { padding-bottom: 0; }
 
+/* Home: research directions and recent papers as one component. The directions are the
+   tabs (JHU LDR's axis, laid flat); the papers are slides (one large slide with arrows and
+   dots, after Yuzhe Yang's lab; auto-advance with a Pause control, after CMU L3). */
+.t-graph { --accent: var(--teal); }
+.t-spatial { --accent: var(--violet); }
+.t-clinical { --accent: var(--blue); }
+.showcase { padding: 40px 0 44px; border-top: 1px solid var(--line); }
+.showcase-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
+.showcase-head h2 { font-size: 17px; font-weight: 700; margin: 0; }
+.showcase-links { margin: 0; display: flex; gap: 22px; font-size: 14px; font-weight: 500; }
+.dirs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: 1px solid var(--line); }
+.dir { display: flex; align-items: flex-start; gap: 12px; padding: 14px 20px 16px 0; margin: 0 0 -1px; border: 0; border-bottom: 2px solid transparent; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.dir + .dir { padding-left: 20px; border-left: 1px solid var(--line); }
+.dir-icon { flex: none; width: 38px; height: 38px; display: grid; place-items: center; border-radius: 50%; border: 1.5px solid var(--line); color: var(--muted); transition: color .2s, border-color .2s, background-color .2s; }
+.dir-icon svg { width: 22px; height: 22px; }
+.dir-text { display: block; min-width: 0; }
+.dir-name { display: block; font-size: 16px; font-weight: 600; line-height: 1.35; color: var(--text); transition: color .2s; }
+.dir-topics { display: block; margin-top: 3px; font-size: 13.5px; line-height: 1.5; color: var(--muted); }
+.dir:hover .dir-name, .dir[aria-pressed="true"] .dir-name { color: var(--accent); }
+.dir[aria-pressed="true"] { border-bottom-color: var(--accent); }
+.dir[aria-pressed="true"] .dir-icon { border-color: var(--accent); color: var(--accent); background: color-mix(in srgb, var(--accent) 9%, var(--bg)); }
+.dir:focus-visible, .slides:focus-visible, .arrow:focus-visible, .dot:focus-visible, .play:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+
+.slides { display: flex; margin-top: 22px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; border: 1px solid var(--line); border-radius: 14px; background: var(--bg); box-shadow: 0 1px 2px rgba(16, 24, 40, .04), 0 12px 28px -18px rgba(16, 24, 40, .18); }
+.slides::-webkit-scrollbar { display: none; }
+.slide { flex: 0 0 100%; scroll-snap-align: start; display: grid; grid-template-columns: minmax(0, 482fr) minmax(0, 382fr); gap: 40px; align-items: center; padding: 30px 36px; }
+.slide-fig { display: grid; place-items: center; height: 260px; padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+.slide-fig img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
+.slide-body p { margin: 0; }
+.slide-kicker { font-size: 14px; font-weight: 500; color: var(--accent); }
+.slide-title { font-size: 21px; font-weight: 600; line-height: 1.32; letter-spacing: -.01em; margin: 8px 0 10px; }
+.slide-title a { color: var(--text); }
+.slide-title a:hover { color: var(--link); text-decoration: none; }
+.slide-authors { font-size: 14.5px; line-height: 1.55; color: var(--soft); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+.slide-authors strong { color: var(--text); }
+.slide-body .paper-tags { margin: 12px 0 0 !important; }
+.slide-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin-top: 18px !important; font-size: 14.5px; font-weight: 500; }
+.slide-links .primary { padding: 6px 14px; border: 1px solid var(--line); border-radius: 8px; }
+.slide-links .primary:hover { text-decoration: none; border-color: var(--link); }
+
+.showcase-ctrl { display: none; position: relative; align-items: center; justify-content: center; margin-top: 16px; min-height: 34px; }
+.showcase.js .showcase-ctrl { display: flex; }
+.ctrl-nav { display: flex; align-items: center; gap: 12px; }
+.arrow { width: 34px; height: 34px; display: grid; place-items: center; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: var(--bg); color: var(--soft); cursor: pointer; }
+.arrow:hover { color: var(--text); border-color: var(--muted); }
+.arrow svg { width: 16px; height: 16px; }
+.dots { display: flex; align-items: center; }
+.dot { width: 20px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; position: relative; }
+.dot::before { content: ""; position: absolute; left: 6px; top: 8px; width: 8px; height: 8px; border-radius: 50%; background: var(--line); transition: background-color .2s, transform .2s; }
+.dot:hover::before { background: var(--muted); }
+.dot[aria-current="true"]::before { background: var(--link); transform: scale(1.2); }
+.play { position: absolute; right: 0; top: 50%; transform: translateY(-50%); padding: 4px 2px; border: 0; background: none; font: inherit; font-size: 14px; font-weight: 500; color: var(--muted); cursor: pointer; }
+.play:hover { color: var(--text); }
+
 /* Papers: a figure from the paper on the left */
 .paper { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 28px; align-items: center; padding: 20px 0; border-top: 1px solid var(--line); }
 .paper:first-of-type { border-top: 0; padding-top: 0; }
@@ -135,19 +199,21 @@ main.wrap { min-height: calc(100vh - 210px); padding-bottom: 24px; }
 .paper-authors strong { color: var(--text); }
 .paper-venue { font-size: 14.5px; color: var(--soft); }
 .paper-venue em { font-style: normal; font-weight: 500; color: var(--text); }
-.paper-note { color: var(--maroon); }
+.paper-note { color: var(--teal); }
 .paper-links { font-size: 14.5px; color: var(--muted); }
 
 /* News */
+/* News: one line each, a quiet right-aligned month, the paper title as the link
+   (after Yuzhe Yang's lab page) */
 .news-list { list-style: none; margin: 0; padding: 0; }
-.news-list li { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 15px; line-height: 1.6; color: var(--soft); }
+.news-list li { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 20px; padding: 5px 0; font-size: 15.5px; line-height: 1.6; color: var(--text); }
 .news-list li:first-child { padding-top: 0; }
-.news-list time { font-size: 13.5px; font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; padding-top: 1px; white-space: nowrap; }
-.news-list strong { color: var(--text); }
-.news-more summary { cursor: pointer; list-style: none; margin-top: 14px; display: inline-block; padding: 5px 14px; border: 1px solid var(--line); border-radius: 999px; font-size: 14px; font-weight: 500; color: var(--soft); }
+.news-list time { text-align: right; font-size: 14.5px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.news-list strong { font-weight: 600; }
+.news-more summary { cursor: pointer; list-style: none; margin-top: 16px; display: inline-block; padding: 5px 14px; border: 1px solid var(--line); border-radius: 999px; font-size: 14px; font-weight: 500; color: var(--soft); }
 .news-more summary::-webkit-details-marker { display: none; }
 .news-more summary:hover { border-color: var(--muted); color: var(--text); }
-.news-more[open] summary { margin-bottom: 12px; }
+.news-more[open] summary { margin-bottom: 14px; }
 .sponsor-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; align-content: flex-start; }
 .sponsor-list li { padding: 5px 14px; border: 1px solid var(--line); border-radius: 999px; font-size: 14.5px; color: var(--soft); }
 
@@ -229,6 +295,11 @@ main.wrap { min-height: calc(100vh - 210px); padding-bottom: 24px; }
   .hero { grid-template-columns: 1fr; gap: 32px; padding: 36px 0 44px; }
   .row { grid-template-columns: 1fr; gap: 16px; padding: 32px 0; }
   .row-label { display: flex; align-items: baseline; justify-content: space-between; }
+  .dirs { grid-template-columns: 1fr; border-bottom: 0; }
+  .dir, .dir + .dir { padding: 10px 0 10px 12px; margin: 0; border: 0; border-left: 2px solid var(--line); align-items: center; }
+  .dir[aria-pressed="true"] { border-left-color: var(--accent); }
+  .slide { grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 20px; align-items: start; }
+  .slide-fig { height: 210px; }
   .axis { padding-left: 50px; }
   .axis-item { grid-template-columns: minmax(0, 1fr); }
   .axis-item::before, .axis-item::after { left: -32px; }
@@ -244,7 +315,13 @@ main.wrap { min-height: calc(100vh - 210px); padding-bottom: 24px; }
   .hero-tag { font-size: 19px; }
   .paper { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .paper-fig { max-width: 320px; }
-  .news-list li { grid-template-columns: 1fr; gap: 2px; }
+  .news-list li { grid-template-columns: 1fr; gap: 0; padding: 7px 0; }
+  .news-list time { text-align: left; font-size: 13.5px; }
+  .showcase-head { flex-wrap: wrap; }
+  .showcase-links { gap: 16px; }
+  .slide-title { font-size: 18.5px; }
+  .slide-fig { height: 180px; }
+  .dir-icon { width: 34px; height: 34px; }
   .pi-card { grid-template-columns: 1fr; gap: 16px; }
   .team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 16px; }
   .avatar { width: 100%; height: auto; aspect-ratio: 1; }

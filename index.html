@@ -16,18 +16,7 @@ redirect_from:
   <p class="hero-intro">At CWan Lab (pronounced “Wan Lab”), we advance the foundations of artificial intelligence and machine learning to address key challenges in health, with a focus on spatially resolved biomedical data. Our work bridges algorithmic innovation and real-world application, developing biologically interpretable and clinically impactful models that uncover disease mechanisms and drive personalized medicine.</p>
 </section>
 
-<section class="row">
-  <div class="row-label"><h2>Research</h2><a href="{{ '/research/' | relative_url }}">More →</a></div>
-  <div>{% include axis.html %}</div>
-</section>
-
-<section class="row">
-  <div class="row-label"><h2>Publications</h2><a href="{{ '/publications/' | relative_url }}">All →</a></div>
-  <div>
-    {% assign recent = site.data.publications | where: "selected", true %}
-    {% for p in recent limit: 4 %}{% include pub-row.html p=p %}{% endfor %}
-  </div>
-</section>
+{% include showcase.html %}
 
 <section class="row" id="news">
   <div class="row-label"><h2>News</h2></div>

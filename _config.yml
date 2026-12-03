@@ -12,7 +12,7 @@ tagline: "Artificial Intelligence, Machine Learning, and Spatial Biology in Prec
 tagline_short: "AI + Spatial Biology + Precision Medicine"
 description: "CWan Lab develops AI/ML methods for spatial biology and precision oncology at the University of Chicago."
 lang: en
-logo: /images/logo-cw.svg   # dot-grid "cw" mark; original monogram kept at images/site-logo.png
+logo: /images/logo-cw.svg   # the lab mark as plain shapes; source image is images/cwan-mark.png
 
 affiliation: "Institute for Population and Precision Health · University of Chicago"
 
@@ -36,12 +36,12 @@ nav:
     url: /publications/
   - title: Group
     url: /group/
-  - title: "Talks & Teaching"
+  - title: Talks
     url: /talks/
+  - title: Teaching
+    url: /teaching/
   - title: Openings
     url: /openings/
-  - title: About PI
-    url: /cv/
 
 markdown: kramdown
 kramdown:
