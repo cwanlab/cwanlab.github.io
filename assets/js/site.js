@@ -97,11 +97,17 @@ document.querySelectorAll('.logo-cw').forEach((svg) => {
   const NEAR = 9;                      // px: how close the cursor must come to wake a part
   const FULL = 2;                      // px moved at which a part shows only its dots
   const parts = [...svg.querySelectorAll('.part')].map((el) => {
-    const cells = [...el.querySelectorAll('circle.d')].map((c) => {
-      const hx = +c.getAttribute('cx'), hy = +c.getAttribute('cy');
+    // v2: each dot is a cell (membrane + nucleus) at data-h; edges join neighbouring cells
+    const cells = [...el.querySelectorAll('.d')].map((c) => {
+      const [hx, hy] = c.dataset.h.split(' ').map(Number);
       return { el: c, hx, hy, x: hx, y: hy, vx: 0, vy: 0 };
     });
-    return { el, cells, on: false, mix: -1 };
+    const path = el.querySelector('.edges');
+    const edges = path && path.dataset.e ? path.dataset.e.split(',').map((e) => e.split(' ').map(Number)) : [];
+    const draw = () => { if (path) path.setAttribute('d', edges.map(([i, j]) =>
+      `M${cells[i].x.toFixed(2)} ${cells[i].y.toFixed(2)}L${cells[j].x.toFixed(2)} ${cells[j].y.toFixed(2)}`).join('')); };
+    draw();
+    return { el, cells, draw, on: false, mix: -1 };
   });
   let px = 1;                          // screen px per viewBox unit
   let cx = 1e4, cy = 1e4, alpha = 0, running = false;
@@ -131,13 +137,14 @@ document.querySelectorAll('.logo-cw').forEach((svg) => {
         c.x += (c.vx *= KEEP); c.y += (c.vy *= KEEP);
         const dx = c.x - c.hx, dy = c.y - c.hy, d = Math.hypot(dx, dy) * px;
         if (d > away) away = d;
-        if (d > 0.02) c.el.setAttribute('transform', `translate(${dx.toFixed(3)} ${dy.toFixed(3)})`); else c.el.removeAttribute('transform');
+        c.el.setAttribute('transform', `translate(${c.x.toFixed(3)} ${c.y.toFixed(3)})`);
       });
+      p.draw();
       setMix(p, Math.min(1, away / FULL));
       // back home and the cursor has moved off: this part rests again
       if (away < 0.03 && !reach(p)) {
-        p.cells.forEach((c) => { c.x = c.hx; c.y = c.hy; c.vx = c.vy = 0; c.el.removeAttribute('transform'); });
-        setMix(p, 0); p.on = false;
+        p.cells.forEach((c) => { c.x = c.hx; c.y = c.hy; c.vx = c.vy = 0; c.el.setAttribute('transform', `translate(${c.hx} ${c.hy})`); });
+        p.draw(); setMix(p, 0); p.on = false;
       } else moving = true;
     });
     if (moving && alpha >= ALPHA_MIN) requestAnimationFrame(tick); else running = false;

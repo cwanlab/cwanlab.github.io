@@ -75,6 +75,13 @@ main.wrap { min-height: calc(100vh - 210px); padding-bottom: 24px; }
 .logo-cw .part { --mix: 0; }
 .logo-cw .solid { opacity: calc(1 - .9 * var(--mix)); }
 .logo-cw .dots { opacity: var(--mix); }
+/* v2: cells of a tissue section, coloured by cell type like a multiplexed image */
+.logo-cw .p-c, .logo-cw .p-m { --k0: var(--teal); --k1: #4fa3b0; --k2: var(--navy); }
+.logo-cw .p-w { --k0: var(--navy); --k1: var(--blue); --k2: var(--teal); }
+.logo-cw .k0 { fill: var(--k0); } .logo-cw .k1 { fill: var(--k1); }
+.logo-cw .k2 { fill: var(--k2); } .logo-cw .k3 { fill: var(--violet); }
+.logo-cw .cm { fill-opacity: .32; }
+.logo-cw .edges { fill: none; stroke: var(--muted); stroke-width: .3; stroke-opacity: .5; }
 .nav { display: flex; align-items: center; gap: 18px; }
 .nav ul { display: flex; flex-wrap: wrap; gap: 4px 22px; list-style: none; margin: 0; padding: 0; }
 .nav li a { color: var(--soft); font-size: 15px; font-weight: 500; white-space: nowrap; padding: 4px 0; border-bottom: 2px solid transparent; }

@@ -51,28 +51,57 @@ def word(width, top):
     s = a.shape[1] / width                                    # source px per mark px
     return outline(np.pad(a, 2), s, -2 / s, top - 2 / s), a.shape[0] / s
 
-def dots(mask):
-    p = H / ROWS; out = []; row = 0; y = p / 2
-    while y < H:
-        x = p / 2 if row % 2 else 0
-        while x < W + p / 2:
-            x0, x1 = int(max(0, x - p / 2)), int(min(W, x + p / 2))
-            y0, y1 = int(max(0, y - p / 2)), int(min(H, y + p / 2))
-            cov = mask[y0:y1, x0:x1].sum() / (p * p) if x1 > x0 and y1 > y0 else 0
-            if cov > 0.28:
-                out.append((x, y, p * 0.5 * min(1, cov / 0.85) ** 0.5))
-            x += p
-        y += p * 0.866; row += 1
-    return out
+# v2: the dots are cells of a tissue section. They are scattered (blue noise) rather than on a
+# grid, vary in size, carry a nucleus, belong to cell types that cluster into neighbourhoods,
+# and are joined to their nearest neighbours by a spatial graph.
+rng = np.random.default_rng(7)
+PITCH = H / 15                # mean spacing between cell centres, source px
+
+def field(x, y, seed):
+    """Smooth random field in [0, 1]: cell types cluster into neighbourhoods."""
+    r = np.random.default_rng(seed); v = 0
+    for _ in range(4):
+        kx, ky = r.normal(0, 1, 2) / (PITCH * 3.2); ph = r.uniform(0, 6.3)
+        v += np.sin(kx * x + ky * y + ph)
+    return (v / 4 + 1) / 2
+
+def cells(mask, seed):
+    """Blue-noise cell centres inside the part, sizes, types and neighbour edges."""
+    ys, xs = np.nonzero(mask)
+    order = rng.permutation(len(xs))
+    dmin = PITCH * 0.82
+    pts = []
+    for i in order[:60000]:
+        x, y = xs[i] + rng.uniform(-.5, .5), ys[i] + rng.uniform(-.5, .5)
+        if all((x - a) ** 2 + (y - b) ** 2 >= dmin * dmin for a, b in pts[-400:] if abs(x - a) < dmin and abs(y - b) < dmin):
+            if all((x - a) ** 2 + (y - b) ** 2 >= dmin * dmin for a, b in pts):
+                pts.append((x, y))
+    out = []
+    vs = [field(x, y, seed) for x, y in pts]
+    q1, q2 = np.quantile(vs, [.55, .85])                      # 55% main type, 30% second, 15% third
+    for (x, y), v in zip(pts, vs):
+        r = PITCH * rng.uniform(.40, .50)
+        k = 0 if v < q1 else 1 if v < q2 else 2
+        if rng.random() < .07: k = 3                          # scattered rare type
+        out.append((x, y, r, k))
+    edges = []
+    for i, (x, y, *_ ) in enumerate(out):
+        near = sorted((np.hypot(x - a, y - b), j) for j, (a, b, *_ ) in enumerate(out) if j != i)
+        for d, j in near[:3]:
+            if d < PITCH * 1.5: edges.append((min(i, j), max(i, j)))
+    return out, sorted(set(edges))
 
 GAP, WIDE = 0.065, 1.012       # word: gap under the mark and width, relative to the mark
 inline, flat, count = [], [], 0
 for key, i, colour in parts:
     mask = lab == i
     path = outline(mask)
-    ds = dots(mask); count += len(ds)
-    circles = "".join(f'<circle class="d" cx="{f(x)}" cy="{f(y)}" r="{r * K:.2f}"/>' for x, y, r in ds)
-    inline.append(f'<g class="part p-{key}"><path class="solid" fill-rule="evenodd" d="{path}"/><g class="dots">{circles}</g></g>')
+    ds, es = cells(mask, ord(key)); count += len(ds)
+    cs = "".join(f'<g class="d k{k}" data-h="{f(x)} {f(y)}" transform="translate({f(x)} {f(y)})">'
+                 f'<circle class="cm" r="{r * K:.2f}"/><circle class="cn" r="{r * K * .44:.2f}"/></g>' for x, y, r, k in ds)
+    e = ",".join(f"{i} {j}" for i, j in es)
+    inline.append(f'<g class="part p-{key}"><path class="solid" fill-rule="evenodd" d="{path}"/>'
+                  f'<g class="dots"><path class="edges" data-e="{e}"/>{cs}</g></g>')
     flat.append(f'<path fill="{colour}" fill-rule="evenodd" d="{path}"/>')
 
 wpath, wh = word(W * WIDE, H * (1 + GAP))
@@ -88,4 +117,4 @@ open(os.path.join(inc, "logo-full.svg"), "w").write(
     f'<path class="word" fill-rule="evenodd" transform="translate({f(ox)} 0)" d="{wpath}"/></svg>\n')
 open(os.path.join(root, "images", "logo-cw.svg"), "w").write(
     f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{vb}" role="img" aria-label="CWan Lab">' + "".join(flat) + "</svg>\n")
-print("dots:", count, "viewBox:", vb, "full:", vb_full)
+print("cells:", count, "viewBox:", vb, "full:", vb_full)
