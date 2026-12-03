@@ -28,7 +28,7 @@ Almost everything lives in `_data/` — edit the YAML and push.
 | Funding (shown on Research; sponsors line on Home) | `_data/funding.yml` |
 | Talks & Teaching page | `talks.md` |
 | Openings & contact | `openings.html` |
-| PI Biography | `cv.md` |
+| PI bio / CV | `cv.md` |
 | Site name, PI info, navigation | `_config.yml` |
 
 To regenerate the logo:
