@@ -84,66 +84,49 @@ document.querySelectorAll('.showcase').forEach((root) => {
 });
 
 // Logo: the lab mark in three parts (C, molecule, W). Each part is a solid outline at rest.
-// When the cursor comes near a part, that part alone turns into its dots, which behave like
-// the idl.uw.edu mark, a tiny d3-force simulation: the cursor is a fixed node with charge
-// -100 (acting between 10 and 40 screen px) and every dot is tied to its home spot by a
-// zero-length link of strength 0.3. A part turns solid again once its dots are back home.
-// Constants and integration follow d3-force defaults so the feel matches.
+// When the cursor comes near a part, that part fades into its dots, which drift a few pixels
+// away from the cursor and settle back when it leaves. Every dot eases towards a target
+// offset (no springs, so nothing overshoots or jitters); the push fades smoothly to zero at
+// RADIUS. A part turns solid again once its dots are home.
 document.querySelectorAll('.logo-cw').forEach((svg) => {
   if (calm) return;
-  const CHARGE = -100, DMIN = 10, DMAX = 40, LINK = 0.3;   // px, as on idl.uw.edu
-  const ALPHA_MIN = 0.001, ALPHA_DECAY = 1 - ALPHA_MIN ** (1 / 300), KEEP = 0.6;
-  const NEAR = 9;                      // px: how close the cursor must come to wake a part
+  const RADIUS = 22, PUSH = 5, EASE = 0.12;   // screen px, px, share of the way per frame
   const parts = [...svg.querySelectorAll('.part')].map((el) => {
-    const cells = [...el.querySelectorAll('circle.d')].map((c) => {
-      const hx = +c.getAttribute('cx'), hy = +c.getAttribute('cy');
-      return { el: c, hx, hy, x: hx, y: hy, vx: 0, vy: 0 };
-    });
+    const cells = [...el.querySelectorAll('circle.d')].map((c) => (
+      { el: c, hx: +c.getAttribute('cx'), hy: +c.getAttribute('cy'), ox: 0, oy: 0 }));
     return { el, cells, live: false };
   });
-  let px = 1;                          // screen px per viewBox unit
-  let cx = 1e4, cy = 1e4, alpha = 0, running = false;
-
-  // how far the cursor is from the nearest dot of a part (its home spot), in viewBox units
-  const gap = (p) => Math.sqrt(p.cells.reduce((m, c) => Math.min(m, (c.hx - cx) ** 2 + (c.hy - cy) ** 2), Infinity));
+  let px = 1, cx = 1e4, cy = 1e4, running = false;   // px: screen px per viewBox unit
   const setLive = (p, on) => { if (p.live !== on) { p.live = on; p.el.classList.toggle('live', on); } };
 
   const tick = () => {
-    alpha += -alpha * ALPHA_DECAY;
-    const s = CHARGE / (px * px), dmin2 = (DMIN / px) ** 2, dmax2 = (DMAX / px) ** 2;
+    const r = RADIUS / px, push = PUSH / px;
     let moving = false;
     parts.forEach((p) => {
-      if (!p.live) return;
-      let away = 0;
+      let near = false, away = 0;
       p.cells.forEach((c) => {
-        // charge: only the cursor repels
-        let x = cx - c.x, y = cy - c.y, l = x * x + y * y;
-        if (l < dmax2) {
-          if (l < dmin2) l = Math.sqrt(dmin2 * l) || 1e-6;
-          const w = s * alpha / l;
-          c.vx += x * w; c.vy += y * w;
+        const dx = c.hx - cx, dy = c.hy - cy, d = Math.hypot(dx, dy);
+        let tx = 0, ty = 0;
+        if (d < r) {
+          near = true;
+          const k = push * (1 - (d / r) ** 2) ** 2 / (d + 0.6 / px);   // smooth bump, 0 at the edge
+          tx = dx * k; ty = dy * k;
         }
-        // link: spring back to the home spot (fixed node, bias 0.5)
-        x = c.hx - c.x - c.vx; y = c.hy - c.y - c.vy;
-        if (x || y) { c.vx += x * alpha * LINK * 0.5; c.vy += y * alpha * LINK * 0.5; }
-        c.x += (c.vx *= KEEP); c.y += (c.vy *= KEEP);
-        const dx = c.x - c.hx, dy = c.y - c.hy, d = Math.hypot(dx, dy) * px;
-        if (d > away) away = d;
-        if (d > 0.05) c.el.setAttribute('transform', `translate(${dx.toFixed(2)} ${dy.toFixed(2)})`); else c.el.removeAttribute('transform');
+        if (Math.hypot(tx - c.ox, ty - c.oy) * px > 0.03) moving = true;   // still settling
+        c.ox += (tx - c.ox) * EASE; c.oy += (ty - c.oy) * EASE;
+        const m = Math.hypot(c.ox, c.oy) * px;
+        if (m > away) away = m;
+        if (m > 0.03) c.el.setAttribute('transform', `translate(${c.ox.toFixed(2)} ${c.oy.toFixed(2)})`);
+        else { c.ox = c.oy = 0; c.el.removeAttribute('transform'); }
       });
-      // back home and the cursor has left: this part is solid again
-      if (away < 0.3 && gap(p) * px > NEAR) {
-        p.cells.forEach((c) => { c.x = c.hx; c.y = c.hy; c.vx = c.vy = 0; c.el.removeAttribute('transform'); });
-        setLive(p, false);
-      } else moving = true;
+      setLive(p, near || away > 0.25);
     });
-    if (moving && alpha >= ALPHA_MIN) requestAnimationFrame(tick); else running = false;
+    if (moving) requestAnimationFrame(tick); else running = false;
   };
 
   const point = (x, y) => {
-    cx = x; cy = y; alpha = 1;
-    parts.forEach((p) => { if (gap(p) * px <= NEAR) setLive(p, true); });
-    if (!running && parts.some((p) => p.live)) { running = true; requestAnimationFrame(tick); }
+    cx = x; cy = y;
+    if (!running) { running = true; requestAnimationFrame(tick); }
   };
   const local = (e) => {
     const m = svg.getScreenCTM();
