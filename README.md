@@ -46,7 +46,7 @@ Almost everything lives in `_data/` — edit the YAML and push.
 To regenerate the logo:
 
 ```bash
-python3 scripts/make_art.py     # needs numpy, Pillow, opencv-python
+python3 scripts/make_art.py     # needs numpy, Pillow, opencv-python, fonttools; brew install potrace
 ```
 
 ## Preview locally

@@ -11,11 +11,15 @@ header), _includes/logo-cw.svg (mark only, for the footer) and images/logo-cw.sv
 The word is not split into dots.
 
 Run from the repo root:  python3 scripts/make_art.py
-Needs: numpy, Pillow, opencv-python.
+Needs: numpy, Pillow, opencv-python, fonttools, and potrace (brew install potrace).
 """
-import os
+import os, re, subprocess, tempfile
 import numpy as np, cv2
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image
+from fontTools.ttLib import TTFont
+from fontTools.pens.svgPathPen import SVGPathPen
+from fontTools.pens.boundsPen import BoundsPen
+from fontTools.pens.transformPen import TransformPen
 
 root = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 im = np.array(Image.open(os.path.join(root, "images", "cwan-mark.png")).convert("RGBA")).astype(int)
@@ -32,24 +36,39 @@ K = 0.25                      # viewBox units per source pixel
 ROWS = 24                     # dot rows across the height of the mark
 f = lambda v: f"{v * K:.1f}".rstrip("0").rstrip(".")
 
-def outline(mask, scale=1, dx=0, dy=0):
-    cs, _ = cv2.findContours(mask.astype(np.uint8), cv2.RETR_CCOMP, cv2.CHAIN_APPROX_NONE)
-    d = []
-    for c in cs:
-        pts = cv2.approxPolyDP(c, 0.7 * scale, True).reshape(-1, 2)
-        if len(pts) < 3: continue
-        d.append("M" + "L".join(f"{f((x + .5) / scale + dx)} {f((y + .5) / scale + dy)}" for x, y in pts) + "Z")
-    return "".join(d)
+UP = 8                        # trace the mark at 8x, from its soft (anti-aliased) edge
+
+def trace(alpha):
+    """Smooth outline of one part: potrace on the upsampled soft alpha. Returns (transform, d)."""
+    soft = cv2.GaussianBlur(alpha.astype(np.float32), (0, 0), .8)     # irons out pixel steps
+    big = cv2.resize(soft, None, fx=UP, fy=UP, interpolation=cv2.INTER_CUBIC) > .5
+    with tempfile.TemporaryDirectory() as tmp:
+        pbm = os.path.join(tmp, "part.pbm")
+        Image.fromarray(np.where(big, 0, 255).astype(np.uint8)).convert("1").save(pbm)
+        svg = subprocess.run(["potrace", "-b", "svg", "-r", "72", "-u", "10", "--flat", "-a", "1", "-O", "1",
+                              "-o", "-", pbm], capture_output=True, text=True, check=True).stdout
+    g = re.search(r'<g transform="([^"]+)"', svg).group(1)
+    d = " ".join(re.search(r'<path d="([^"]+)"', svg, re.S).group(1).split())
+    return f"scale({K / UP:g}) {g}", d
 
 def word(width, top):
-    """ "CWan Lab" in Arial Bold, as wide as the mark, drawn 4x larger and traced. """
-    font = ImageFont.truetype("/System/Library/Fonts/Supplemental/Arial Bold.ttf", 800)
-    im = Image.new("L", (5200, 1100)); ImageDraw.Draw(im).text((40, 40), "CWan Lab", font=font, fill=255)
-    a = np.array(im) > 127
-    ys, xs = np.where(a.any(1))[0], np.where(a.any(0))[0]
-    a = a[ys[0]:ys[-1] + 1, xs[0]:xs[-1] + 1]
-    s = a.shape[1] / width                                    # source px per mark px
-    return outline(np.pad(a, 2), s, -2 / s, top - 2 / s), a.shape[0] / s
+    """ "CWan Lab" from the Arial Bold glyph outlines, as wide as the mark. Returns (d, height)."""
+    font = TTFont("/System/Library/Fonts/Supplemental/Arial Bold.ttf")
+    gs, cmap, hmtx = font.getGlyphSet(), font.getBestCmap(), font["hmtx"]
+    kern = font["kern"].kernTables[0].kernTable if "kern" in font else {}
+    names = [cmap[ord(ch)] for ch in "CWan Lab"]
+    placed, x = [], 0
+    for i, n in enumerate(names):
+        placed.append((n, x)); x += hmtx[n][0]
+        if i + 1 < len(names): x += kern.get((n, names[i + 1]), 0)
+    bp = BoundsPen(gs)
+    for n, x0 in placed: gs[n].draw(TransformPen(bp, (1, 0, 0, 1, x0, 0)))
+    x0b, y0b, x1b, y1b = bp.bounds
+    s = width * K / (x1b - x0b)                               # viewBox units per font unit
+    pen = SVGPathPen(gs, ntos=lambda v: f"{v:.2f}".rstrip("0").rstrip("."))
+    for n, x0 in placed:
+        gs[n].draw(TransformPen(pen, (s, 0, 0, -s, (x0 - x0b) * s, y1b * s + top * K)))
+    return pen.getCommands(), (y1b - y0b) * s / K
 
 # v2: the dots are cells of a tissue section. They are scattered (blue noise) rather than on a
 # grid, vary in size, carry a nucleus, come in three shades of their part's colour (cell
@@ -95,14 +114,15 @@ GAP, WIDE = 0.065, 1.012       # word: gap under the mark and width, relative to
 inline, flat, count = [], [], 0
 for key, i, colour in parts:
     mask = lab == i
-    path = outline(mask)
+    near = cv2.dilate(mask.astype(np.uint8), np.ones((7, 7), np.uint8)) > 0
+    tf, path = trace(np.where(near, im[..., 3] / 255, 0))
     ds, es = cells(mask, ord(key)); count += len(ds)
     cs = "".join(f'<g class="d k{k}" data-h="{f(x)} {f(y)}" transform="translate({f(x)} {f(y)})">'
                  f'<circle class="cm" r="{r * K:.2f}"/><circle class="cn" r="{r * K * .44:.2f}"/></g>' for x, y, r, k in ds)
     e = ",".join(f"{i} {j}" for i, j in es)
-    inline.append(f'<g class="part p-{key}"><path class="solid" fill-rule="evenodd" d="{path}"/>'
+    inline.append(f'<g class="part p-{key}"><path class="solid" transform="{tf}" d="{path}"/>'
                   f'<g class="dots"><path class="edges" data-e="{e}"/>{cs}</g></g>')
-    flat.append(f'<path fill="{colour}" fill-rule="evenodd" d="{path}"/>')
+    flat.append(f'<path fill="{colour}" transform="{tf}" d="{path}"/>')
 
 wpath, wh = word(W * WIDE, H * (1 + GAP))
 ox = -W * (WIDE - 1) / 2
@@ -114,7 +134,7 @@ open(os.path.join(inc, "logo-cw.svg"), "w").write(
     f'<svg class="logo-cw" viewBox="{vb}" overflow="visible" aria-hidden="true">{mark}</svg>\n')
 open(os.path.join(inc, "logo-full.svg"), "w").write(
     f'<svg class="logo-cw logo-full" viewBox="{vb_full}" overflow="visible" aria-hidden="true">{mark}'
-    f'<path class="word" fill-rule="evenodd" transform="translate({f(ox)} 0)" d="{wpath}"/></svg>\n')
+    f'<path class="word" transform="translate({f(ox)} 0)" d="{wpath}"/></svg>\n')
 open(os.path.join(root, "images", "logo-cw.svg"), "w").write(
     f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{vb}" role="img" aria-label="CWan Lab">' + "".join(flat) + "</svg>\n")
 print("cells:", count, "viewBox:", vb, "full:", vb_full)
