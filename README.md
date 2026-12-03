@@ -14,9 +14,11 @@ dots; one-line news with the paper title as the link).
 
 The header logo is the lab's own mark (`images/cwan-mark.png`, cropped from the logo slide)
 with "CWan Lab" in Arial Bold under it. `scripts/make_art.py` splits the mark into its three
-parts (C, molecule, W) and writes each part twice: as a solid outline and as a grid of dots.
-A part is solid at rest and blends into its dots while the cursor is near it; the dots move
-like the [UW IDL](https://idl.uw.edu/) mark (spring physics). The footer and favicon use the mark alone.
+parts (C, molecule, W) and writes each part twice: as a solid outline and as cells of a
+tissue section: scattered cells with a nucleus, in three shades of the part's colour that
+cluster like cell types, joined to their neighbours by a spatial graph. A part is solid at rest
+and blends into its cells while the cursor is near it; the cells move like the
+[UW IDL](https://idl.uw.edu/) mark (spring physics) and the graph edges follow them. The footer and favicon use the mark alone.
 
 On the home page, research directions and papers are one component: the three directions are
 tabs, the papers that have a figure are slides, and each follows the other.

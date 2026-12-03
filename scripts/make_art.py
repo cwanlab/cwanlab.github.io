@@ -52,7 +52,8 @@ def word(width, top):
     return outline(np.pad(a, 2), s, -2 / s, top - 2 / s), a.shape[0] / s
 
 # v2: the dots are cells of a tissue section. They are scattered (blue noise) rather than on a
-# grid, vary in size, carry a nucleus, belong to cell types that cluster into neighbourhoods,
+# grid, vary in size, carry a nucleus, come in three shades of their part's colour (cell
+# types) that cluster into neighbourhoods,
 # and are joined to their nearest neighbours by a spatial graph.
 rng = np.random.default_rng(7)
 PITCH = H / 15                # mean spacing between cell centres, source px
@@ -82,7 +83,6 @@ def cells(mask, seed):
     for (x, y), v in zip(pts, vs):
         r = PITCH * rng.uniform(.40, .50)
         k = 0 if v < q1 else 1 if v < q2 else 2
-        if rng.random() < .07: k = 3                          # scattered rare type
         out.append((x, y, r, k))
     edges = []
     for i, (x, y, *_ ) in enumerate(out):
