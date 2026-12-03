@@ -34,6 +34,7 @@ groups:
   - title: Students
     people:
       - name: Ninghui Hao
+        url: https://www.linkedin.com/in/ninghui-hao-ba3170205/
         photo: /images/people/ninghui-hao.jpg
         role: PhD Student
         since: 2026
@@ -56,6 +57,7 @@ alumni:
     was: Master of Science in Statistics student, University of Chicago
     next: PhD student (Biostatistics), Yale University
   - name: Ninghui Hao
+    url: https://www.linkedin.com/in/ninghui-hao-ba3170205/
     year: 2024
     was: Master of Biomedical Informatics student, Harvard Medical School
     next: PhD student (Computer Science), University of Texas at Dallas
