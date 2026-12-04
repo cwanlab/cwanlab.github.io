@@ -8,8 +8,8 @@
 
 title: "CWan Lab"
 title_zh: "常万实验室"
-tagline: "Artificial Intelligence, Machine Learning, and Spatial Biology in Precision Medicine"
-tagline_short: "AI + Spatial Biology + Precision Medicine"
+tagline: "Artificial Intelligence, Machine Learning, and Spatial Biology in Precision Health"
+tagline_short: "AI + Spatial Biology + Precision Health"
 description: "CWan Lab develops AI/ML methods for spatial biology and precision oncology at the University of Chicago."
 lang: en
 logo: /images/logo-cw.svg   # the lab mark as plain shapes; source image is images/cwan-mark.png
