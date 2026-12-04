@@ -317,7 +317,7 @@ main.wrap { min-height: calc(100vh - 210px); padding-bottom: 24px; }
 
 /* Course page (/teaching/dlph/) */
 .a-teal { --accent: var(--teal); }
-.a-violet { --accent: var(--violet); }
+.a-navy { --accent: var(--navy); }
 .a-blue { --accent: var(--blue); }
 .course-head { padding: 40px 0 26px; }
 .course-term { font-size: 14.5px; font-weight: 600; color: var(--teal); margin: 0 0 8px; }
@@ -326,9 +326,10 @@ main.wrap { min-height: calc(100vh - 210px); padding-bottom: 24px; }
 .course-stats { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; }
 .course-stats li { font-size: 14px; color: var(--soft); background: var(--panel); border-radius: 999px; padding: 3px 12px; }
 .course-stats strong { color: var(--text); }
-.course-parts { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0 0 40px; padding: 0; }
-.course-part a { display: flex; flex-direction: column; gap: 6px; height: 100%; padding: 16px 18px 18px; border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: 10px; color: var(--text); transition: border-color .2s, box-shadow .2s; }
-.course-part a:hover { text-decoration: none; box-shadow: 0 10px 24px -18px rgba(16, 24, 40, .35); }
+.course-parts { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin: 0 0 40px; padding: 18px 0 0; border-top: 1px solid var(--line); }
+.course-part a { display: flex; flex-direction: column; gap: 4px; color: var(--text); }
+.course-part a:hover { text-decoration: none; }
+.course-part a:hover .course-part-title { color: var(--link); }
 .course-part-no { font-size: 13px; font-weight: 600; color: var(--accent); }
 .course-part-title { font-size: 17px; font-weight: 600; line-height: 1.35; }
 .course-part-topics { font-size: 14px; color: var(--muted); line-height: 1.5; }
@@ -355,7 +356,7 @@ main.wrap { min-height: calc(100vh - 210px); padding-bottom: 24px; }
 .sched-ps { grid-column: 2; display: inline-flex; align-items: center; gap: 8px; justify-self: start; margin: 12px 0 0; font-size: 14px; font-weight: 500; color: var(--text); background: var(--panel); border-radius: 8px; padding: 6px 12px; }
 .sched-ps span { font-size: 11.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
 @media (max-width: 860px) {
-  .course-parts { grid-template-columns: 1fr; gap: 10px; }
+  .course-parts { grid-template-columns: 1fr; gap: 16px; }
 }
 @media (max-width: 640px) {
   .course-head { padding: 28px 0 20px; }

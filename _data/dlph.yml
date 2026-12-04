@@ -85,7 +85,7 @@ parts:
             tool: Claude Code
 
   - title: Deep Learning in Healthcare
-    accent: violet
+    accent: navy
     weeks: "4–6"
     topics: [BERT for EHRs, Multiple instance learning, Pathology foundation models, Spatial omics]
     schedule:
