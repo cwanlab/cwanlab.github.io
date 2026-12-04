@@ -1,8 +1,8 @@
 # group: aim | graph | clinical  (see _data/research.yml)
 # "G. Wan" / "Guihong Wan" is highlighted automatically. Use * for equal contribution.
 # Titles are written in sentence case, lower case after a colon.
-# Papers from 2026 on (since Dr. Wan joined UChicago) are shown with a figure on the
-# Publications page; give them `figure`, `figure_credit` and `tags`.
+# `selected: true` puts a paper under Selected papers (with its figure) and in the strip on
+# Home; give those `figure`, `figure_credit` and `tags`. Every paper is in Full publications.
 
 - theme: graph
   group: clinical
@@ -71,9 +71,13 @@
 - theme: clinical
   group: aim
   year: 2024
-  authors: "G. Wan, W. Chen, S. Khattab, K. Roster, N. Nguyen, B. Yan, A. Rajeh, J. Seo, H. Rashdan, L. Zubiri, M. J. Hadfield, S. Demehri, K-H Yu, W. Lotter, A. Gusev, N. R. LeBoeuf, K. L. Reynolds, S. G. Kwatra, Y. R. Semenov"
+  authors: "Guihong Wan, Wenxin Chen, Sara Khattab, Katie Roster, Nga Nguyen, Boshen Yan, Ahmad Rajeh, Jayhyun Seo, Hannah Rashdan, Leyre Zubiri, Matthew J. Hadfield, Shadmehr Demehri, Kun-Hsing Yu, William Lotter, Alexander Gusev, Nicole R. LeBoeuf, Kerry L. Reynolds, Shawn G. Kwatra, Yevgeniy R. Semenov"
   title: "Multi-organ immune-related adverse events from immune checkpoint inhibitors and their downstream implications: a retrospective multicohort study"
   venue: "The Lancet Oncology"
+  selected: true
+  tags: [immunotherapy, immune-related adverse events, matrix factorization]
+  figure: /images/papers/irae-multiorgan.jpg
+  figure_credit: 'Fig. 2A–B from Wan et al., The Lancet Oncology 2024;25(8):1053–1069 (author manuscript, PMC11316445).'
   links:
     Paper: "https://www.thelancet.com/journals/lanonc/article/PIIS1470-2045(24)00278-X/abstract"
     Press: "https://www.massgeneral.org/news/research-spotlight/patterns-prognostications-immune-related-adverse-events"
@@ -133,9 +137,13 @@
 - theme: clinical
   group: aim
   year: 2022
-  authors: "G. Wan, N. Nguyen, F. Liu, et al."
+  authors: "Guihong Wan, Nga Nguyen, Feng Liu, Mia S. DeSimone, Bonnie W. Leung, Ahmad Rajeh, Michael R. Collier, Min Seok Choi, Munachimso Amadife, Kimberly Tang, Shijia Zhang, Jordan S. Phillipps, Ruple Jairath, Nora A. Alexander, Yining Hua, Meng Jiao, Wenxin Chen, Diane Ho, Stacey Duey, István Balázs Németh, Gyorgy Marko-Varga, Jeovanis Gil Valdés, David Liu, Genevieve M. Boland, Alexander Gusev, Peter K. Sorger, Kun-Hsing Yu, Yevgeniy R. Semenov"
   title: "Prediction of early-stage melanoma recurrence using clinical and histopathologic features"
   venue: "npj Precision Oncology"
+  selected: true
+  tags: [melanoma, recurrence prediction, machine learning]
+  figure: /images/papers/melanoma-recurrence.jpg
+  figure_credit: 'Fig. 1 from Wan et al., npj Precision Oncology 2022;6:79, doi:10.1038/s41698-022-00321-4, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.'
   links:
     Paper: "https://www.nature.com/articles/s41698-022-00321-4"
 - theme: graph

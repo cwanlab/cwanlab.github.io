@@ -25,20 +25,49 @@ document.querySelector('.theme-toggle')?.addEventListener('click', () => {
   try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) {}
 });
 
-// Home: the strip of recent papers drifts left at a steady SPEED (px per second). The CSS
-// animation moves the track by half its width (one copy of the cards); here its duration is
-// set from that width so the speed is the same on every screen. Hover and focus pause it
-// (CSS); reduced motion turns it off (CSS) and leaves a strip that scrolls by hand.
+// Home: the strip of selected papers drifts left at SPEED px per second and loops (the cards
+// are written twice, so the offset x is drawn modulo one copy's width). The arrows move it
+// one card at a time. Pointing at or focusing the strip holds the drift; with reduced motion
+// it does not drift and the arrows jump without easing.
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-document.querySelectorAll('.strip-track').forEach((track) => {
-  const SPEED = 34;
-  const set = () => track.style.setProperty('--loop', `${track.scrollWidth / 2 / SPEED}s`);
-  set(); addEventListener('resize', set);
-  addEventListener('load', set);
+document.querySelectorAll('.strip-wrap').forEach((wrap) => {
+  const track = wrap.querySelector('.strip-track');
+  const SPEED = 34, EASE_MS = 450;
+  let x = 0, last = 0, hold = false, anim = null;
+  const loop = () => track.scrollWidth / 2;
+  const step = () => {
+    const card = track.querySelector('.card');
+    return card ? card.offsetWidth + (parseFloat(getComputedStyle(card.parentElement).columnGap) || 0) : 0;
+  };
+  const frame = (now) => {
+    const dt = last ? Math.min(now - last, 100) / 1000 : 0;
+    last = now;
+    if (anim) {
+      const k = Math.min(1, (now - anim.t0) / EASE_MS);
+      x = anim.from + (anim.to - anim.from) * (1 - (1 - k) ** 3);
+      if (k === 1) anim = null;
+    } else if (!calm && !hold) x += SPEED * dt;
+    const w = loop();
+    if (w) track.style.transform = `translateX(${-(((x % w) + w) % w)}px)`;
+    requestAnimationFrame(frame);
+  };
+  requestAnimationFrame(frame);
+  const go = (dir) => {
+    const s = step(); if (!s) return;
+    const base = anim ? anim.to : x;   // a click during a move goes on from where that move ends
+    const to = dir > 0 ? (Math.floor(base / s + 1e-3) + 1) * s : (Math.ceil(base / s - 1e-3) - 1) * s;
+    if (calm) x = to; else anim = { from: x, to, t0: performance.now() };
+  };
+  wrap.querySelector('.strip-btn.prev').addEventListener('click', () => go(-1));
+  wrap.querySelector('.strip-btn.next').addEventListener('click', () => go(1));
+  wrap.addEventListener('pointerenter', () => { hold = true; });
+  wrap.addEventListener('pointerleave', () => { hold = false; });
+  wrap.addEventListener('focusin', () => { hold = true; });
+  wrap.addEventListener('focusout', () => { hold = false; });
 });
 
 // Logo: the lab mark in three parts (C, molecule, W). Each part is a solid outline at rest.
-// Its dots behave like the idl.uw.edu mark, a tiny d3-force simulation: the cursor is a fixed
+// Its dots behave as a tiny d3-force simulation: the cursor is a fixed
 // node with charge -100 (acting between 10 and 40 screen px) and every dot is tied to its home
 // spot by a zero-length link of strength 0.3. Constants and integration follow d3-force
 // defaults. A part wakes when the cursor comes within NEAR of one of its dots, and it shows
@@ -46,7 +75,7 @@ document.querySelectorAll('.strip-track').forEach((track) => {
 // jump. It rests again once its dots are home and the cursor has moved off.
 document.querySelectorAll('.logo-cw').forEach((svg) => {
   if (calm) return;
-  const CHARGE = -100, DMIN = 10, DMAX = 40, LINK = 0.3;   // px, as on idl.uw.edu
+  const CHARGE = -100, DMIN = 10, DMAX = 40, LINK = 0.3;   // px
   const ALPHA_MIN = 0.001, ALPHA_DECAY = 1 - ALPHA_MIN ** (1 / 300), KEEP = 0.6;
   const NEAR = 9;                      // px: how close the cursor must come to wake a part
   const FULL = 2;                      // px moved at which a part shows only its dots

@@ -59,7 +59,7 @@ main.wrap { min-height: calc(100vh - 210px); padding-bottom: 24px; }
 .bar { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 84px; }
 .brand { display: flex; align-items: center; gap: 14px; color: var(--text); }
 .brand:hover { text-decoration: none; }
-/* invisible padding: the logo reacts as the cursor approaches, as on idl.uw.edu */
+/* invisible padding: the logo reacts as the cursor approaches */
 .mark-logo { display: block; width: 62px; padding: 16px; margin: -16px; box-sizing: content-box; touch-action: none; }
 .mark-logo.head { width: 74px; }
 .mark-logo.small { width: 44px; }
@@ -135,7 +135,7 @@ main.wrap { min-height: calc(100vh - 210px); padding-bottom: 24px; }
 .axis-list li::before { content: ""; position: absolute; left: 1px; top: .68em; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
 .axis-list li:last-child { padding-bottom: 0; }
 
-/* Home: recent papers as a strip of cards that drifts slowly left, after CMU L3 Lab.
+/* Home: selected papers as a strip of cards that drifts slowly left.
    The card's kicker takes the colour of its research direction. */
 .t-graph { --accent: var(--teal); }
 .t-spatial { --accent: var(--violet); }
@@ -145,12 +145,11 @@ main.wrap { min-height: calc(100vh - 210px); padding-bottom: 24px; }
 .showcase-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 8px; }
 .showcase-head h2 { font-size: 17px; font-weight: 700; margin: 0; }
 .showcase-links { margin: 0; display: flex; gap: 22px; font-size: 14px; font-weight: 500; }
-/* Home: strip of paper cards that drifts left; the second copy makes the loop seamless */
+/* Home: strip of paper cards; the second copy makes the loop seamless (moved by site.js) */
+.strip-wrap { position: relative; }
 .strip { margin-top: 4px; overflow: hidden; container-type: inline-size; -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); }
-.strip-track { display: flex; width: max-content; animation: drift var(--loop, 60s) linear infinite; }
-.strip:hover .strip-track, .strip:focus-within .strip-track { animation-play-state: paused; }
+.strip-track { display: flex; width: max-content; will-change: transform; }
 .strip-set { display: flex; gap: 24px; padding: 6px 24px 10px 0; }
-@keyframes drift { to { transform: translateX(-50%); } }
 /* two cards fill the width of the page */
 .card { flex: none; width: calc((100cqw - 24px) / 2); display: flex; flex-direction: column; color: var(--text); }
 .card:hover { text-decoration: none; }
@@ -161,11 +160,13 @@ main.wrap { min-height: calc(100vh - 210px); padding-bottom: 24px; }
 .card-title { margin-top: 4px; font-size: 17px; font-weight: 600; line-height: 1.4; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
 .card:hover .card-title { color: var(--link); }
 .card:focus-visible { outline: 2px solid var(--link); outline-offset: 4px; border-radius: 10px; }
-@media (prefers-reduced-motion: reduce) {
-  .strip { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
-  .strip-track { animation: none; }
-  .strip-set[aria-hidden] { display: none; }
-}
+/* arrows sit on the edges of the figures */
+.strip-btn { position: absolute; top: calc(4px + 6px + 165px / 2); transform: translateY(-50%); z-index: 1; display: grid; place-items: center; width: 38px; height: 38px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: var(--bg); color: var(--text); cursor: pointer; box-shadow: 0 4px 14px -6px rgba(16, 24, 40, .25); transition: border-color .2s, color .2s; }
+.strip-btn:hover { border-color: var(--muted); color: var(--link); }
+.strip-btn:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+.strip-btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.strip-btn.prev { left: -19px; }
+.strip-btn.next { right: -19px; }
 
 .paper { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 28px; align-items: start; padding: 22px 0; border-top: 1px solid var(--line); }
 .paper:first-of-type { border-top: 0; padding-top: 0; }
@@ -311,6 +312,9 @@ main.wrap { min-height: calc(100vh - 210px); padding-bottom: 24px; }
   .showcase-head { flex-wrap: wrap; }
   .card { width: 82cqw; }
   .card-fig { height: 170px; }
+  .strip-btn { top: calc(4px + 6px + 170px / 2); width: 34px; height: 34px; }
+  .strip-btn.prev { left: -8px; }
+  .strip-btn.next { right: -8px; }
   .card-title { font-size: 16px; }
   .showcase-links { gap: 16px; }
   .pi-card { grid-template-columns: 1fr; gap: 16px; }

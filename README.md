@@ -47,7 +47,8 @@ Put new papers at the top of `_data/publications.yml`:
   title: "Paper title in sentence case"
   authors: "First Author, Second Author, Guihong C. Wan"
   venue: "Journal or conference"
-  figure: /images/papers/short-name.jpg     # optional; papers with a figure also appear on Home
+  selected: true      # optional: list it under Selected papers and on Home (needs a figure)
+  figure: /images/papers/short-name.jpg
   figure_credit: 'Fig. 1 from Author et al., Venue 2027, CC BY 4.0.'
   tags: [keyword, keyword]
   links:

@@ -2,23 +2,21 @@
 title: Publications
 permalink: /publications/
 ---
-<p class="page-lede">The full list is on <a href="{{ site.pi.scholar }}">Google Scholar</a>.</p>
-{% assign recent = site.data.publications | where_exp: "p", "p.year >= 2026" | group_by: "year" | sort: "name" | reverse %}
-{% for yr in recent %}
+<p class="page-lede">See also <a href="{{ site.pi.scholar }}">Google Scholar</a>.</p>
 <section class="pub-year">
-  <h2 class="year-head">{{ yr.name }}</h2>
-  {% for p in yr.items %}{% include pub-row.html p=p %}{% endfor %}
+  <h2 class="year-head">Selected papers</h2>
+  {% assign selected = site.data.publications | where: "selected", true | group_by: "year" | sort: "name" | reverse %}
+  {% for yr in selected %}{% for p in yr.items %}{% include pub-row.html p=p %}{% endfor %}{% endfor %}
 </section>
-{% endfor %}
 
-{% assign earlier = site.data.publications | where_exp: "p", "p.year < 2026" | group_by: "year" | sort: "name" | reverse %}
+{% assign all = site.data.publications | group_by: "year" | sort: "name" | reverse %}
 <details class="earlier">
-  <summary>Earlier publications (2020–2025)</summary>
-  {% for yr in earlier %}
+  <summary>Full publications ({{ all.last.name }}–{{ all.first.name }})</summary>
+  {% for yr in all %}
   <h3 class="year-head">{{ yr.name }}</h3>
   <ul>
     {% for p in yr.items %}{% assign link = p.links.Paper | default: p.links.first[1] %}
-    <li>{% if link %}<a href="{{ link }}">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}. {{ p.authors | replace: "G. Wan", "<strong>G. Wan</strong>" }}{% assign au_end = p.authors | strip | slice: -1 %}{% unless au_end == "." %}.{% endunless %} <em>{{ p.venue }}</em>, {{ p.year }}.{% for l in p.links %}{% unless forloop.first %} <a href="{{ l[1] }}">[{{ l[0] | downcase }}]</a>{% endunless %}{% endfor %}</li>
+    <li>{% if link %}<a href="{{ link }}">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}. {{ p.authors | replace: "Guihong C. Wan", "<strong>Guihong C. Wan</strong>" | replace: "Guihong Wan", "<strong>Guihong Wan</strong>" | replace: "G. Wan", "<strong>G. Wan</strong>" }}{% assign au_end = p.authors | strip | slice: -1 %}{% unless au_end == "." %}.{% endunless %} <em>{{ p.venue }}</em>, {{ p.year }}.{% for l in p.links %}{% unless forloop.first %} <a href="{{ l[1] }}">[{{ l[0] | downcase }}]</a>{% endunless %}{% endfor %}</li>
     {% endfor %}
   </ul>
   {% endfor %}

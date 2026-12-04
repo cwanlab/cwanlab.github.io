@@ -1,27 +1,30 @@
 {% comment %}
-  Home: recent papers that have a figure, as a strip of cards that drifts slowly to the left
-  (like the project strip on CMU L3 Lab's site), two cards to the width of the page. The cards are written twice so the strip
-  loops without a seam; the second copy is hidden from screen readers. It stops while
-  pointed at or focused, and does not move at all for visitors who prefer reduced motion
-  (they can scroll it sideways instead). Speed is set in assets/js/site.js.
+  Home: selected papers (`selected: true`) as a strip of cards, two to the width of the page.
+  It drifts slowly left and loops; the arrows move it one card at a time. The cards are
+  written twice so the loop has no seam; the second copy is hidden from screen readers.
+  Motion is in assets/js/site.js.
 {% endcomment %}
-{% capture cards %}{% for t in site.data.research.themes %}{% assign papers = site.data.publications | where: "theme", t.id %}{% for p in papers %}{% if p.figure %}{% assign link = p.links.Paper | default: p.links.first[1] %}
+{% capture cards %}{% for t in site.data.research.themes %}{% assign papers = site.data.publications | where: "theme", t.id %}{% for p in papers %}{% if p.selected and p.figure %}{% assign link = p.links.Paper | default: p.links.first[1] %}
     <a class="card t-{{ t.id }}" href="{{ link }}">
       <span class="card-fig"><img src="{{ p.figure | relative_url }}" alt=""{% if p.figure_credit %} title="{{ p.figure_credit | strip_html | escape }}"{% endif %}></span>
       <span class="card-kicker">{{ p.venue }}, {{ p.year }}</span>
       <span class="card-title">{{ p.title }}</span>
     </a>{% endif %}{% endfor %}{% endfor %}{% endcapture %}
-<section class="showcase" aria-label="Recent papers">
+<section class="showcase" aria-label="Selected papers">
   <div class="showcase-head">
     <h2>Research</h2>
     <p class="showcase-links"><a href="{{ '/research/' | relative_url }}">Directions →</a><a href="{{ '/publications/' | relative_url }}">All publications →</a></p>
   </div>
-  <div class="strip">
-    <div class="strip-track">
-      <div class="strip-set">{{ cards }}
-      </div>
-      <div class="strip-set" aria-hidden="true">{{ cards | replace: '<a class="card', '<a tabindex="-1" class="card' }}
+  <div class="strip-wrap">
+    <div class="strip">
+      <div class="strip-track">
+        <div class="strip-set">{{ cards }}
+        </div>
+        <div class="strip-set" aria-hidden="true">{{ cards | replace: '<a class="card', '<a tabindex="-1" class="card' }}
+        </div>
       </div>
     </div>
+    <button class="strip-btn prev" type="button" aria-label="Previous paper"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button>
+    <button class="strip-btn next" type="button" aria-label="Next paper"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button>
   </div>
 </section>
