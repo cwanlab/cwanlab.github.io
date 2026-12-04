@@ -38,14 +38,14 @@ groups:
         photo: /images/people/ninghui-hao.jpg
         role: External PhD Student
         since: 2026
-      - name: Zilu Chen
-        photo: /images/people/zilu-chen.jpg
-        url: https://www.linkedin.com/in/zilu-chen-3336052a8/
-        role: External Master's Student
-        since: 2026
       - name: Ash Arian
         photo: /images/people/ash-arian.jpg
         url: https://www.linkedin.com/in/ash-arian/
+        role: MD Student
+        since: 2026
+      - name: Zilu Chen
+        photo: /images/people/zilu-chen.jpg
+        url: https://www.linkedin.com/in/zilu-chen-3336052a8/
         role: MD Student
         since: 2026
       - name: Adam Kamel
