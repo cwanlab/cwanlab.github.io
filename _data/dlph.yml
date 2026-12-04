@@ -158,7 +158,7 @@ parts:
             label: Lecture 14
             title: AI agents (II)
           - type: lab
-            label: Lab 7
+            label: Lab 6
             title: Build a personal health agent step by step
       - week: 8
         sessions:
@@ -169,7 +169,7 @@ parts:
             label: Lecture 16
             title: Reinforcement learning
           - type: lab
-            label: Lab 8
+            label: Lab 7
             title: Build a RAG-based health QA system
       - week: 9
         sessions:
