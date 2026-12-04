@@ -275,6 +275,11 @@ main.wrap { min-height: calc(100vh - 210px); padding-bottom: 24px; }
 .foot-brand strong { color: var(--text); }
 .foot-links { display: flex; flex-wrap: wrap; gap: 6px 18px; }
 .foot-links a { color: var(--soft); }
+.foot-name { display: flex; flex-direction: column; }
+.foot-name strong { font-size: 15px; line-height: 1.3; }
+.foot-name span { font-size: 13px; letter-spacing: .08em; }
+.foot-right { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+.foot-copy { font-size: 12px; }
 .foot-uc { display: block; line-height: 0; }
 .foot-uc img { height: 29px; width: auto; }
 [data-theme="dark"] .foot-uc img { filter: brightness(0) invert(1); opacity: .85; }
@@ -315,6 +320,7 @@ main.wrap { min-height: calc(100vh - 210px); padding-bottom: 24px; }
   .alum-name { grid-row: auto; }
   .talk { grid-template-columns: 84px minmax(0, 1fr); }
   .foot { flex-direction: column; align-items: flex-start; }
+  .foot-right { align-items: flex-start; }
 }
 
 /* Course on the Teaching page */

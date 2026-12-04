@@ -1,6 +1,9 @@
 <footer class="site-foot">
   <div class="wrap foot">
-    <div class="foot-brand"><span class="mark-logo small">{% include logo-cw.svg %}</span><span><strong>{{ site.title }}</strong> · {{ site.title_zh }}<br>© {{ site.time | date: "%Y" }}</span></div>
-    <a class="foot-uc" href="https://www.uchicago.edu/"><img src="{{ '/images/uchicago.png' | relative_url }}" alt="The University of Chicago" width="139" height="29"></a>
+    <div class="foot-brand"><span class="mark-logo small">{% include logo-cw.svg %}</span><span class="foot-name"><strong>{{ site.title }}</strong><span lang="zh">{{ site.title_zh }}</span></span></div>
+    <div class="foot-right">
+      <a class="foot-uc" href="https://www.uchicago.edu/"><img src="{{ '/images/uchicago.png' | relative_url }}" alt="The University of Chicago" width="139" height="29"></a>
+      <span class="foot-copy">© {{ site.time | date: "%Y" }}</span>
+    </div>
   </div>
 </footer>
