@@ -4,7 +4,7 @@ Source of **[cwanlab.github.io](https://cwanlab.github.io)**, the website of CWa
 
 To update the site, edit a file and push to `master`.
 
-The previous site (2024–2026) is archived at [cwanlab.github.io/archive](https://cwanlab.github.io/archive/) ([source](https://github.com/cwanlab/archive)).
+The previous site (2024–2026) is archived at [cwanlab.github.io/cwanlab-archive](https://cwanlab.github.io/cwanlab-archive/) ([source](https://github.com/cwanlab/cwanlab-archive)).
 
 ---
 
