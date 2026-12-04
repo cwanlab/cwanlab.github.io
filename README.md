@@ -2,7 +2,7 @@
 
 Source of **[cwanlab.github.io](https://cwanlab.github.io)**, the website of CWan Lab (常万实验室) at the University of Chicago.
 
-The site is plain [Jekyll](https://jekyllrb.com/), built by GitHub Pages. There is no build step: edit a file, push to `master`, and the site updates in a minute or two.
+To update the site, edit a file and push to `master`; the site updates in a minute or two.
 
 The previous site (2024–2026) is archived at [cwanlab.github.io/archive](https://cwanlab.github.io/archive/) ([source](https://github.com/cwanlab/archive)).
 
@@ -78,32 +78,3 @@ JEKYLL_NO_BUNDLER_REQUIRE=true jekyll serve
 ```
 
 Then open <http://localhost:4000>.
-
-## Layout of the repository
-
-```
-_data/          content (news, publications, members, research, funding)
-_includes/      page parts: header, footer, logo SVGs, paper row, news item
-_layouts/       page templates
-assets/         site.css and site.js
-images/         logo, people/, papers/
-scripts/        make_art.py, which generates the logo SVGs
-*.html, *.md    one file per page
-```
-
----
-
-## Design notes
-
-- **Look.** White pages set in Inter, with the teal and navy of the lab mark as accents. Inner pages have no visible title, because the menu already highlights the current page.
-- **Influences.** Ideas come from several lab sites:
-  - [Hao AI Lab](https://haoailab.com/): quiet pages and a sponsors row.
-  - [JHU LDR](https://jhuldr.github.io/): research directions, and a figure beside each paper.
-  - [CMU L3 Lab](https://cmu-l3.github.io/): a label on the left with content on the right, and a slowly drifting strip of paper cards.
-  - Yuzhe Yang's lab at UCLA: one-line news items.
-- **Logo.**
-  - **How it is drawn:** `scripts/make_art.py` traces the lab mark (`images/cwan-mark.png`) into three parts: C, molecule and W. Each part has two versions: a solid shape, and a field of "cells" like a tissue section, linked by a spatial graph.
-  - **How it moves:** while the cursor is near, a part turns into its cells, which move with spring physics, after the [UW IDL](https://idl.uw.edu/) mark.
-  - **Regenerating it:** run `python3 scripts/make_art.py`. It needs numpy, Pillow, opencv-python, fonttools and `brew install potrace`.
-- **Fresh pages.** Browsers cache pages for about ten minutes. Each page compares its build time with `build.txt` and reloads once if the site has been rebuilt since.
-- **Hosting.** `url` and `baseurl` are left unset, so GitHub Pages fills them in. The same files work at `cwanlab.github.io` and at `cwanlab.github.io/<repo>/`.
