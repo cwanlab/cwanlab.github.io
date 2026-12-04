@@ -1,10 +1,5 @@
 /* CWan Lab. Plain white pages in Inter; the teal and navy of the lab mark are the main
-   accents. Ideas come from several lab sites rather than one:
-   Hao AI Lab (haoailab.com): quiet pages, sponsors;
-   JHU LDR (jhuldr.github.io): research directions with icons, a figure beside each paper;
-   CMU L3 Lab (cmu-l3.github.io): a small label on the left, content on the right;
-   Yuzhe Yang's lab (UCLA): one-line news; CMU L3 again: a drifting strip of paper cards.
-   Type scale: lab name 44 (home) and 23 (header) / row label 17 / body 16.
+   accents. Type scale: lab name 44 (home) / row label 17 / body 16.
    Inner pages have no visible title: the menu highlights the current page. */
 :root {
   --bg: #ffffff;
@@ -318,4 +313,55 @@ main.wrap { min-height: calc(100vh - 210px); padding-bottom: 24px; }
   .alum-name { grid-row: auto; }
   .talk { grid-template-columns: 84px minmax(0, 1fr); }
   .foot { flex-direction: column; align-items: flex-start; }
+}
+
+/* Course page (/teaching/dlph/) */
+.a-teal { --accent: var(--teal); }
+.a-violet { --accent: var(--violet); }
+.a-blue { --accent: var(--blue); }
+.course-head { padding: 40px 0 26px; }
+.course-term { font-size: 14.5px; font-weight: 600; color: var(--teal); margin: 0 0 8px; }
+.course-name { font-size: 38px; font-weight: 700; letter-spacing: -.02em; line-height: 1.15; color: var(--text); margin: 0 0 10px; }
+.course-by { color: var(--soft); margin: 0 0 18px; }
+.course-stats { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; }
+.course-stats li { font-size: 14px; color: var(--soft); background: var(--panel); border-radius: 999px; padding: 3px 12px; }
+.course-stats strong { color: var(--text); }
+.course-parts { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0 0 40px; padding: 0; }
+.course-part a { display: flex; flex-direction: column; gap: 6px; height: 100%; padding: 16px 18px 18px; border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: 10px; color: var(--text); transition: border-color .2s, box-shadow .2s; }
+.course-part a:hover { text-decoration: none; box-shadow: 0 10px 24px -18px rgba(16, 24, 40, .35); }
+.course-part-no { font-size: 13px; font-weight: 600; color: var(--accent); }
+.course-part-title { font-size: 17px; font-weight: 600; line-height: 1.35; }
+.course-part-topics { font-size: 14px; color: var(--muted); line-height: 1.5; }
+.course-lead { margin-bottom: 8px; }
+.course-goals { margin: 0; padding: 0; list-style: none; }
+.course-goals li { position: relative; padding: 3px 0 3px 22px; }
+.course-goals li::before { content: ""; position: absolute; left: 3px; top: .78em; width: 7px; height: 7px; border-radius: 50%; border: 1.5px solid var(--teal); }
+.sched-part + .sched-part { margin-top: 34px; }
+.sched-part-head { display: flex; align-items: baseline; gap: 10px; font-size: 17px; font-weight: 600; margin: 0 0 6px; padding-bottom: 10px; border-bottom: 2px solid var(--accent); scroll-margin-top: 24px; }
+.sched-part-head span { font-size: 13px; font-weight: 600; color: var(--accent); white-space: nowrap; }
+.sched-week { display: grid; grid-template-columns: 76px minmax(0, 1fr); column-gap: 18px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.sched-week-no { grid-row: span 2; font-size: 14px; font-weight: 600; color: var(--muted); margin: 3px 0 0; }
+.sched-sessions { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.sess { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 14px; align-items: start; }
+.sess-badge { justify-self: start; font-size: 12.5px; font-weight: 600; line-height: 1; padding: 6px 9px; border-radius: 6px; white-space: nowrap; color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, var(--bg)); margin-top: 1px; }
+.s-lab .sess-badge { color: var(--bg); background: var(--accent); }
+.s-review .sess-badge { color: var(--soft); background: var(--panel); }
+.sess-title { font-weight: 500; margin: 0; line-height: 1.5; }
+.sess-tool { display: inline-block; font-size: 12px; font-weight: 500; color: var(--soft); border: 1px solid var(--line); border-radius: 999px; padding: 0 8px; margin-left: 4px; vertical-align: 1px; white-space: nowrap; }
+.sess-points { font-size: 14.5px; color: var(--soft); margin: 2px 0 0; }
+.sess-materials { list-style: none; margin: 6px 0 0; padding: 0; font-size: 14px; line-height: 1.5; }
+.sess-materials li { position: relative; padding: 2px 0 2px 18px; }
+.sess-materials li::before { content: "↗"; position: absolute; left: 0; top: 2px; font-size: 12px; color: var(--muted); }
+.sched-ps { grid-column: 2; display: inline-flex; align-items: center; gap: 8px; justify-self: start; margin: 12px 0 0; font-size: 14px; font-weight: 500; color: var(--text); background: var(--panel); border-radius: 8px; padding: 6px 12px; }
+.sched-ps span { font-size: 11.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+@media (max-width: 860px) {
+  .course-parts { grid-template-columns: 1fr; gap: 10px; }
+}
+@media (max-width: 640px) {
+  .course-head { padding: 28px 0 20px; }
+  .course-name { font-size: 30px; }
+  .sched-week { grid-template-columns: 1fr; row-gap: 10px; }
+  .sched-week-no { grid-row: auto; margin: 0; }
+  .sched-ps { grid-column: 1; }
+  .sess { grid-template-columns: 1fr; gap: 6px; }
 }

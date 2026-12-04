@@ -1,0 +1,80 @@
+---
+title: Deep Learning in Precision Health
+permalink: /teaching/dlph/
+nav: /teaching/
+description: "Deep Learning in Precision Health (Spring 2027, University of Chicago): deep learning foundations, healthcare applications, and AI agents and generative AI."
+---
+{% assign c = site.data.dlph %}
+{% assign n_lec = 0 %}{% assign n_lab = 0 %}{% assign n_ps = 0 %}{% assign n_wk = 0 %}
+{% for part in c.parts %}{% for w in part.schedule %}{% assign n_wk = n_wk | plus: 1 %}{% if w.assignment %}{% assign n_ps = n_ps | plus: 1 %}{% endif %}{% for s in w.sessions %}{% if s.type == "lecture" %}{% assign n_lec = n_lec | plus: 1 %}{% elsif s.type == "lab" %}{% assign n_lab = n_lab | plus: 1 %}{% endif %}{% endfor %}{% endfor %}{% endfor %}
+
+<header class="course-head">
+  <p class="course-term">{{ c.term }} · {{ c.school }}</p>
+  <p class="course-name" aria-hidden="true">{{ c.title }}</p>
+  <p class="course-by">Instructor: <a href="{{ '/cv/' | relative_url }}">{{ site.pi.name }}</a></p>
+  <ul class="course-stats">
+    <li><strong>{{ n_wk }}</strong> weeks</li>
+    <li><strong>{{ n_lec }}</strong> lectures</li>
+    <li><strong>{{ n_lab }}</strong> labs</li>
+    <li><strong>{{ n_ps }}</strong> problem sets</li>
+  </ul>
+</header>
+
+<ol class="course-parts">
+  {% for part in c.parts %}
+  <li class="course-part a-{{ part.accent }}">
+    <a href="#part-{{ forloop.index }}">
+      <span class="course-part-no">Part {{ forloop.index }} · Weeks {{ part.weeks }}</span>
+      <span class="course-part-title">{{ part.title }}</span>
+      <span class="course-part-topics">{{ part.topics | join: " · " }}</span>
+    </a>
+  </li>
+  {% endfor %}
+</ol>
+
+<section class="row">
+  <div class="row-label"><h2>Overview</h2></div>
+  <div><p>{{ c.overview }}</p></div>
+</section>
+
+<section class="row">
+  <div class="row-label"><h2>Objectives</h2></div>
+  <div>
+    <p class="muted course-lead">By the end of the course, students should be able to:</p>
+    <ul class="course-goals">{% for o in c.objectives %}<li>{{ o }}</li>{% endfor %}</ul>
+  </div>
+</section>
+
+<section class="row">
+  <div class="row-label"><h2>Prerequisites</h2></div>
+  <div><p>{{ c.prerequisites }}</p></div>
+</section>
+
+<section class="row course-schedule" id="schedule">
+  <div class="row-label"><h2>Schedule</h2></div>
+  <div>
+    {% for part in c.parts %}
+    <div class="sched-part a-{{ part.accent }}" id="part-{{ forloop.index }}">
+      <h3 class="sched-part-head"><span>Part {{ forloop.index }}</span>{{ part.title }}</h3>
+      {% for w in part.schedule %}
+      <div class="sched-week">
+        <p class="sched-week-no">Week {{ w.week }}</p>
+        <ul class="sched-sessions">
+          {% for s in w.sessions %}
+          <li class="sess s-{{ s.type }}">
+            <span class="sess-badge">{{ s.label }}</span>
+            <div class="sess-body">
+              <p class="sess-title">{{ s.title }}{% if s.tool %} <span class="sess-tool">{{ s.tool }}</span>{% endif %}</p>
+              {% if s.points %}<p class="sess-points">{{ s.points | join: " · " }}</p>{% endif %}
+              {% if s.materials %}<ul class="sess-materials">{% for m in s.materials %}<li><a href="{{ m.url }}">{{ m.text }}</a></li>{% endfor %}</ul>{% endif %}
+            </div>
+          </li>
+          {% endfor %}
+        </ul>
+        {% if w.assignment %}<p class="sched-ps"><span>Released</span>{{ w.assignment }}</p>{% endif %}
+      </div>
+      {% endfor %}
+    </div>
+    {% endfor %}
+  </div>
+</section>

@@ -21,6 +21,7 @@ Most content lives in `_data/` as YAML. Each file starts with a short comment th
 | Funding | `_data/funding.yml` |
 | Talks | `talks.md` |
 | Teaching | `teaching.md` |
+| Course page: Deep Learning in Precision Health | `_data/dlph.yml` |
 | Openings and contact | `openings.html` |
 | PI bio and CV | `cv.md` |
 | Lab name, PI details, menu | `_config.yml` |
