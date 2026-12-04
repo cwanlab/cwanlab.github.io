@@ -8,9 +8,8 @@ description: "Deep Learning in Precision Health (Spring 2027, University of Chic
 {% assign c = site.data.dlph %}
 
 <header class="course-head">
-  <p class="course-term">{{ c.term }} · {{ c.school }}</p>
-  <p class="course-name" aria-hidden="true">{{ c.title }}</p>
-  <p class="course-by">Instructor: <a href="{{ '/cv/' | relative_url }}">{{ site.pi.name }}</a></p>
+  <p class="course-name" aria-hidden="true">{{ c.title }} <span class="course-term">{{ c.term }}</span></p>
+  <p class="course-by">Instructor: <a href="{{ '/cv/' | relative_url }}">{{ site.pi.name }}</a> · {{ c.school }}</p>
 </header>
 
 <ol class="course-parts">

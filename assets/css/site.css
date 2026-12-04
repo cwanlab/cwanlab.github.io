@@ -320,9 +320,11 @@ main.wrap { min-height: calc(100vh - 210px); padding-bottom: 24px; }
 .a-navy { --accent: var(--navy); }
 .a-blue { --accent: var(--blue); }
 .course-head { padding: 40px 0 26px; }
-.course-term { font-size: 14.5px; font-weight: 600; color: var(--teal); margin: 0 0 8px; }
-.course-name { font-size: 38px; font-weight: 700; letter-spacing: -.02em; line-height: 1.15; color: var(--text); margin: 0 0 10px; }
+.course-name { font-size: 28px; font-weight: 650; letter-spacing: -.015em; line-height: 1.25; color: var(--text); margin: 0 0 8px; }
+.course-term { font-weight: 400; color: var(--muted); margin-left: 6px; white-space: nowrap; }
 .course-by { color: var(--soft); margin: 0; }
+.course-by a { color: var(--text); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--text) 28%, transparent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.course-by a:hover { color: var(--link); }
 .course-parts { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin: 0 0 40px; padding: 18px 0 0; border-top: 1px solid var(--line); }
 .course-part a { display: flex; flex-direction: column; gap: 4px; color: var(--text); }
 .course-part a:hover { text-decoration: none; }
@@ -356,7 +358,8 @@ main.wrap { min-height: calc(100vh - 210px); padding-bottom: 24px; }
 }
 @media (max-width: 640px) {
   .course-head { padding: 28px 0 20px; }
-  .course-name { font-size: 30px; }
+  .course-name { font-size: 24px; }
+  .course-term { margin-left: 0; display: block; }
   .sched-week { grid-template-columns: 1fr; row-gap: 10px; }
   .sched-week-no { grid-row: auto; margin: 0; }
   .sched-ps { grid-column: 1; }
