@@ -322,10 +322,7 @@ main.wrap { min-height: calc(100vh - 210px); padding-bottom: 24px; }
 .course-head { padding: 40px 0 26px; }
 .course-term { font-size: 14.5px; font-weight: 600; color: var(--teal); margin: 0 0 8px; }
 .course-name { font-size: 38px; font-weight: 700; letter-spacing: -.02em; line-height: 1.15; color: var(--text); margin: 0 0 10px; }
-.course-by { color: var(--soft); margin: 0 0 18px; }
-.course-stats { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; }
-.course-stats li { font-size: 14px; color: var(--soft); background: var(--panel); border-radius: 999px; padding: 3px 12px; }
-.course-stats strong { color: var(--text); }
+.course-by { color: var(--soft); margin: 0; }
 .course-parts { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin: 0 0 40px; padding: 18px 0 0; border-top: 1px solid var(--line); }
 .course-part a { display: flex; flex-direction: column; gap: 4px; color: var(--text); }
 .course-part a:hover { text-decoration: none; }

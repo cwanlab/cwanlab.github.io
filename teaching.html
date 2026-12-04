@@ -6,19 +6,11 @@ redirect_from:
 description: "Deep Learning in Precision Health (Spring 2027, University of Chicago): deep learning foundations, healthcare applications, and AI agents and generative AI."
 ---
 {% assign c = site.data.dlph %}
-{% assign n_lec = 0 %}{% assign n_lab = 0 %}{% assign n_ps = 0 %}{% assign n_wk = 0 %}
-{% for part in c.parts %}{% for w in part.schedule %}{% assign n_wk = n_wk | plus: 1 %}{% if w.assignment %}{% assign n_ps = n_ps | plus: 1 %}{% endif %}{% for s in w.sessions %}{% if s.type == "lecture" %}{% assign n_lec = n_lec | plus: 1 %}{% elsif s.type == "lab" %}{% assign n_lab = n_lab | plus: 1 %}{% endif %}{% endfor %}{% endfor %}{% endfor %}
 
 <header class="course-head">
   <p class="course-term">{{ c.term }} · {{ c.school }}</p>
   <p class="course-name" aria-hidden="true">{{ c.title }}</p>
   <p class="course-by">Instructor: <a href="{{ '/cv/' | relative_url }}">{{ site.pi.name }}</a></p>
-  <ul class="course-stats">
-    <li><strong>{{ n_wk }}</strong> weeks</li>
-    <li><strong>{{ n_lec }}</strong> lectures</li>
-    <li><strong>{{ n_lab }}</strong> labs</li>
-    <li><strong>{{ n_ps }}</strong> problem sets</li>
-  </ul>
 </header>
 
 <ol class="course-parts">
