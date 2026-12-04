@@ -18,7 +18,7 @@ permalink: /publications/
   <h3 class="year-head">{{ yr.name }}</h3>
   <ul>
     {% for p in yr.items %}{% assign link = p.links.Paper | default: p.links.first[1] %}
-    <li>{% if link %}<a href="{{ link }}">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}. {{ p.authors | replace: "G. Wan", "<strong>G. Wan</strong>" }}. <em>{{ p.venue }}</em>, {{ p.year }}.{% for l in p.links %}{% unless forloop.first %} <a href="{{ l[1] }}">[{{ l[0] | downcase }}]</a>{% endunless %}{% endfor %}</li>
+    <li>{% if link %}<a href="{{ link }}">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}. {{ p.authors | replace: "G. Wan", "<strong>G. Wan</strong>" }}{% assign au_end = p.authors | strip | slice: -1 %}{% unless au_end == "." %}.{% endunless %} <em>{{ p.venue }}</em>, {{ p.year }}.{% for l in p.links %}{% unless forloop.first %} <a href="{{ l[1] }}">[{{ l[0] | downcase }}]</a>{% endunless %}{% endfor %}</li>
     {% endfor %}
   </ul>
   {% endfor %}
