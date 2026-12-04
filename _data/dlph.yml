@@ -1,4 +1,4 @@
-# Deep Learning in Precision Health: the course page at /teaching/dlph/.
+# Deep Learning in Precision Health: shown on the Teaching page (/teaching/).
 # Each week lists its sessions in order. A session has a `type` (lecture, lab or review),
 # a `label` shown in its badge, a `title`, optional `points` (sub-topics), an optional
 # `tool` for labs, and optional `materials` (text plus url). `assignment` on a week shows
