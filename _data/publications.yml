@@ -224,6 +224,22 @@
   venue: "Journal for ImmunoTherapy of Cancer"
   links:
     Paper: "https://jitc.bmj.com/content/13/5/e010638"
+- theme: graph
+  group: graph
+  year: 2025
+  authors: "Y. Lin, D. Li, M. Shao, G. Wan, C. Zhao"
+  title: "FADE: towards fairness-aware data generation for domain generalization via classifier-guided score-based diffusion models"
+  venue: "IJCAI"
+  links:
+    Paper: "https://doi.org/10.24963/ijcai.2025/50"
+- theme: graph
+  group: graph
+  year: 2025
+  authors: "D. Li, G. Wan, X. Wu, X. Wu, X. Chen, Y. He, C. G. Lian, P. K. Sorger, Y. R. Semenov, C. Zhao"
+  title: "Multi-modal foundation models for computational pathology: a survey"
+  venue: "arXiv preprint"
+  links:
+    Paper: "https://arxiv.org/abs/2503.09091"
 - group: clinical
   year: 2024
   authors: "G. Wan, S. Khattab, B. Leung, et al."

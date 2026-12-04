@@ -2,7 +2,7 @@
 
 Source of **[cwanlab.github.io](https://cwanlab.github.io)**, the website of CWan Lab (常万实验室) at the University of Chicago.
 
-To update the site, edit a file and push to `master`; the site updates in a minute or two.
+To update the site, edit a file and push to `master`.
 
 The previous site (2024–2026) is archived at [cwanlab.github.io/archive](https://cwanlab.github.io/archive/) ([source](https://github.com/cwanlab/archive)).
 
