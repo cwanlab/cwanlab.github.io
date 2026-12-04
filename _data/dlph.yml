@@ -1,5 +1,5 @@
 # Deep Learning in Precision Health: shown on the Teaching page (/teaching/).
-# Each week lists its sessions in order. A session has a `type` (lecture, lab or review),
+# Each week lists its sessions in order. A session has a `type` (lecture or lab),
 # a `label` shown in its badge, a `title`, optional `points` (sub-topics), an optional
 # `tool` for labs, and optional `materials` (text plus url). `assignment` on a week shows
 # the problem set released that week.
@@ -182,6 +182,6 @@ parts:
             materials:
               - text: "Arora, et al. On the landscape of spoken language models: a comprehensive survey. TMLR, 2025."
                 url: https://arxiv.org/abs/2504.08528
-          - type: review
+          - type: lab
             label: Lab 8
             title: Course review

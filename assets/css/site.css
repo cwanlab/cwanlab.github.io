@@ -343,7 +343,6 @@ main.wrap { min-height: calc(100vh - 210px); padding-bottom: 24px; }
 .sess { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 14px; align-items: start; }
 .sess-badge { justify-self: start; font-size: 12.5px; font-weight: 600; line-height: 1; padding: 6px 9px; border-radius: 6px; white-space: nowrap; color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, var(--bg)); margin-top: 1px; }
 .s-lab .sess-badge { color: var(--bg); background: var(--accent); }
-.s-review .sess-badge { color: var(--soft); background: var(--panel); }
 .sess-title { font-weight: 500; margin: 0; line-height: 1.5; }
 .sess-tool { display: inline-block; font-size: 12px; font-weight: 500; color: var(--soft); border: 1px solid var(--line); border-radius: 999px; padding: 0 8px; margin-left: 4px; vertical-align: 1px; white-space: nowrap; }
 .sess-points { font-size: 14.5px; color: var(--soft); margin: 2px 0 0; }
