@@ -61,12 +61,12 @@ main.wrap { min-height: calc(100vh - 210px); padding-bottom: 24px; }
 
 /* ---------- Header: the lab name is the largest thing in it ---------- */
 .site-head { border-bottom: 1px solid var(--line); }
-.bar { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 92px; }
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 84px; }
 .brand { display: flex; align-items: center; gap: 14px; color: var(--text); }
 .brand:hover { text-decoration: none; }
 /* invisible padding: the logo reacts as the cursor approaches, as on idl.uw.edu */
 .mark-logo { display: block; width: 62px; padding: 16px; margin: -16px; box-sizing: content-box; touch-action: none; }
-.mark-logo.full { width: 76px; }
+.mark-logo.head { width: 74px; }
 .mark-logo.small { width: 44px; }
 .logo-cw { display: block; width: 100%; height: auto; overflow: visible; }
 .logo-cw .p-c, .logo-cw .p-m { fill: var(--teal); }
@@ -296,7 +296,7 @@ main.wrap { min-height: calc(100vh - 210px); padding-bottom: 24px; }
   }
 @media (max-width: 640px) {
   :root { --gap: 18px; }
-  .mark-logo.full { width: 68px; }
+  .mark-logo.head { width: 62px; }
   .page-title { font-size: 20px; margin-top: 32px; }
 
   .nav ul { gap: 2px 16px; }
