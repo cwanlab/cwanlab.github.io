@@ -12,6 +12,11 @@ redirect_from:
     <p class="hero-tag">AI for spatial biology and precision health</p>
     <p class="hero-aff">{{ site.affiliation }}</p>
     <a class="hiring" href="{{ '/openings/' | relative_url }}"><span class="pulse" aria-hidden="true"></span>We are recruiting postdocs and research assistants <span aria-hidden="true">→</span></a>
+    <p class="hero-links">
+      <a href="mailto:{{ site.pi.email }}">{% include icons/mail.svg %}Email</a>
+      <a href="{{ site.pi.scholar }}">{% include icons/scholar.svg %}Google Scholar</a>
+      <a href="https://github.com/{{ site.pi.github }}">{% include icons/github.svg %}GitHub</a>
+    </p>
   </div>
   <p class="hero-intro">At CWan Lab (pronounced “Wan Lab”), we advance the foundations of artificial intelligence and machine learning to address key challenges in health, with a focus on spatially resolved biomedical data. Our work bridges algorithmic innovation and real-world application, developing biologically interpretable and clinically impactful models that uncover disease mechanisms and drive personalized medicine.</p>
 </section>

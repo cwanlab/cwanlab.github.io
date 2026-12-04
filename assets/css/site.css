@@ -95,15 +95,19 @@ main.wrap { min-height: calc(100vh - 210px); padding-bottom: 24px; }
 /* ---------- Home ---------- */
 /* The two columns share a top and a bottom edge: the name lines up with the first line of
    the intro, the recruiting pill with its last line. */
-.hero { display: grid; grid-template-columns: minmax(0, 494fr) minmax(0, 418fr); gap: 64px; align-items: stretch; padding: 64px 0 68px; }
+.hero { display: grid; grid-template-columns: minmax(0, 494fr) minmax(0, 418fr); gap: 64px; align-items: stretch; padding: 32px 0 30px; }
 .hero-head { display: flex; flex-direction: column; align-items: flex-start; }
 .hero-head .hiring { margin-top: auto; }
-.hero-aff { font-size: 14.5px; color: var(--muted); margin: 0 0 22px; }
+.hero-aff { font-size: 14.5px; color: var(--muted); margin: 0 0 18px; }
 .hero-name { font-size: 44px; font-weight: 700; letter-spacing: -.025em; line-height: 1.1; }
 .hero-tag { font-size: 21px; font-weight: 500; line-height: 1.4; color: var(--text); margin: 10px 0 6px; }
 .hero-intro { color: var(--soft); margin: 0; }
 .hiring { display: inline-flex; align-items: center; gap: 10px; padding: 7px 16px 7px 12px; border: 1px solid var(--line); border-radius: 999px; color: var(--text); font-size: 14.5px; font-weight: 500; }
 .hiring:hover { text-decoration: none; border-color: var(--muted); }
+.hero-links { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 14px 0 0; font-size: 14.5px; font-weight: 500; }
+.hero-links a { display: inline-flex; align-items: center; gap: 7px; color: var(--soft); }
+.hero-links a:hover { color: var(--link); text-decoration: none; }
+.hero-links svg { width: 16px; height: 16px; flex: none; }
 .pulse { width: 8px; height: 8px; border-radius: 50%; background: #2fa36b; box-shadow: 0 0 0 4px rgba(47, 163, 107, .16); flex: none; }
 
 /* Rows: a small label on the left, content on the right */
@@ -142,12 +146,13 @@ main.wrap { min-height: calc(100vh - 210px); padding-bottom: 24px; }
 .t-graph { --accent: var(--teal); }
 .t-spatial { --accent: var(--violet); }
 .t-clinical { --accent: var(--blue); }
-.showcase { padding: 40px 0 44px; border-top: 1px solid var(--line); }
-.showcase-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
+.showcase { padding: 24px 0 20px; border-top: 1px solid var(--line); }
+.showcase + .row { padding-top: 26px; }
+.showcase-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 8px; }
 .showcase-head h2 { font-size: 17px; font-weight: 700; margin: 0; }
 .showcase-links { margin: 0; display: flex; gap: 22px; font-size: 14px; font-weight: 500; }
 /* Home: strip of paper cards that drifts left; the second copy makes the loop seamless */
-.strip { margin-top: 8px; overflow: hidden; container-type: inline-size; -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); }
+.strip { margin-top: 4px; overflow: hidden; container-type: inline-size; -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); }
 .strip-track { display: flex; width: max-content; animation: drift var(--loop, 60s) linear infinite; }
 .strip:hover .strip-track, .strip:focus-within .strip-track { animation-play-state: paused; }
 .strip-set { display: flex; gap: 24px; padding: 6px 24px 10px 0; }
@@ -155,10 +160,10 @@ main.wrap { min-height: calc(100vh - 210px); padding-bottom: 24px; }
 /* two cards fill the width of the page */
 .card { flex: none; width: calc((100cqw - 24px) / 2); display: flex; flex-direction: column; color: var(--text); }
 .card:hover { text-decoration: none; }
-.card-fig { display: grid; place-items: center; height: 260px; padding: 14px; border: 1px solid var(--line); border-radius: 10px; background: #fff; transition: border-color .2s, box-shadow .2s; }
-.card-fig img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
+.card-fig { display: flex; align-items: center; justify-content: center; box-sizing: border-box; height: 165px; padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: #fff; transition: border-color .2s, box-shadow .2s; }
+.card-fig img { max-width: 100%; max-height: 100%; width: auto; height: auto; min-height: 0; object-fit: contain; }
 .card:hover .card-fig { border-color: var(--muted); box-shadow: 0 10px 24px -16px rgba(16, 24, 40, .3); }
-.card-kicker { margin-top: 14px; font-size: 14px; font-weight: 500; color: var(--accent, var(--muted)); }
+.card-kicker { margin-top: 10px; font-size: 14px; font-weight: 500; color: var(--accent, var(--muted)); }
 .card-title { margin-top: 4px; font-size: 17px; font-weight: 600; line-height: 1.4; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
 .card:hover .card-title { color: var(--link); }
 .card:focus-visible { outline: 2px solid var(--link); outline-offset: 4px; border-radius: 10px; }
@@ -281,7 +286,7 @@ main.wrap { min-height: calc(100vh - 210px); padding-bottom: 24px; }
 @media (max-width: 900px) {
   .bar { height: auto; flex-direction: column; align-items: flex-start; gap: 10px; padding-top: 16px; padding-bottom: 12px; }
   .nav { width: 100%; justify-content: space-between; align-items: flex-start; }
-  .hero { grid-template-columns: 1fr; gap: 32px; padding: 36px 0 44px; }
+  .hero { grid-template-columns: 1fr; gap: 24px; padding: 28px 0 32px; }
   .row { grid-template-columns: 1fr; gap: 16px; padding: 32px 0; }
   .row-label { display: flex; align-items: baseline; justify-content: space-between; }
   .axis { padding-left: 50px; }
@@ -303,7 +308,7 @@ main.wrap { min-height: calc(100vh - 210px); padding-bottom: 24px; }
   .news-list time { text-align: left; font-size: 13.5px; }
   .showcase-head { flex-wrap: wrap; }
   .card { width: 82cqw; }
-  .card-fig { height: 200px; }
+  .card-fig { height: 170px; }
   .card-title { font-size: 16px; }
   .showcase-links { gap: 16px; }
   .pi-card { grid-template-columns: 1fr; gap: 16px; }
