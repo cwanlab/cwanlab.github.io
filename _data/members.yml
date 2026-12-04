@@ -19,33 +19,34 @@ groups:
         degree: PhD
   - title: Research Assistants
     people:
-      - name: Sofia Angel
-        photo: /images/people/sofia-angel.jpg
-        url: https://www.linkedin.com/in/sofia-angel/
-        role: Research Assistant (Clinical)
-        role_short: Clinical
-        since: 2027
       - name: Yusheng Tan
         photo: /images/people/yusheng-tan.jpg
         url: https://www.linkedin.com/in/yusheng-tan-7840892b7/
         role: Research Assistant (Computational)
         role_short: Computational
         since: 2026
+      - name: Sofia Angel
+        photo: /images/people/sofia-angel.jpg
+        url: https://www.linkedin.com/in/sofia-angel/
+        role: Research Assistant (Clinical)
+        role_short: Clinical
+        since: 2027
+      - name: Zilu Chen
+        photo: /images/people/zilu-chen.jpg
+        url: https://www.linkedin.com/in/zilu-chen-3336052a8/
+        role: Research Assistant (Clinical, External)
+        role_short: Clinical (External)
+        since: 2026
   - title: Students
     people:
       - name: Ninghui Hao
         url: https://www.linkedin.com/in/ninghui-hao-ba3170205/
         photo: /images/people/ninghui-hao.jpg
-        role: External PhD Student
+        role: PhD Student (External)
         since: 2026
       - name: Ash Arian
         photo: /images/people/ash-arian.jpg
         url: https://www.linkedin.com/in/ash-arian/
-        role: MD Student
-        since: 2026
-      - name: Zilu Chen
-        photo: /images/people/zilu-chen.jpg
-        url: https://www.linkedin.com/in/zilu-chen-3336052a8/
         role: MD Student
         since: 2026
       - name: Adam Kamel
