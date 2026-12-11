@@ -49,6 +49,11 @@ groups:
         url: https://www.linkedin.com/in/ash-arian/
         role: MD Student
         since: 2026
+      - name: Simi Golani
+        photo: /images/people/simi-golani.jpg
+        url: https://www.linkedin.com/in/simi-golani-75a7411b2/
+        role: MD Student
+        since: 2026
       - name: Adam Kamel
         photo: /images/people/adam-kamel.jpg
         url: https://www.linkedin.com/in/adamkameluchicago/
